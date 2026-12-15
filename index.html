@@ -235,6 +235,15 @@ function findCountry(value){
   (c.alpha2Code||"").toLowerCase()===term
  ) || countries.find(c=>countryName(c).toLowerCase().includes(term));
 }
+function verifyTerravaTurnstile() {
+  const tokenInput = document.querySelector('input[name="cf-turnstile-response"]');
+  const token = tokenInput ? tokenInput.value.trim() : "";
+  if (!token) {
+    alert("Please complete the Turnstile check first.");
+    return "";
+  }
+  return token;
+}
 
 function searchCountry(){
  const c=findCountry($("search").value);
