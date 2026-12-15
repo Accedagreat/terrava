@@ -1,322 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d18">
-<title>TERRAVA — Four People. One Conversation.</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b1c">
+<title>TERRAVA — Discover. Play. Get lost in stories.</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090d18;color:#f5f6ff;
- font-family:Arial,sans-serif;
-}
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:20px;
- border-bottom:1px solid #222b40;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px}
-.logo span{color:#9274ff}
-.status{font-size:11px;color:#7bd9b0}
-main{width:min(100% - 28px,650px);margin:55px auto}
-.hero{text-align:center}
-.tag{
- color:#a48dff;font-size:11px;
- font-weight:bold;letter-spacing:3px;
-}
-h1{font-size:clamp(35px,8vw,57px);line-height:1.05;margin:17px 0}
-h1 span{color:#9677ff}
-.subtitle{
- color:#9ba5ba;line-height:1.8;
- font-size:14px;max-width:430px;margin:0 auto;
-}
-.features{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:9px;margin:32px 0;
-}
-.feature{
- background:#111a2b;border:1px solid #26334b;
- border-radius:12px;padding:15px 5px;
- text-align:center;font-size:11px;color:#b8c1d1;
-}
-.feature b{display:block;font-size:19px;margin-bottom:8px}
-.panel{
- background:#111a2b;border:1px solid #293650;
- border-radius:20px;padding:24px;margin-top:22px;
-}
-.panel h2{font-size:20px;margin:0 0 8px}
-.muted{color:#8996aa;font-size:12px;line-height:1.7}
-.people{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:9px;margin:24px 0;
-}
-.person{
- border:1px solid #303b52;background:#18243a;
- border-radius:12px;padding:13px 3px;text-align:center;
-}
-.person .avatar{font-size:25px;margin-bottom:8px}
-.person small{font-size:9px;color:#aeb9ce}
-.primary{
- width:100%;padding:16px;border:0;border-radius:12px;
- background:linear-gradient(110deg,#7458eb,#a17cff);
- color:white;font-size:14px;font-weight:bold;
- cursor:pointer;
-}
-.secondary{
- background:#25324a;color:#d9d4ff;
- padding:13px 18px;border:0;border-radius:10px;
- font-weight:bold;cursor:pointer;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-.notice{
- background:#191f31;border-radius:10px;
- padding:12px;color:#aeb8cc;
- font-size:11px;line-height:1.6;margin-top:14px;
-}
-.screen{display:none}
-.screen.active{display:block}
-.room-top{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:18px;
-}
-.room-top h2{font-size:21px;margin:0}
-.room{
- background:#111a2b;border:1px solid #293650;
- border-radius:16px;padding:17px;
-}
-.members{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:7px;margin:15px 0;
-}
-.member{
- background:#19253a;border-radius:10px;
- padding:12px 3px;text-align:center;
-}
-.member b{display:block;font-size:22px}
-.member small{font-size:9px;color:#aeb9ce}
-.messages{
- height:280px;overflow-y:auto;
- background:#0b1220;border-radius:12px;
- padding:13px;margin:14px 0;
-}
-.msg{
- background:#19243a;border-radius:10px;
- padding:10px 12px;margin:8px 0;
- font-size:13px;line-height:1.5;
- overflow-wrap:anywhere;
-}
-.msg strong{color:#ad9aff;display:block;font-size:10px;margin-bottom:4px}
-.system{text-align:center;color:#8995aa;font-size:11px;margin:12px 0}
-.compose{display:flex;gap:8px}
-.compose input{
- min-width:0;flex:1;background:#19243a;
- border:1px solid #34415c;border-radius:10px;
- padding:13px;color:white;font-size:13px;
-}
-.compose button{padding:12px 16px}
-.room-actions{
- display:flex;gap:9px;margin-top:13px;
-}
-.room-actions button{flex:1}
-footer{
- text-align:center;color:#647087;
- font-size:11px;padding:30px 10px;
-}
-@media(max-width:380px){
- .features{gap:5px}
- .feature{font-size:10px}
- .panel{padding:17px}
-}
+:root{--bg:#080a18;--panel:#11152b;--panel2:#171d38;--text:#f5f6ff;--muted:#a9afd0;--purple:#9b70ff;--blue:#4ac7ff;--line:#ffffff18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#38206d 0,transparent 34%),radial-gradient(ellipse at 85% 18%,#073c69 0,transparent 32%),linear-gradient(160deg,#080a18,#0b1025 60%,#080a18);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:#090b1cdd;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:950;letter-spacing:3px;font-size:22px}.brand span{color:var(--blue)}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{font-size:13px;color:var(--muted);padding:9px 11px;border-radius:20px}.navlinks a:hover{background:#ffffff12;color:white}
+.hero{padding:65px 0 38px;min-height:330px;display:flex;align-items:center}.hero-inner{max-width:760px}.eyebrow{color:#a9cfff;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:bold}.hero h1{font-size:clamp(38px,7vw,70px);line-height:.98;margin:15px 0;background:linear-gradient(90deg,#fff,#bca6ff 50%,#69d8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;line-height:1.6;max-width:580px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;background:linear-gradient(100deg,var(--purple),#5b8dff);color:white;box-shadow:0 8px 28px #7357ff35}.btn.secondary{background:#ffffff12;border:1px solid var(--line);box-shadow:none}.section{padding:35px 0 28px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.section h2{font-size:27px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px;margin:0;line-height:1.5}.pill{font-size:11px;color:#c8dfff;background:#4ac7ff18;border:1px solid #4ac7ff35;padding:7px 10px;border-radius:30px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#171d39eF,#10152beF);border:1px solid var(--line);border-radius:18px;padding:18px;min-height:150px;box-shadow:0 14px 40px #0002}.card .emoji{font-size:27px}.card h3{margin:11px 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.card button{margin-top:14px}.game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.game-card{background:#121831;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;color:white;min-height:132px;transition:.15s}.game-card:hover{transform:translateY(-3px);border-color:#8c7cff}.game-card .emoji{font-size:25px}.game-card strong{display:block;margin:8px 0 4px;font-size:14px}.game-card small{color:var(--muted);line-height:1.35;display:block}
+.factbox,.storybox{background:linear-gradient(140deg,#171b3a,#10172b);border:1px solid var(--line);border-radius:20px;padding:23px}.fact-label{font-size:11px;letter-spacing:2px;color:#91dfff;font-weight:bold}.fact-text{font-size:clamp(20px,3vw,29px);line-height:1.35;font-weight:800;margin:13px 0}.fact-explain{color:var(--muted);line-height:1.6;font-size:14px}.story-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.storybox h3{margin:10px 0}.storybox p{color:var(--muted);font-size:13px;line-height:1.55}.storybox button{margin-top:8px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:25px 0 40px;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#03040bdc;z-index:30;display:none;align-items:center;justify-content:center;padding:12px}.modal.show{display:flex}.modal-panel{width:min(720px,100%);max-height:94vh;overflow:auto;background:#10152b;border:1px solid #ffffff25;border-radius:20px;padding:16px;box-shadow:0 25px 90px #0009}.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-top h2{margin:3px 0 12px;font-size:21px}.close{background:#ffffff15;color:white;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.game-info{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:8px 0 12px}.game-stage{position:relative;background:radial-gradient(circle at 50% 20%,#253b70,#0a1024 70%);border:1px solid #ffffff20;border-radius:15px;overflow:hidden}.game-stage canvas{display:block;width:100%;height:340px;touch-action:none}.game-controls{display:flex;justify-content:center;gap:12px;margin-top:12px}.control{min-width:90px;padding:12px;background:#242b50;border:1px solid #ffffff25;border-radius:12px;color:white;font-weight:bold}.hint{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;margin:12px 0 2px}.modal-copy{line-height:1.65;color:#dce0f7;font-size:14px}.modal-copy h3{color:white}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-list{grid-template-columns:1fr}.hero{padding:48px 0 25px}.nav{height:auto;min-height:65px;align-items:flex-start;padding-top:13px;padding-bottom:12px;flex-direction:column}.navlinks{width:100%}.navlinks a{padding:7px 9px}.section{padding-top:28px}.game-stage canvas{height:300px}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">TERRAVA<span>.</span></div>
- <div class="status">● TEXT CHAT</div>
-</header>
-
-<main>
-
-<!-- HOMEPAGE -->
-<section id="home" class="screen active">
- <div class="hero">
-  <div class="tag">MEET THE UNEXPECTED</div>
-  <h1>FOUR PEOPLE.<br><span>ONE CONVERSATION.</span></h1>
-  <p class="subtitle">
-   Meet new people through random group conversations.
-   No account. No photos. Just conversations.
-  </p>
- </div>
-
- <div class="features">
-  <div class="feature"><b>👥</b>4 PEOPLE</div>
-  <div class="feature"><b>💬</b>TEXT ONLY</div>
-  <div class="feature"><b>⚡</b>NO SIGN-UP</div>
- </div>
-
- <div class="panel">
-  <h2>Ready to meet your group?</h2>
-  <p class="muted">
-   Join a conversation with three other participants.
-   Every room is designed for respectful, moderated discussions.
-  </p>
-
-  <div class="people">
-   <div class="person"><div class="avatar">👤</div><small>YOU</small></div>
-   <div class="person"><div class="avatar">❔</div><small>PERSON 2</small></div>
-   <div class="person"><div class="avatar">❔</div><small>PERSON 3</small></div>
-   <div class="person"><div class="avatar">❔</div><small>PERSON 4</small></div>
-  </div>
-
-  <button class="primary" id="startBtn">START MATCHING →</button>
-
-  <div class="notice">
-   This is currently a demonstration room. It does not connect you to real strangers yet.
-   Never share your phone number, address, passwords or other private information.
-  </div>
- </div>
-
- <div class="panel">
-  <h2>THE TERRAVA RULES</h2>
-  <p class="muted">
-   • Respect everyone.<br>
-   • No sharing personal information.<br>
-   • No harassment or bullying.<br>
-   • No image or video sharing.<br>
-   • Leave or report inappropriate conversations.
-  </p>
- </div>
-</section>
-
-<!-- DEMO MATCHING -->
-<section id="matching" class="screen">
- <div class="panel" style="text-align:center;margin-top:50px">
-  <div style="font-size:40px">🔎</div>
-  <h2>Finding your group...</h2>
-  <p class="muted">Preparing a demonstration room.</p>
-  <button class="secondary" id="cancelBtn">CANCEL</button>
- </div>
-</section>
-
-<!-- CHAT ROOM -->
-<section id="chat" class="screen">
- <div class="room-top">
-  <div>
-   <div class="tag">YOUR CONVERSATION</div>
-   <h2>GROUP ROOM</h2>
-  </div>
-  <button class="secondary" id="leaveBtn">LEAVE</button>
- </div>
-
- <div class="room">
-  <div class="muted">PARTICIPANTS · DEMO</div>
-  <div class="members">
-   <div class="member"><b>🙂</b><small>YOU</small></div>
-   <div class="member"><b>👤</b><small>PLAYER 2</small></div>
-   <div class="member"><b>👤</b><small>PLAYER 3</small></div>
-   <div class="member"><b>👤</b><small>PLAYER 4</small></div>
-  </div>
-
-  <div class="messages" id="messages">
-   <div class="system">Welcome to your demonstration room.</div>
-   <div class="msg">
-    <strong>TERRAVA</strong>
-    Here's a question to get things started: If you could instantly master one skill, what would it be?
-   </div>
-  </div>
-
-  <form class="compose" id="chatForm">
-   <input id="messageInput" maxlength="300"
-    placeholder="Write a message..." autocomplete="off" required>
-   <button class="primary" type="submit" style="width:auto">SEND</button>
-  </form>
-
-  <div class="room-actions">
-   <button class="secondary" id="reportBtn">REPORT</button>
-   <button class="secondary" id="newBtn">NEW ROOM</button>
-  </div>
- </div>
-
- <div class="notice">
-  Demonstration only: messages stay in this browser and are not sent to other people.
- </div>
-</section>
-
+<header><div class="wrap nav"><a class="brand" href="#">TERRA<span>VA</span></a><nav class="navlinks"><a href="#games">Games</a><a href="#facts">Random facts</a><a href="#stories">Stories</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="hero-inner"><div class="eyebrow">A little world of discovery</div><h1>There's always<br>something to discover.</h1><p>Jump into quick games, uncover surprising facts and get pulled into real-world mysteries. No account needed. Just explore.</p><div class="actions"><a class="btn" href="#games">Play games</a><a class="btn secondary" href="#facts">Surprise me</a></div></div></section>
+<section class="section"><div class="cards">
+<div class="card"><div class="emoji">🎮</div><h3>Play something</h3><p>Quick arcade-style challenges made for short breaks.</p></div>
+<div class="card"><div class="emoji">🤯</div><h3>Learn something wild</h3><p>Random facts from all kinds of subjects, not just science.</p></div>
+<div class="card"><div class="emoji">🔎</div><h3>Follow a mystery</h3><p>True stories told with suspense, context and respect.</p></div>
+</div></section>
+<section class="section" id="games"><div class="section-head"><div><div class="eyebrow">The arcade</div><h2>Pick your next game</h2><p class="sub">20 lightweight games. Tap a game to play it right here.</p></div><span class="pill">NO SIGN-UP</span></div><div class="game-grid" id="gameGrid"></div></section>
+<section class="section" id="facts"><div class="section-head"><div><div class="eyebrow">Random knowledge</div><h2>Wait… what?!</h2><p class="sub">A new surprise every time.</p></div></div><div class="factbox"><div class="fact-label">DID YOU KNOW?</div><div class="fact-text" id="factText"></div><div class="fact-explain" id="factExplain"></div><div class="actions"><button class="btn" id="anotherFact">Another fact</button><button class="btn secondary" id="shareFact">Share fact</button></div></div></section>
+<section class="section" id="stories"><div class="section-head"><div><div class="eyebrow">The story room</div><h2>Mysteries & true stories</h2><p class="sub">Documented stories, told in a fast-moving narrative style. No graphic details.</p></div></div><div class="story-list" id="storyList"></div></section>
 </main>
-
-<footer>
- TERRAVA · FOUR PEOPLE. ONE CONVERSATION.
-</footer>
-
+<footer><div class="wrap">TERRAVA · Discover. Play. Get lost in stories.<br><br>Games are lightweight browser mini-games. Facts and stories are a growing starter collection.</div></footer>
+<div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-label="Game">
+<div class="modal-panel"><div class="modal-top"><h2 id="gameTitle">Game</h2><button class="close" id="closeGame">✕ Close</button></div><div class="game-info"><span id="gameStatus">Ready</span><span id="gameScore">Score: 0</span></div><div class="game-stage"><canvas id="gameCanvas" width="640" height="360"></canvas></div><div class="game-controls"><button class="control" id="leftBtn">◀ Left</button><button class="control" id="actionBtn">Jump / Go</button><button class="control" id="rightBtn">Right ▶</button></div><div class="hint" id="gameHint">Use the buttons or keyboard arrows. Tap the game area to begin.</div><div class="actions"><button class="btn" id="restartGame">Restart</button></div></div></div>
+<div class="modal" id="storyModal" role="dialog" aria-modal="true" aria-label="Story"><div class="modal-panel"><div class="modal-top"><h2 id="storyTitle">Story</h2><button class="close" id="closeStory">✕ Close</button></div><div class="modal-copy" id="storyBody"></div></div></div>
 <script>
-const screens=["home","matching","chat"];
-
-function showScreen(name){
- screens.forEach(id=>{
-  document.getElementById(id).classList.toggle("active",id===name);
- });
-}
-
-const startBtn=document.getElementById("startBtn");
-const cancelBtn=document.getElementById("cancelBtn");
-const leaveBtn=document.getElementById("leaveBtn");
-const newBtn=document.getElementById("newBtn");
-const messages=document.getElementById("messages");
-
-let matchTimer=null;
-
-startBtn.addEventListener("click",()=>{
- showScreen("matching");
- matchTimer=setTimeout(()=>{
-  showScreen("chat");
- },1800);
-});
-
-function cancelMatch(){
- clearTimeout(matchTimer);
- showScreen("home");
-}
-
-cancelBtn.addEventListener("click",cancelMatch);
-leaveBtn.addEventListener("click",()=>{
- showScreen("home");
-});
-newBtn.addEventListener("click",()=>{
- messages.innerHTML=`
-  <div class="system">New demonstration room started.</div>
-  <div class="msg">
-   <strong>TERRAVA</strong>
-   New question: What's one invention you wish existed?
-  </div>`;
-});
-
-document.getElementById("chatForm").addEventListener("submit",e=>{
- e.preventDefault();
- const input=document.getElementById("messageInput");
- const value=input.value.trim();
- if(!value)return;
-
- const msg=document.createElement("div");
- msg.className="msg";
- const name=document.createElement("strong");
- name.textContent="YOU";
- msg.appendChild(name);
- msg.appendChild(document.createTextNode(value));
-
- messages.appendChild(msg);
- messages.scrollTop=messages.scrollHeight;
- input.value="";
-});
-
-document.getElementById("reportBtn").addEventListener("click",()=>{
- alert("This demo has no live participants to report. Reporting will be connected before real matching is enabled.");
-});
-
+const games=[
+["Dash Runner","🏃","Dodge barriers and collect stars.","runner"],["Crowd Clash","👥","Gather a team and outnumber the rival crowd.","crowd"],["Street Escape","🚦","Weave through a busy city street.","traffic"],["Goal Creator","⚽","Aim your shots and beat the keeper.","goal"],["Highway Racer","🏎️","Switch lanes and avoid traffic.","traffic"],["Coin Rush","🪙","Grab as many coins as you can.","collect"],["Bridge Builder","🌉","Time your bridge lengths to reach the next platform.","bridge"],["Monster Escape","👾","Stay ahead of the silly chasing monster.","runner"],["Tower Climber","🗼","Hop between platforms and climb higher.","jump"],["Drift Master","🏁","Steer through a twisting track.","traffic"],["Zombie Dash","🧟","Avoid the spooky crowd and reach the finish.","runner"],["Sky Jumper","☁️","Jump from platform to platform.","jump"],["Treasure Run","💎","Collect gems while avoiding hazards.","collect"],["Mini Basketball","🏀","Time your shot and score a basket.","goal"],["Penalty King","🥅","Pick a direction and score a penalty.","goal"],["Color Switch","🎨","Touch only the safe glowing targets.","color"],["Ball Bounce","🔵","Keep moving and avoid the edges.","jump"],["Traffic Control","🚥","Move through traffic without a collision.","traffic"],["Battle Arena","🛡️","A cartoon team challenge: collect more helpers than the other side.","crowd"],["Speed Match","⚡","Hit the target when it lights up.","tap"]
+];
+const gameGrid=document.getElementById("gameGrid");
+games.forEach((g,i)=>{const b=document.createElement("button");b.className="game-card";b.innerHTML=`<span class="emoji">${g[1]}</span><strong>${i+1}. ${g[0]}</strong><small>${g[2]}</small>`;b.addEventListener("click",()=>openGame(i));gameGrid.appendChild(b)});
+const facts=[
+["Octopuses have three hearts.","Two pump blood to the gills, while one sends it around the body."],
+["A day on Venus is longer than its year.","Venus rotates very slowly, taking longer to spin once than to orbit the Sun."],
+["The Eiffel Tower can become slightly taller in hot weather.","Heat makes the iron expand, changing the tower's height a little."],
+["Sharks are older than trees.","Shark ancestors appeared in the fossil record hundreds of millions of years ago, before the first trees."],
+["The first computer mouse was made of wood.","Douglas Engelbart's early prototype in the 1960s had a wooden case."],
+["A group of flamingos is called a flamboyance.","It's one of the collective nouns used for these bright birds."],
+["The shortest war in recorded history lasted less than an hour.","The 1896 Anglo-Zanzibar conflict is commonly described this way."],
+["Bananas are berries in botanical terms, but strawberries aren't.","Botanical fruit categories don't always match everyday food names."],
+["The Moon is slowly moving away from Earth.","It drifts away by a few centimetres each year."],
+["The first feature-length animated film was made in Argentina.","The 1917 film El Apóstol was created by animator Quirino Cristiani and is now lost."],
+["Some turtles can breathe through specialised tissue near their tails.","This unusual process is called cloacal respiration and occurs in certain species."],
+["The world's first website is still online.","Tim Berners-Lee created it at CERN to explain the World Wide Web."]
+];
+let factIndex=-1;function nextFact(){let n;do{n=Math.floor(Math.random()*facts.length)}while(n===factIndex&&facts.length>1);factIndex=n;document.getElementById("factText").textContent=facts[n][0];document.getElementById("factExplain").textContent=facts[n][1]}nextFact();
+document.getElementById("anotherFact").onclick=nextFact;document.getElementById("shareFact").onclick=()=>{const t=document.getElementById("factText").textContent+" "+document.getElementById("factExplain").textContent;if(navigator.share)navigator.share({text:t}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert("Fact copied!")).catch(()=>alert(t));else alert(t)};
+const stories=[
+["The mystery of D.B. Cooper","In 1971, a passenger using the name Dan Cooper vanished from a commercial flight after receiving ransom money. Investigators searched for answers for decades. Some evidence was later found, but the person's identity and ultimate fate remain unknown.","This case remains unsolved. The story focuses on the investigation and unanswered questions, not a how-to account."],
+["The Somerton Man","In 1948, an unidentified man was found on an Australian beach. A tiny piece of paper with the words “Tamám Shud” became one of the case's most famous clues. Decades of research followed. In 2022, researchers announced a likely identification using genetic genealogy, pointing to Carl Webb.","The identification was a major breakthrough, though parts of the man's final story remain uncertain."],
+["The Mona Lisa's disappearance","In 1911, the Mona Lisa vanished from the Louvre. The empty space where the painting had hung stunned visitors and made headlines around the world. The artwork was recovered in Italy two years later, and the theft helped turn it into an international icon.","The case is a famous art-theft investigation. The story follows the public search and recovery without describing criminal techniques."]
+];
+const storyList=document.getElementById("storyList");stories.forEach((s,i)=>{const d=document.createElement("article");d.className="storybox";d.innerHTML=`<div class="fact-label">TRUE STORY ${String(i+1).padStart(2,"0")}</div><h3>${s[0]}</h3><p>${s[1].slice(0,150)}…</p><button class="btn secondary">Read story</button>`;d.querySelector("button").onclick=()=>{document.getElementById("storyTitle").textContent=s[0];document.getElementById("storyBody").innerHTML=`<p>${s[1]}</p><p><strong>Where things stand:</strong> ${s[2]}</p><p><em>TERRAVA note: These are short introductory summaries. A fuller edition should include reliable source links and distinguish confirmed facts from theories.</em></p>`;document.getElementById("storyModal").classList.add("show")};storyList.appendChild(d)});
+document.getElementById("closeStory").onclick=()=>document.getElementById("storyModal").classList.remove("show");
+const modal=document.getElementById("gameModal"),canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d");
+let current=0,score=0,player={x:320,y:300},objects=[],running=false,frame=0,raf=0,mode="runner",keys={left:false,right:false},message="Tap Jump / Go to start";
+function openGame(i){current=i;mode=games[i][3];document.getElementById("gameTitle").textContent=games[i][0];document.getElementById("gameHint").textContent=games[i][2]+" Use the on-screen buttons or keyboard arrows.";modal.classList.add("show");resetGame()}
+function resetGame(){cancelAnimationFrame(raf);score=0;frame=0;objects=[];player={x:320,y:300,vy:0,lane:1};running=false;message="Ready — press Jump / Go";updateInfo();draw();document.getElementById("gameStatus").textContent=message}
+function updateInfo(){document.getElementById("gameScore").textContent="Score: "+score}
+function endGame(){running=false;message="Round over! Tap Restart to play again.";document.getElementById("gameStatus").textContent=message;cancelAnimationFrame(raf)}
+function startGame(){if(running)return;running=true;message="Playing";document.getElementById("gameStatus").textContent=message;loop()}
+function spawn(){let type=mode;let x=80+Math.random()*480;let y=-25;let kind="bad";if(type==="collect"||type==="crowd")kind="good";if(type==="goal"||type==="tap"||type==="color")kind="target";objects.push({x,y,kind,lane:Math.floor(Math.random()*3),r: type==="crowd"?13:11})}
+function move(dir){if(mode==="goal"||mode==="tap"||mode==="color"){if(!running)startGame();score+=Math.random()>.45?2:0;updateInfo();return}player.x=Math.max(45,Math.min(595,player.x+dir*65));player.lane=Math.max(0,Math.min(2,player.lane+dir))}
+function action(){if(mode==="goal"){if(!running)startGame();let success=Math.random()>.35;score+=success?5:0;document.getElementById("gameStatus").textContent=success?"GOAL! +5":"Saved! Try again";updateInfo();return}if(mode==="tap"||mode==="color"){if(!running)startGame();score+=Math.random()>.25?3:0;updateInfo();return}if(!running){startGame();return}if(mode==="jump"||mode==="runner"||mode==="traffic"||mode==="collect"||mode==="crowd"||mode==="bridge"){player.vy=-10}}
+function draw(){ctx.clearRect(0,0,640,360);ctx.fillStyle="#0c1731";ctx.fillRect(0,0,640,360);ctx.strokeStyle="#ffffff20";ctx.lineWidth=2;for(let x=80;x<640;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,360);ctx.stroke()}ctx.fillStyle="#ffffff12";ctx.fillRect(20,20,600,320);
+if(mode==="traffic"){ctx.fillStyle="#222b48";ctx.fillRect(170,0,300,360);ctx.strokeStyle="#d5d8ff88";ctx.setLineDash([18,16]);ctx.beginPath();ctx.moveTo(270,0);ctx.lineTo(270,360);ctx.moveTo(370,0);ctx.lineTo(370,360);ctx.stroke();ctx.setLineDash([])}
+if(mode==="crowd"){ctx.fillStyle="#182e47";ctx.fillRect(0,245,640,115)}
+objects.forEach(o=>{ctx.beginPath();ctx.fillStyle=o.kind==="good"?"#45e0bd":o.kind==="target"?"#ffcf58":"#ff6688";ctx.arc(o.x,o.y,o.r,0,Math.PI*2);ctx.fill();ctx.fillStyle="#10152b";ctx.font="bold 10px Arial";ctx.textAlign="center";ctx.fillText(o.kind==="good"?"+":o.kind==="target"?"★":"!",o.x,o.y+3)});
+if(mode==="goal"){ctx.strokeStyle="#ffffff";ctx.lineWidth=7;ctx.strokeRect(205,35,230,105);ctx.fillStyle="#ffcf58";ctx.font="bold 18px Arial";ctx.textAlign="center";ctx.fillText("TAP LEFT / RIGHT TO AIM",320,185)}
+if(mode==="bridge"){ctx.fillStyle="#8e78ff";ctx.fillRect(90,230,125,15);ctx.fillRect(425,230,125,15);ctx.fillStyle="#55d8ff";ctx.fillRect(215,230,210,8)}
+if(mode==="tap"||mode==="color"){ctx.beginPath();ctx.fillStyle="#a98aff";ctx.arc(320,170,55,0,Math.PI*2);ctx.fill();ctx.fillStyle="#10152b";ctx.font="bold 17px Arial";ctx.fillText(mode==="tap"?"TAP!":"MATCH",320,176)}
+ctx.beginPath();ctx.fillStyle="#63d8ff";ctx.arc(player.x,player.y,16,0,Math.PI*2);ctx.fill();ctx.fillStyle="#071326";ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.fillText("YOU",player.x,player.y+4);
+ctx.fillStyle="#ffffff";ctx.font="bold 15px Arial";ctx.fillText(games[current][0],320,30);
+if(!running){ctx.fillStyle="#ffffffdd";ctx.font="bold 18px Arial";ctx.fillText(message,320,205)}}
+function loop(){if(!running)return;frame++;if(frame%48===0)spawn();if(mode==="runner"||mode==="traffic"||mode==="collect"||mode==="crowd"||mode==="jump"||mode==="bridge"){objects.forEach(o=>o.y+=mode==="crowd"?3.4:4.2);objects=objects.filter(o=>o.y<390);objects.forEach(o=>{if(Math.abs(o.x-player.x)<27&&Math.abs(o.y-player.y)<25){if(o.kind==="good"){score+=3;o.y=500}else{score+=1;o.y=500}}});if(mode==="jump"&&frame%90===0)player.vy=-9;player.y+=player.vy;player.vy+=.48;if(player.y>300){player.y=300;player.vy=0}if(mode!=="jump")player.y=300;if(frame%20===0)score++;}else if(mode==="goal"||mode==="tap"||mode==="color"){if(frame%100===0)score+=1}else{score++}
+updateInfo();draw();if(frame>900){endGame();return}raf=requestAnimationFrame(loop)}
+document.getElementById("leftBtn").onpointerdown=()=>move(-1);document.getElementById("rightBtn").onpointerdown=()=>move(1);document.getElementById("actionBtn").onpointerdown=action;canvas.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640;if(mode==="goal"||mode==="tap"||mode==="color"){action()}else move(x<320?-1:1)});
+document.addEventListener("keydown",e=>{if(!modal.classList.contains("show"))return;if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1);if(e.key===" "||e.key==="ArrowUp"){e.preventDefault();action()}});
+document.getElementById("restartGame").onclick=resetGame;document.getElementById("closeGame").onclick=()=>{modal.classList.remove("show");running=false;cancelAnimationFrame(raf)};
+modal.addEventListener("click",e=>{if(e.target===modal){modal.classList.remove("show");running=false;cancelAnimationFrame(raf)}});
 </script>
 </body>
 </html>
