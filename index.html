@@ -51,12 +51,6 @@ button.small-btn{padding:8px 12px;font-size:13px;border-radius:8px}
 .country-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
 .country-name{display:flex;align-items:center;gap:10px}
 .country-name span:first-child{font-size:22px}
-.stranger-box{margin-top:14px;padding:14px;border-radius:12px;background:#0d1620;border:1px solid var(--line)}
-.chat-log{max-height:220px;overflow-y:auto;margin-top:10px;padding:10px;border-radius:10px;background:#080d12;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.msg{padding:8px 10px;border-radius:9px;font-size:13px;max-width:85%;line-height:1.45;word-break:break-word}
-.msg-me{align-self:flex-end;background:#183529;color:var(--white);border:1px solid #2d5e49}
-.msg-them{align-self:flex-start;background:#16222e;color:var(--white);border:1px solid var(--line)}
-.msg-sys{align-self:center;color:var(--muted);font-size:12px;text-align:center}
 .notice{border:1px solid #665333;background:#241e13;color:#e8d6a7;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
 footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var(--muted);margin-top:40px;font-size:13px}
 @media(max-width:650px){nav{display:none}.search,.qa-row{flex-direction:column}}
@@ -81,7 +75,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var
  <h1>Discover the <span>world.</span></h1>
  <p>Search any country for instant amazing facts, live local time, and fast Q&amp;A.</p>
  <form class="search" onsubmit="searchCountry(event)">
-  <input id="search" list="country-options" placeholder="Search any country (e.g. Zimbabwe, Japan)...">
+  <input id="search" list="country-options" placeholder="Search any country (e.g. India, Japan)...">
   <datalist id="country-options"></datalist>
   <button type="submit">Explore</button>
  </form>
@@ -109,7 +103,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var
 
 <section id="connect" class="section">
  <h2>TERRAVA Connect 🌍</h2>
- <p>Tap to chat randomly with any available stranger.</p>
+ <p>Pick an interest room and select a country.</p>
  <div class="topic-row" id="topic-filters">
   <button class="secondary small-btn active-pill" data-topic="All Topics" onclick="selectTopic('All Topics')">All Topics</button>
   <button class="secondary small-btn" data-topic="Sports & Football" onclick="selectTopic('Sports & Football')">Sports &amp; Football</button>
@@ -122,13 +116,12 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var
   <p>Loading communities...</p>
  </div>
  <div class="card section" id="community-detail">
-  <div class="eyebrow">RANDOM ANONYMOUS CHAT</div>
-  <h3>Ready when you are</h3>
-  <p>Random matching across all users · Location hidden · Text only (no pics or videos).</p>
-  <div id="stranger-panel"></div>
+  <div class="eyebrow">SELECTED ROOM</div>
+  <h3>Choose a country above</h3>
+  <p>Select any country to view its room and check Turnstile.</p>
  </div>
  <div class="notice section">
-  Stranger matching is random, text-only, and hides where you are from. Requires your Firebase Realtime Database URL when configured. Do not share personal info.
+  Live member counts and public chat rooms will go live once connected to a secure backend database.
  </div>
  <div id="terrava-turnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAGv0AfyHZFO3cnWZ"></div>
 </section>
@@ -139,22 +132,6 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var
 </footer>
 
 <script>
-// Paste your Firebase Realtime Database URL below (no trailing slash), e.g.:
-// const FIREBASE_DB_URL="https://your-project-default-rtdb.firebaseio.com";
-const FIREBASE_DB_URL="";
-
-const FALLBACK_COUNTRIES=[
- {name:"Zimbabwe",alpha2Code:"ZW",alpha3Code:"ZWE",capital:"Harare",region:"Africa",subregion:"Southern Africa",population:16665409,area:390757,latlng:[-20,30],languages:["English","Shona","Ndebele"],currencies:["United States dollar","Zimbabwe Gold"],borders:["BWA","MOZ","ZAF","ZMB"],callingCodes:["263"]},
- {name:"Nigeria",alpha2Code:"NG",alpha3Code:"NGA",capital:"Abuja",region:"Africa",subregion:"Western Africa",population:223804632,area:923768,latlng:[10,8],languages:["English"],currencies:["Nigerian naira"],borders:["BEN","CMR","TCD","NER"],callingCodes:["234"]},
- {name:"South Africa",alpha2Code:"ZA",alpha3Code:"ZAF",capital:"Pretoria",region:"Africa",subregion:"Southern Africa",population:60414495,area:1221037,latlng:[-29,24],languages:["Zulu","Xhosa","Afrikaans","English"],currencies:["South African rand"],borders:["BWA","LSO","MOZ","NAM","SWZ","ZWE"],callingCodes:["27"]},
- {name:"Kenya",alpha2Code:"KE",alpha3Code:"KEN",capital:"Nairobi",region:"Africa",subregion:"Eastern Africa",population:55100586,area:580367,latlng:[1,38],languages:["English","Swahili"],currencies:["Kenyan shilling"],borders:["ETH","SOM","SSD","TZA","UGA"],callingCodes:["254"]},
- {name:"United Kingdom",alpha2Code:"GB",alpha3Code:"GBR",capital:"London",region:"Europe",subregion:"Northern Europe",population:67736802,area:242495,latlng:[54,-2],languages:["English"],currencies:["British pound"],borders:["IRL"],callingCodes:["44"]},
- {name:"United States",alpha2Code:"US",alpha3Code:"USA",capital:"Washington, D.C.",region:"Americas",subregion:"North America",population:339996563,area:9833517,latlng:[38,-97],languages:["English"],currencies:["United States dollar"],borders:["CAN","MEX"],callingCodes:["1"]},
- {name:"India",alpha2Code:"IN",alpha3Code:"IND",capital:"New Delhi",region:"Asia",subregion:"Southern Asia",population:1428627663,area:3287263,latlng:[20,77],languages:["Hindi","English"],currencies:["Indian rupee"],borders:["BGD","BTN","MMR","CHN","NPL","PAK"],callingCodes:["91"]},
- {name:"Japan",alpha2Code:"JP",alpha3Code:"JPN",capital:"Tokyo",region:"Asia",subregion:"Eastern Asia",population:123294513,area:377930,latlng:[36,138],languages:["Japanese"],currencies:["Japanese yen"],borders:[],callingCodes:["81"]},
- {name:"Brazil",alpha2Code:"BR",alpha3Code:"BRA",capital:"Brasília",region:"Americas",subregion:"South America",population:216422446,area:8515767,latlng:[-10,-55],languages:["Portuguese"],currencies:["Brazilian real"],borders:["ARG","BOL","COL","GUF","GUY","PRY","PER","SUR","URY","VEN"],callingCodes:["55"]}
-];
-
 let countries=[];
 let activeTopic="All Topics";
 let selectedCommunityCode="";
@@ -164,15 +141,6 @@ let quizStreak=0;
 let bestStreak=0;
 let currentQuizCountry=null;
 let quizAnswered=false;
-
-const sessionId="u_"+Math.random().toString(36).slice(2,10)+"_"+Date.now().toString(36);
-let strangerState="idle"; // idle | searching | matched
-const RANDOM_QUEUE_KEY="ANON_RANDOM";
-let currentQueueKey="";
-let currentChatId="";
-let pollTimer=null;
-let seenMessageIds=new Set();
-let chatMessages=[];
 
 const COUNTRY_SPOTLIGHTS={
  "IND":[
@@ -204,21 +172,6 @@ const COUNTRY_SPOTLIGHTS={
   "Combines historic temples and gardens with modern cities and rail.",
   "Renowned for food craft, anime, gaming, and four distinct seasons.",
   "Known for seasonal scenery from spring blossoms to snowy mountains."
- ],
- "NGA":[
-  "Africa's most populous nation, famous for Afrobeats, Nollywood, and vibrant street energy.",
-  "Home to hundreds of ethnic groups and major commercial hubs like Lagos and Abuja.",
-  "Known for bold flavors, hospitality, and rich cultural traditions."
- ],
- "ZAF":[
-  "Known as the Rainbow Nation with 12 official languages and diverse landscapes.",
-  "Spans coastlines, mountains, safaris, and major cities like Johannesburg and Cape Town.",
-  "Renowned for music, sports, and wildlife conservation."
- ],
- "KEN":[
-  "Famous for wildlife safaris in the Maasai Mara and long-distance running legends.",
-  "Home to Nairobi—a major East African tech and cultural hub—and Indian Ocean beaches.",
-  "Known for Swahili culture, warm hospitality, and scenic highlands."
  ]
 };
 
@@ -227,10 +180,7 @@ const COUNTRY_FOOD={
  "IND":"Staple foods in India vary by region, with rice, wheat/roti, lentils (dal), vegetables, and spices at the core of everyday meals.",
  "ZWE":"Sadza (cooked maize meal) is a staple in Zimbabwe, often paired with greens/relishes, beans, or meat.",
  "JPN":"Rice is a staple in Japan, often served with soup, fish or meat, pickled vegetables, and seasonal dishes.",
- "BRA":"Rice and beans, cassava/farofa, beef, and tropical fruits are everyday staples across Brazil.",
- "NGA":"Staples in Nigeria include rice (such as jollof and fried rice), cassava/garri/fufu, yam, beans, and rich soups with fish or meat.",
- "ZAF":"Maize meal (pap/mealie meal) is a core staple in South Africa, often served with meat, stews, or greens alongside braai and diverse local dishes.",
- "KEN":"Ugali (cooked maize meal) and rice are everyday staples in Kenya, typically eaten with sukuma wiki (collard greens), beans, or meat."
+ "BRA":"Rice and beans, cassava/farofa, beef, and tropical fruits are everyday staples across Brazil."
 };
 
 const COUNTRY_PEOPLE={
@@ -238,10 +188,7 @@ const COUNTRY_PEOPLE={
  "ZWE":"The vast majority of Zimbabwe's population is Black African (primarily Shona and Ndebele peoples), alongside smaller minority communities.",
  "USA":"The United States is diverse; Black Americans make up roughly 13–14% of the population alongside White, Hispanic/Latino, Asian, Indigenous, and multiracial communities.",
  "GBR":"The United Kingdom is majority White, with a notable Black British population (around 4% overall, and higher in major cities like London).",
- "BRA":"Brazil has a large mixed-race (Pardo) and Black (Preto) population—together making up over half of the country—alongside White and smaller Asian/Indigenous groups.",
- "NGA":"The vast majority of Nigeria's population is Black African across major groups like Hausa-Fulani, Yoruba, and Igbo, alongside many other ethnic groups.",
- "ZAF":"South Africa is predominantly Black African (around 80%+), alongside Coloured, White, and Indian/Asian communities.",
- "KEN":"The vast majority of Kenya's population is Black African across diverse groups including Kikuyu, Luhya, Kalenjin, Luo, and Kamba, plus smaller communities."
+ "BRA":"Brazil has a large mixed-race (Pardo) and Black (Preto) population—together making up over half of the country—alongside White and smaller Asian/Indigenous groups."
 };
 
 const $=id=>document.getElementById(id);
@@ -254,7 +201,6 @@ function initPreferences(){
  }catch(_){}
  updateLiteButton();
  updateStreakDisplay();
- renderStrangerPanel();
 }
 
 function updateLiteButton(){
@@ -290,7 +236,7 @@ function capitalName(c){
  return Array.isArray(c.capital) ? c.capital[0] : c.capital || "Not listed";
 }
 function flagEmoji(c){
- const code=c.alpha2Code || c.cca2 || "";
+ const code=c.alpha2Code || "";
  if(code.length!==2)return "🌍";
  return String.fromCodePoint(
   ...[...code.toUpperCase()].map(ch=>127397+ch.charCodeAt(0))
@@ -351,14 +297,8 @@ function getCountryClockInfo(c){
  const now=new Date();
  const utcMs=now.getTime()+(now.getTimezoneOffset()*60000);
  const targetDate=new Date(utcMs+(offset*3600000));
-
- let hours24=targetDate.getHours();
- const mins=String(targetDate.getMinutes()).padStart(2,"0");
- const period=hours24>=12 ? "pm" : "am";
- let hours12=hours24%12;
- if(hours12===0)hours12=12;
-
- return `${hours12}:${mins} ${period}`;
+ const timeStr=targetDate.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ return `${timeStr} · UTC${offset>=0?"+":""}${offset} (est.)`;
 }
 
 function refreshCountryClocks(){
@@ -374,51 +314,24 @@ function refreshCountryClocks(){
  }
 }
 
-async function fetchWithTimeout(url,ms=4500){
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),ms);
- try{
-  const res=await fetch(url,{signal:controller.signal});
-  if(!res.ok)throw new Error("HTTP "+res.status);
-  return res.json();
- }finally{
-  clearTimeout(timer);
- }
-}
-
-function applyCountries(list,sourceLabel){
- countries=list
-  .filter(c=>countryName(c)!=="Unknown")
-  .sort((a,b)=>countryName(a).localeCompare(countryName(b)));
- $("country-options").innerHTML=countries.map(c=>`<option value="${safeText(countryName(c))}">`).join("");
- $("load-status").textContent=`✓ ${countries.length} countries ready (${sourceLabel}).`;
- showCommunities();
- newQuiz();
-}
-
 async function loadCountries(){
- const sources=[
-  {
-   label:"countries.dev",
-   url:"https://countries.dev/countries?fields=name,alpha2Code,alpha3Code,capital,region,subregion,population,area,latlng,languages,currencies,borders,flag,callingCodes"
-  },
-  {
-   label:"restcountries",
-   url:"https://restcountries.com/v3.1/all?fields=name,cca2,cca3,capital,region,subregion,population,area,latlng,languages,currencies,borders,flags,idd"
-  }
- ];
+ try{
+  const url="https://countries.dev/countries?fields=name,alpha2Code,alpha3Code,capital,region,subregion,population,area,latlng,languages,currencies,borders,flag,callingCodes";
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Error "+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data)||!data.length)throw new Error("Empty country list");
 
- for(const src of sources){
-  try{
-   const data=await fetchWithTimeout(src.url,4500);
-   if(Array.isArray(data) && data.length>0){
-    applyCountries(data,src.label);
-    return;
-   }
-  }catch(_){}
+  countries=data.sort((a,b)=>countryName(a).localeCompare(countryName(b)));
+  $("country-options").innerHTML=countries.map(c=>`<option value="${safeText(countryName(c))}">`).join("");
+  $("load-status").textContent="✓ "+countries.length+" countries ready.";
+
+  showCommunities();
+  newQuiz();
+ }catch(error){
+  console.error(error);
+  $("load-status").textContent="Could not load countries: "+error.message;
  }
-
- applyCountries(FALLBACK_COUNTRIES,"built-in list");
 }
 
 function findCountry(value){
@@ -427,7 +340,7 @@ function findCountry(value){
  return countries.find(c=>
   countryName(c).toLowerCase()===term ||
   countryCode(c).toLowerCase()===term ||
-  (c.alpha2Code || c.cca2 || "").toLowerCase()===term
+  (c.alpha2Code||"").toLowerCase()===term
  ) || countries.find(c=>countryName(c).toLowerCase().includes(term));
 }
 
@@ -464,13 +377,20 @@ function showCountry(c,shouldScroll=true){
  const name=countryName(c);
  const flag=flagEmoji(c);
  const facts=getAmazingFacts(c);
- const flagUrl=c.flag || c.flags?.png || c.flags?.svg || "";
- const flagImage=(!liteMode && flagUrl && /^https:\/\//.test(flagUrl))
-  ? `<img class="flag-image" src="${safeText(flagUrl)}" alt="Flag of ${safeText(name)}">`
+ const flagImage=(!liteMode && c.flag && /^https:\/\//.test(c.flag))
+  ? `<img class="flag-image" src="${safeText(c.flag)}" alt="Flag of ${safeText(name)}">`
   : "";
 
  $("result").style.display="block";
- $("result").innerHTML=` <div class="flag">${flag}</div> <h2>${safeText(name)}</h2> <div id="country-live-clock" class="clock-pill">🕒 Local time: ${safeText(getCountryClockInfo(c))}</div> ${flagImage} <div class="highlights-box"> <h3>Amazing facts about ${safeText(name)}</h3> <ul class="highlights-list"> ${facts.map(item=>`<li>${safeText(item)}</li>`).join("")}
+ $("result").innerHTML=`
+  <div class="flag">${flag}</div>
+  <h2>${safeText(name)}</h2>
+  <div id="country-live-clock" class="clock-pill">🕒 Local time: ${safeText(getCountryClockInfo(c))}</div>
+  ${flagImage}
+  <div class="highlights-box">
+   <h3>Amazing facts about ${safeText(name)}</h3>
+   <ul class="highlights-list">
+    ${facts.map(item=>`<li>${safeText(item)}</li>`).join("")}
    </ul>
   </div>
   <div class="fact">Capital: <b>${safeText(capitalName(c))}</b></div>
@@ -546,7 +466,7 @@ function askCountryQuestion(event){
  }else if(q.includes("phone") || q.includes("call") || q.includes("dial") || q.includes("code")){
   reply=codesList
    ? `Calling code for ${name}: +${codesList.replace(/^\++/,"")}.`
-   : `Country codes for ${name}: ${c.alpha2Code || c.cca2 || "N/A"} / ${code || "N/A"}.`;
+   : `Country codes for ${name}: ${c.alpha2Code || "N/A"} / ${code || "N/A"}.`;
  }else if(q.includes("region") || q.includes("continent") || q.includes("where")){
   reply=`${name} is in ${c.region || "Not listed"}${c.subregion ? ` (${c.subregion})` : ""}.`;
  }else{
@@ -627,118 +547,41 @@ function showCommunities(){
  `).join("");
 }
 
-function dbBaseUrl(){
- return String(FIREBASE_DB_URL||"").trim().replace(/\/+$/,"");
-}
-
-function makeRandomQueueKey(){
- return RANDOM_QUEUE_KEY;
-}
-
-async function dbRequest(path,method="GET",body=null){
- const base=dbBaseUrl();
- if(!base)throw new Error("FIREBASE_DB_URL is not configured yet.");
- const opts={method,headers:{}};
- if(body!==null){
-  opts.headers["Content-Type"]="application/json";
-  opts.body=JSON.stringify(body);
- }
- const res=await fetch(`${base}/${path}.json`,opts);
- if(!res.ok)throw new Error("Database error "+res.status);
- return res.json();
-}
-
-function hasDisallowedMedia(text){
- const lower=String(text||"").toLowerCase();
- if(lower.includes("data:image/") || lower.includes("data:video/") || lower.includes("blob:"))return true;
- return /\bhttps?:\/\/\S+\.(png|jpe?g|gif|webp|avif|svg|mp4|mov|webm|m4v|avi|mkv)(\?\S*)?\b/i.test(text);
-}
-
-function renderStrangerPanel(){
- const panel=$("stranger-panel");
- if(!panel)return;
- let statusLine="Random stranger pool · Location hidden · Text only";
- if(strangerState==="searching")statusLine="Finding a random available stranger · Location hidden...";
- if(strangerState==="matched")statusLine="Connected with a random stranger · Location hidden · Text only";
-
- const controlsHtml = strangerState==="idle"
-  ? `<button type="button" onclick="startStrangerSearch()">Talk with a stranger</button>`
-  : `
-    <button type="button" onclick="startStrangerSearch()">Next stranger</button>
-    <button type="button" class="secondary" onclick="leaveStrangerChat()">Leave chat</button>
-   `;
-
- const chatHtml = strangerState==="matched" ? `
-  <div id="stranger-chat-log" class="chat-log"></div>
-  <form class="qa-row" onsubmit="sendStrangerMessage(event)">
-   <input id="stranger-input" maxlength="400" autocomplete="off" placeholder="Type text only (no pics or videos)...">
-   <button type="submit">Send</button>
-  </form>
- ` : "";
-
- panel.innerHTML=`
-  <div class="stranger-box">
-   <p class="small" style="margin:0">${safeText(statusLine)}</p>
-   <div class="action-row">${controlsHtml}</div>
-   ${chatHtml}
+function openCommunity(code,shouldScroll=true){
+ const c=findCountry(code);
+ if(!c)return;
+ selectedCommunityCode=countryCode(c);
+ const topicName=activeTopic==="All Topics" ? "General & All Topics" : activeTopic;
+ $("community-detail").innerHTML=`
+  <div class="flag">${flagEmoji(c)}</div>
+  <div class="eyebrow">${safeText(topicName.toUpperCase())}</div>
+  <h3>${safeText(countryName(c))}</h3>
+  <div id="community-live-clock" class="clock-pill">🕒 Local time: ${safeText(getCountryClockInfo(c))}</div>
+  <div class="fact">Room focus: <b>${safeText(topicName)}</b></div>
+  <div class="fact">Live chat &amp; online count: <b>Coming soon</b></div>
+  <div class="action-row">
+   <button onclick="requestCommunityPreview('${safeText(countryCode(c))}')">Verify Turnstile</button>
   </div>
+  <div id="turnstile-status" class="small" style="margin-top:8px"></div>
  `;
-
- if(strangerState==="matched")redrawChatMessages();
+ if(shouldScroll)$("community-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function redrawChatMessages(){
- const log=$("stranger-chat-log");
- if(!log)return;
- log.innerHTML="";
- for(const m of chatMessages){
-  const div=document.createElement("div");
-  div.className="msg "+(m.cls || "msg-them");
-  div.textContent=String(m.text || "");
-  log.appendChild(div);
- }
- log.scrollTop=log.scrollHeight;
-}
-
-function clearStrangerLoop(){
- if(pollTimer){
-  clearInterval(pollTimer);
-  pollTimer=null;
- }
-}
-
-async function startStrangerSearch(){
+function requestCommunityPreview(code){
  const token=verifyTerravaTurnstile();
  if(!token)return;
-
- const base=dbBaseUrl();
- if(!base){
-  alert("Add your Firebase Realtime Database URL in FIREBASE_DB_URL inside index.html to enable live stranger matching.");
-  return;
+ const c=findCountry(code);
+ const name=c ? countryName(c) : "this country";
+ const el=$("turnstile-status");
+ if(el){
+  el.className="status";
+  el.textContent=`✓ Turnstile verified for ${name} (${activeTopic}).`;
  }
+}
 
- clearStrangerLoop();
- await leaveStrangerChat(true);
-
- currentQueueKey=makeRandomQueueKey();
- currentChatId="";
- seenMessageIds=new Set();
- chatMessages=[{cls:"msg-sys",text:"Matched randomly! Text only—your location is hidden."}];
- strangerState="searching";
- renderStrangerPanel();
-
- try{
-  const now=Date.now();
-  await dbRequest(`queue/${currentQueueKey}/${sessionId}`,"PUT",{
-   userId:sessionId,
-   matchedChatId:"",
-   updatedAt:now
-  });
-
-  pollTimer=setInterval(pollStrangerMatch,1800);
-  await pollStrangerMatch();
- }catch(err){
-  console.error(err);
-  strangerState="idle";
-  renderStrangerPanel();
-  alert("
+setInterval(refreshCountryClocks,1000);
+initPreferences();
+loadCountries();
+</script>
+</body>
+</html>
