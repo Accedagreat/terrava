@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<title>TERRAVA — Crypto Intelligence</title>
+<style>
+:root{--bg:#080d12;--panel:#111a23;--line:#263440;--green:#8ee6bd;--muted:#91a2b1;--white:#edf5f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif}
+header{padding:22px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#080d12ee;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--green)}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:500}
+.status{font-size:11px;color:var(--green)}
+main{max-width:850px;margin:auto;padding:30px 17px}
+.hero{text-align:center;padding:30px 0 25px}
+.hero h1{font-size:clamp(30px,7vw,49px);margin:0 0 12px;letter-spacing:-2px}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:14px;line-height:1.7}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:17px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 9px}
+select,input{width:100%;background:#091118;color:white;border:1px solid var(--line);border-radius:10px;padding:15px;font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.field{margin-bottom:17px}
+button{width:100%;border:0;border-radius:10px;padding:15px;background:var(--green);color:#08140f;font-size:15px;font-weight:850;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+.section-title{font-size:14px;font-weight:800;margin-bottom:14px}
+.result{display:none}
+.result.show{display:block}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{font-size:11px;padding:7px 10px;border-radius:20px;background:#1a3029;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#0a1219;border:1px solid var(--line);padding:13px;border-radius:11px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.stat strong{font-size:14px;overflow-wrap:anywhere}
+.rowitem{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rowitem:last-child{border:0}
+.rowitem span:first-child{color:var(--muted)}
+.good{color:var(--green)}
+.warn{color:#f4c778}
+.bad{color:#ff8585}
+.address{overflow-wrap:anywhere;font-size:12px;color:#c5d4df;line-height:1.7}
+.history-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
+.history-item:last-child{border:0}
+.history-item a{color:var(--green);text-decoration:none}
+.hidden{display:none!important}
+@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}.card{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TERRAVA<small>CRYPTO INTELLIGENCE</small></div>
+<div class="status">● SCANNER ONLINE</div>
+</header>
+<main>
+<div class="hero">
+<h1>Know before<br>you <span>send.</span></h1>
+<p>Investigate crypto wallet addresses.<br>Check public blockchain information before making a transaction.</p>
+</div>
+<div class="card">
+<div class="section-title">WALLET ADDRESS SCANNER</div>
+<div class="field">
+<label>SELECT BLOCKCHAIN</label>
+<select id="network">
+<option value="auto">Auto-detect supported network</option>
+<option value="btc">Bitcoin (BTC)</option>
+<option value="eth">Ethereum (ETH)</option>
+<option value="sol">Solana (SOL)</option>
+<option value="bnb">BNB Chain (BNB)</option>
+<option value="polygon">Polygon (POL)</option>
+<option value="base">Base</option>
+<option value="arb">Arbitrum</option>
+<option value="op">Optimism</option>
+<option value="avax">Avalanche C-Chain</option>
+<option value="trx">TRON (TRX)</option>
+<option value="xrp">XRP Ledger</option>
+</select>
+</div>
+<div class="field">
+<label>PASTE WALLET ADDRESS</label>
+<input id="address" placeholder="Enter public wallet address..." autocomplete="off" spellcheck="false">
+</div>
+<button id="scan" onclick="scanWallet()">SCAN ADDRESS →</button>
+<div class="note">Public addresses only. Never enter a private key, password or recovery phrase. Network auto-detection may be ambiguous for addresses shared by multiple chains.</div>
+</div>
+<div id="loading" class="card hidden">
+<div class="section-title">INVESTIGATING ADDRESS</div>
+<p style="color:var(--green);font-size:13px">Connecting to public blockchain data...</p>
+</div>
+<div id="result" class="result">
+<div class="card">
+<div class="result-head"><div class="section-title">SCAN REPORT</div><span class="pill" id="networkName">NETWORK</span></div>
+<div class="address" id="scannedAddress"></div>
+<div class="grid" style="margin-top:17px">
+<div class="stat"><small>ADDRESS FORMAT</small><strong id="format">—</strong></div>
+<div class="stat"><small>NETWORK</small><strong id="networkValue">—</strong></div>
+<div class="stat"><small>NATIVE BALANCE</small><strong id="balance">—</strong></div>
+<div class="stat"><small>PUBLIC ACTIVITY</small><strong id="activity">—</strong></div>
+</div>
+</div>
+<div class="card">
+<div class="section-title">SECURITY ASSESSMENT</div>
+<div class="rowitem"><span>Address validity</span><strong id="validity">—</strong></div>
+<div class="rowitem"><span>Smart contract</span><strong id="contract">—</strong></div>
+<div class="rowitem"><span>Blockchain activity</span><strong id="activityRisk">—</strong></div>
+<div class="rowitem"><span>Scam database</span><strong id="scam">Not checked</strong></div>
+<div class="rowitem"><span>Overall assessment</span><strong id="overall">—</strong></div>
+<p class="note" id="riskExplanation"></p>
+</div>
+<div class="card">
+<div class="section-title">RECENT PUBLIC ACTIVITY</div>
+<div id="transactions"><p class="note">Transaction information will appear here when supported by the network.</p></div>
+</div>
+<div class="card">
+<div class="section-title">WHAT YOU SHOULD KNOW</div>
+<p class="note">A valid address does not prove ownership or legitimacy. An empty transaction history does not prove fraud. A contract address may be legitimate or malicious. This scanner cannot guarantee that a transaction is safe.</p>
+</div>
+</div>
+<div class="card">
+<div class="section-title">YOUR RECENT SCANS</div>
+<div id="history"><p class="note">Your scan history will appear here on this device.</p></div>
+</div>
+<div class="card">
+<div class="section-title">SUPPORTED NETWORKS</div>
+<p class="note">Bitcoin · Ethereum · Solana · BNB Chain · Polygon · Base · Arbitrum · Optimism · Avalanche · TRON · XRP Ledger</p>
+<p class="note">Additional blockchain support can be added in future updates.</p>
+</div>
+</main>
+<footer style="text-align:center;color:var(--muted);font-size:11px;padding:30px 15px;border-top:1px solid var(--line);line-height:2">
+<strong style="color:var(--green);letter-spacing:2px">TERRAVA</strong><br>Crypto Address Intelligence · 2026<br>Independent blockchain information tool.<br>Not financial advice. Always verify addresses before sending.
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const rpc={
+eth:["https://cloudflare-eth.com","Ethereum","ETH"],
+bnb:["https://bsc-dataseed.binance.org","BNB Chain","BNB"],
+polygon:["https://polygon-bor-rpc.publicnode.com","Polygon","POL"],
+base:["https://mainnet.base.org","Base","ETH"],
+arb:["https://arb1.arbitrum.io/rpc","Arbitrum","ETH"],
+op:["https://mainnet.optimism.io","Optimism","ETH"],
+avax:["https://avalanche-c-chain-rpc.publicnode.com","Avalanche","AVAX"]
+};
+const explorers={btc:"https://mempool.space/address/",eth:"https://etherscan.io/address/",sol:"https://solscan.io/account/",bnb:"https://bscscan.com/address/",polygon:"https://polygonscan.com/address/",base:"https://basescan.org/address/",arb:"https://arbiscan.io/address/",op:"https://optimistic.etherscan.io/address/",avax:"https://snowtrace.io/address/",trx:"https://tronscan.org/#/address/",xrp:"https://livenet.xrpl.org/accounts/"};
+const rpcCall=async(url,method,params=[])=>{
+const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
+if(!r.ok)throw Error("Blockchain service unavailable");
+const j=await r.json();if(j.error)throw Error(j.error.message||"RPC error");return j.result;
+};
+const short=a=>a.length>22?a.slice(0,12)+"..."+a.slice(-7):a;
+const fmt=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:8});
+function validAddress(n,a){
+if(n==="btc")return /^(bc1[ac-hj-np-z02-9]{11,71}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$/.test(a);
+if(n==="sol")return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a);
+if(n==="trx")return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a);
+if(n==="xrp")return /^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(a);
+if(rpc[n])return /^0x[a-fA-F0-9]{40}$/.test(a);
+return false;
+}
+function detect(a){
+if(/^0x[a-fA-F0-9]{40}$/.test(a))return "eth";
+if(/^bc1|^[13][a-km-zA-HJ-NP-Z1-9]{25,34}$/.test(a))return "btc";
+if(/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a))return "trx";
+if(/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(a))return "xrp";
+if(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a))return "sol";
+return null;
+}
+function set(id,value,cls){$(id).textContent=value;$(id).className=cls||"";}
+async function scanWallet(){
+const a=$("address").value.trim();let n=$("network").value;
+if(!a){alert("Please enter a wallet address.");return}
+if(n==="auto"){
+n=detect(a);if(!n){alert("We couldn't identify this address. Select its network manually.");return}
+if(n==="eth"){alert("This is an EVM address. Select the exact network (Ethereum, BNB, Polygon, Base, Arbitrum, Optimism or Avalanche) before scanning.");return}
+}
+if(!validAddress(n,a)){alert("This address does not match the expected format for the selected network.");return}
+$("scan").disabled=true;$("scan").textContent="SCANNING...";$("loading").classList.remove("hidden");$("result").classList.remove("show");
+try{
+let data={balance:"Unavailable",activity:"Unavailable",contract:"Not applicable",tx:[],hasActivity:null};
+if(rpc[n]){
+const [url,name,symbol]=rpc[n];
+const [wei,code]=await Promise.all([rpcCall(url,"eth_getBalance",[a,"latest"]),rpcCall(url,"eth_getCode",[a,"latest"])]);
+data.balance=fmt(Number(BigInt(wei))/1e18)+" "+symbol;data.contract=code==="0x"?"No contract detected":"Contract detected";data.hasActivity=BigInt(wei)>0n||code!=="0x";data.name=name;
+}else if(n==="btc"){
+const r=await fetch("https://blockstream.info/api/address/"+encodeURIComponent(a));if(!r.ok)throw Error("Bitcoin data unavailable");const j=await r.json();
+data.balance=fmt((j.chain_stats.funded_txo_sum-j.chain_stats.spent_txo_sum)/1e8)+" BTC";data.activity=fmt(j.chain_stats.tx_count)+" transactions";data.hasActivity=j.chain_stats.tx_count>0;
+data.tx=(await (await fetch("https://blockstream.info/api/address/"+encodeURIComponent(a)+"/txs")).json()).slice(0,5).map(t=>({id:t.txid,detail:"Bitcoin transaction",url:"https://mempool.space/tx/"+t.txid}));
+}else if(n==="sol"){
+const url="https://api.mainnet-beta.solana.com";
+const [b,s]=await Promise.all([rpcCall(url,"getBalance",[a]),rpcCall(url,"getSignaturesForAddress",[a,{limit:5}])]);
+data.balance=fmt(b.value/1e9)+" SOL";data.activity=s.length+" recent transactions";data.hasActivity=s.length>0;data.tx=s.map(t=>({id:t.signature,detail:t.err?"Failed transaction":"Transaction",url:"https://solscan.io/tx/"+t.signature}));
+}else if(n==="trx"){
+const r=await fetch("https://api.trongrid.io/wallet/getaccount",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({address:a,visible:true})});if(!r.ok)throw Error("TRON data unavailable");const j=await r.json();
+data.balance=fmt((j.balance||0)/1e6)+" TRX";data.hasActivity=!!j.create_time||!!j.balance;data.activity="Account information retrieved";data.contract="Account information";
+}else if(n==="xrp"){
+const r=await fetch("https://xrplcluster.com/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({method:"account_info",params:[{account:a,ledger_index:"validated",strict:true}]})});
+const j=await r.json();if(j.result?.status!=="success")throw Error("XRP account not found or unavailable");
+data.balance=fmt(Number(j.result.account_data.Balance)/1e6)+" XRP";data.activity=j.result.account_data.Sequence+" sequence number";data.hasActivity=true;data.contract="Not applicable";
+}
+data.name=data.name||({btc:"Bitcoin",sol:"Solana",trx:"TRON",xrp:"XRP Ledger"})[n];data.network=n;render(a,n,data);
+}catch(e){$("result").classList.remove("show");alert("We couldn't complete the scan: "+e.message+". Try again later or check the address and network.");}
+finally{$("loading").classList.add("hidden");$("scan").disabled=false;$("scan").textContent="SCAN ADDRESS →";}
+}
+function render(a,n,d){
+$("result").classList.add("show");$("networkName").textContent=d.name;$("scannedAddress").textContent=a;
+set("format","Valid","good");set("networkValue",d.name);set("balance",d.balance);set("activity",d.activity||"Data retrieved");set("validity","Valid","good");set("contract",d.contract);
+set("activityRisk",d.hasActivity===null?"Unknown":d.hasActivity?"Activity detected":"No activity detected",d.hasActivity?"good":"warn");
+set("scam","Not checked","warn");set("overall","Insufficient data","warn");
+$("riskExplanation").textContent="This scan checked publicly accessible blockchain information. No verified universal scam database has been queried. Activity or balance alone cannot establish whether an address is trustworthy. No safety guarantee is possible.";
+$("transactions").innerHTML=d.tx.length?d.tx.map(t=>'<div class="history-item">'+t.detail+'<br><span style="color:#91a2b1">'+short(t.id)+'</span><br><a target="_blank" rel="noopener" href="'+t.url+'">View transaction ↗</a></div>').join(""):'<p class="note">No recent transaction list is available from this data source.</p>';
+saveHistory(a,n,d.name);$("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function saveHistory(a,n,name){
+let h=JSON.parse(localStorage.getItem("terravaScans")||"[]");h.unshift({address:a,network:n,name,date:new Date().toLocaleString()});h=h.slice(0,10);localStorage.setItem("terravaScans",JSON.stringify(h));showHistory();
+}
+function showHistory(){
+let h=JSON.parse(localStorage.getItem("terravaScans")||"[]");
+$("history").innerHTML=h.length?h.map(x=>'<div class="history-item"><strong>'+x.name+'</strong><br>'+short(x.address)+'<br><span style="color:#91a2b1">'+x.date+'</span></div>').join(""):'<p class="note">No scans yet.</p>';
+}
+showHistory();$("address").addEventListener("keydown",e=>{if(e.key==="Enter")scanWallet()});
+</script>
+</body>
+</html>
