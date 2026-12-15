@@ -1,181 +1,975 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#090b1c"><title>TERRAVA — Discover. Play. Get lost.</title>
-<style>
-:root{--bg:#080a18;--panel:#11152b;--ink:#f4f5ff;--muted:#aab1d0;--violet:#8b6cff;--blue:#38bdf8;--line:#ffffff20}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#30235d 0,transparent 34%),radial-gradient(ellipse at 90% 20%,#123c63 0,transparent 32%),linear-gradient(145deg,#080a18,#0d1025 55%,#090b1c);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select{font:inherit;color:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 18px}.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}.brand{font-weight:950;letter-spacing:.18em}.brand span{color:#9b83ff}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button,.pill{background:#ffffff0d;border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:#dce1ff;font-size:.84rem}.hero{padding:48px 0 36px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}.eyebrow{color:#a99aff;text-transform:uppercase;letter-spacing:.2em;font-size:.72rem;font-weight:800}.hero h1{font-size:clamp(2.6rem,8vw,5.8rem);line-height:.96;letter-spacing:-.065em;margin:14px 0}.gradient{background:linear-gradient(90deg,#fff,#b9a7ff 48%,#66d9ff);color:transparent;background-clip:text}.hero p,.sub{color:var(--muted);line-height:1.7}.hero-art{min-height:235px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(140deg,#6b4edc55,#1b9bca22),#151a35;position:relative;overflow:hidden;display:grid;place-items:center}.orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#b49aff 13%,#714fe7 42%,#25204c 72%);box-shadow:0 0 90px #9275ff88}.hero-actions,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.primary,.secondary{border:0;border-radius:13px;padding:12px 18px;background:linear-gradient(100deg,#7958ed,#328fdc);font-weight:800}.secondary{background:#ffffff0d;border:1px solid var(--line)}.section{padding:36px 0 22px;scroll-margin-top:15px}.section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:18px}.section h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:5px 0}.tag{display:inline-block;color:#c9bcff;background:#8067ff22;border:1px solid #8067ff44;border-radius:999px;padding:4px 9px;font-size:.7rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile,.panel,.story-card{background:linear-gradient(145deg,#171c38ed,#10142bed);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 12px 34px #0002}.tile{cursor:pointer;min-height:145px;transition:.2s}.tile:hover{transform:translateY(-3px);border-color:#9c8aff88}.tile .emoji{font-size:2rem}.tile h3{margin:9px 0 5px}.tile p,.story-card p{color:var(--muted);font-size:.88rem;line-height:1.55}.game-shell{display:none;margin-top:18px}.game-shell.active{display:block}.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.game-top h3{margin:0}.score{color:#a9eaff;font-weight:900}.canvas-wrap{margin-top:14px;border-radius:17px;overflow:hidden;border:1px solid #ffffff24;background:#080d20}canvas{display:block;width:100%;height:auto;touch-action:none}.game-hint{color:var(--muted);font-size:.85rem;line-height:1.5}.controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:12px}.controls button{min-width:74px;padding:12px 18px;border-radius:13px;background:#22284b;border:1px solid #ffffff22;font-weight:800;touch-action:manipulation}.fact-card{min-height:210px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#272052,#172e4a);border:1px solid var(--line);border-radius:22px;padding:22px}.fact-label{color:#bcb0ff;text-transform:uppercase;font-size:.72rem;letter-spacing:.15em;font-weight:800}.fact-text{font-size:clamp(1.2rem,3.7vw,1.8rem);font-weight:750;line-height:1.4;margin:20px 0}.fact-meta{color:#bac4e4;font-size:.82rem}.select,.search{background:#151a34;border:1px solid var(--line);border-radius:11px;padding:10px;color:#fff;max-width:100%}.search{width:min(100%,380px)}.story-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.story-card .story-kicker{font-size:.7rem;color:#a99aff;text-transform:uppercase;letter-spacing:.15em;font-weight:800}.story-card h3{margin:8px 0}.story-card button{margin-top:5px}.story-view{display:none;margin-top:18px}.story-view.active{display:block}.story-body{max-width:800px;color:#d8def7;line-height:1.85}.story-body h2{font-size:clamp(1.7rem,5vw,2.6rem)}.story-body h3{color:#c6b8ff;margin-top:26px}.story-body p{margin:0 0 17px}.footer{padding:38px 0 50px;color:#8892b7;font-size:.82rem;border-top:1px solid var(--line);margin-top:40px}.small{font-size:.78rem;color:var(--muted)}.status{color:#a9eaff;font-size:.82rem;min-height:1.3em}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:26px}.hero-art{min-height:180px}.grid{grid-template-columns:repeat(2,1fr)}.story-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.top{align-items:flex-start}}@media(max-width:390px){.grid{grid-template-columns:1fr}.nav button{padding:8px 10px;font-size:.78rem}}
-</style></head><body><div class="wrap">
-<header class="top"><div class="brand">TERRA<span>VA</span></div><nav class="nav"><button onclick="go('games')">Games</button><button onclick="go('facts')">Facts</button><button onclick="go('stories')">Stories</button></nav></header>
-<section class="hero"><div><div class="eyebrow">A world of things worth discovering</div><h1>Discover.<br><span class="gradient">Play. Get lost.</span></h1><p>Play character-led mini-games, uncover discoveries from every corner of the world, and explore real stories with twists worth reading.</p><div class="hero-actions"><button class="primary" onclick="go('games')">Explore games ↗</button><button class="secondary" onclick="go('facts')">Surprise me</button></div></div><div class="hero-art"><div class="orb"></div></div></section>
-<section id="games" class="section"><div class="section-head"><div><div class="eyebrow">The arcade</div><h2>Five worlds. Five adventures.</h2><p class="sub">Every game has its own character, environment, controls and scoring.</p></div><span class="tag">5 CHARACTER GAMES</span></div><div id="gameGrid" class="grid"></div><div id="gameShell" class="game-shell panel"><div class="game-top"><div><div class="eyebrow">Now playing</div><h3 id="gameTitle">Game</h3></div><div class="score">SCORE <span id="score">0</span> · BEST <span id="best">0</span></div><button class="pill" onclick="closeGame()">✕ Close</button></div><div class="canvas-wrap"><canvas id="gameCanvas" width="800" height="440"></canvas></div><p id="gameHint" class="game-hint"></p><div class="controls" id="gameControls"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="primary" onclick="startGame()">↻ Restart</button></div></div></section>
-<section id="facts" class="section"><div class="section-head"><div><div class="eyebrow">Little-known, big reactions</div><h2>Facts without the same old five</h2><p class="sub">A growing mix of countries, cultures, science, football, history, nature, technology, space and more.</p></div><select class="select" id="factCategory" onchange="resetFacts()"><option>All categories</option><option>Countries</option><option>Science</option><option>Nature</option><option>History</option><option>Football</option><option>Music & Film</option><option>World</option><option>Technology</option><option>Space</option><option>Discovery</option></select></div><div class="fact-card"><div><div class="fact-label" id="factCategoryLabel">DID YOU KNOW?</div><div class="fact-text" id="factText">Loading a surprising fact...</div></div><div class="row" style="justify-content:space-between"><div class="fact-meta" id="factCount">Building your fact deck…</div><div class="row"><button class="secondary" onclick="shareFact()">Share ↗</button><button class="primary" onclick="nextFact()">Next fact →</button></div></div></div><p class="small" id="factSource">Starter facts are curated; live discoveries link to their original encyclopedia source.</p></section>
-<section id="stories" class="section"><div class="section-head"><div><div class="eyebrow">True stories, carefully told</div><h2>The TERRAVA story room</h2><p class="sub">Longer multi-chapter stories plus a searchable discovery shelf with links to original reading.</p></div><span class="tag">READING ROOM</span></div><div class="row" style="margin-bottom:15px"><input class="search" id="storySearch" placeholder="Search real stories, people, places…"><button class="primary" onclick="searchStories()">Search library</button><button class="secondary" onclick="loadStoryDiscoveries()">Discover more ↗</button></div><div class="status" id="storyStatus"></div><div id="storyGrid" class="story-grid"></div><article id="storyView" class="story-view panel"><button class="pill" onclick="closeStory()">← All stories</button><div id="storyContent" class="story-body"></div><div class="story-nav row"><button class="secondary" onclick="previousStory()">← Previous story</button><button class="primary" onclick="nextStory()">Next story →</button></div></article></section>
-<footer class="footer">TERRAVA · Discover the world, one country at a time.<br>Games are original browser mini-games. Live discovery features need an internet connection; curated content remains available if a source is offline.</footer></div>
-<script>
-const games=[['Chase Run','🏃','Run through a city lane while a giant shadow creature chases you. Jump, slide and dodge barriers.','chase'],['Street Football','⚽','Control a young footballer, weave around defenders and shoot into the goal.','football'],['Car Escape','🏎️','Drive through a neon city, avoid traffic and stay ahead of the pursuing car.','car'],['Parkour Run','🧗','Leap between rooftops, collect stars and time your jumps across gaps.','parkour'],['Treasure Hunt','🗺️','Explore an ancient garden, collect treasure and avoid the roaming guards.','treasure']];
-const gameGrid=document.getElementById('gameGrid');games.forEach((g,i)=>{let d=document.createElement('div');d.className='tile';d.innerHTML=`<div class="emoji">${g[1]}</div><h3>0${i+1} · ${g[0]}</h3><p>${g[2]}</p><span class="tag">Play adventure ↗</span>`;d.onclick=()=>openGame(i);gameGrid.appendChild(d)});
-let game=null,raf=0,score=0,best=0,frame=0,objects=[],player={x:400,y:350,lane:1},gameOver=false,keys={},jump=0,slide=0,goalkeeper=400,ballX=400,ballY=320,carX=400,treasureCount=0,touchStart=null;
-const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
-function openGame(i){game=i;document.getElementById('gameShell').classList.add('active');document.getElementById('gameTitle').textContent=games[i][0];document.getElementById('gameHint').textContent=games[i][2]+' Use the controls below or swipe on the game screen. Best score is saved on this device.';buildControls();startGame();document.getElementById('gameShell').scrollIntoView({behavior:'smooth',block:'start'})}
-function closeGame(){cancelAnimationFrame(raf);document.getElementById('gameShell').classList.remove('active');game=null}
-function buildControls(){let c=document.getElementById('gameControls');c.innerHTML='';let labels=game===0?['◀ Left','⬆ Jump','Slide ⬇','Right ▶']:game===1?['◀ Move','⚽ Shoot','Right ▶']:game===2?['◀ Steer','BOOST','Steer ▶']:game===3?['◀ Left','⬆ Jump','Right ▶']:['◀ Left','Collect','Right ▶'];labels.forEach((t,j)=>{let b=document.createElement('button');b.textContent=t;b.onpointerdown=e=>{e.preventDefault();act(j)};c.appendChild(b)})}
-function act(n){if(game===0){if(n===0)player.x=Math.max(185,player.x-115);if(n===3)player.x=Math.min(615,player.x+115);if(n===1)jump=32;if(n===2)slide=28}if(game===1){if(n===0)player.x=Math.max(170,player.x-75);if(n===2)player.x=Math.min(630,player.x+75);if(n===1)shootBall()}if(game===2){if(n===0)carX=Math.max(190,carX-105);if(n===2)carX=Math.min(610,carX+105);if(n===1)score+=1}if(game===3){if(n===0)player.x=Math.max(150,player.x-100);if(n===2)player.x=Math.min(650,player.x+100);if(n===1)jump=36}if(game===4){if(n===0)player.x=Math.max(100,player.x-65);if(n===2)player.x=Math.min(700,player.x+65);if(n===1)player.y=Math.max(100,player.y-45)}}
-function startGame(){cancelAnimationFrame(raf);score=0;frame=0;gameOver=false;objects=[];player={x:400,y:350,lane:1};jump=0;slide=0;carX=400;treasureCount=0;goalkeeper=400;ballX=400;ballY=320;best=+(localStorage.getItem('terrava_best_'+game)||0);document.getElementById('score').textContent=0;document.getElementById('best').textContent=best;if(game===4){for(let i=0;i<7;i++)objects.push({x:130+Math.random()*540,y:100+Math.random()*240,t:'gem',r:13});for(let i=0;i<3;i++)objects.push({x:150+Math.random()*500,y:100+Math.random()*220,t:'guard',r:18,vx:Math.random()>.5?1.4:-1.4})}draw();raf=requestAnimationFrame(loop)}
-function add(n=1){score+=n;document.getElementById('score').textContent=score;if(score>best){best=score;localStorage.setItem('terrava_best_'+game,best);document.getElementById('best').textContent=best}}
-function endGame(){gameOver=true;cancelAnimationFrame(raf);draw()}
-function loop(){if(game===null)return;frame++;update();draw();if(!gameOver)raf=requestAnimationFrame(loop)}
-function update(){if(game===0){if(frame%42===0)objects.push({x:[230,400,570][Math.floor(Math.random()*3)],y:-35,t:Math.random()<.22?'star':'barrier'});objects.forEach(o=>o.y+=6.2);objects=objects.filter(o=>o.y<480);objects.forEach(o=>{if(Math.abs(o.x-player.x)<48&&Math.abs(o.y-350)<42){if(o.t==='star'){add(5);o.y=500}else if(jump<5&&slide<5)endGame()}});if(frame%45===0)add(1);if(jump>0)jump--;if(slide>0)slide--}
-if(game===1){goalkeeper=400+Math.sin(frame/28)*145;if(frame%75===0){objects.push({x:180+Math.random()*440,y:145,t:'defender'})}objects.forEach(o=>o.y+=2.4);objects=objects.filter(o=>o.y<470);objects.forEach(o=>{if(Math.abs(o.x-player.x)<42&&o.y>295&&o.y<380)endGame()});if(frame%100===0)add(1)}
-if(game===2){if(frame%34===0)objects.push({x:[250,400,550][Math.floor(Math.random()*3)],y:-55,t:'traffic'});objects.forEach(o=>o.y+=7);objects=objects.filter(o=>o.y<480);objects.forEach(o=>{if(Math.abs(o.x-carX)<48&&o.y>310&&o.y<390)endGame()});if(frame%35===0)add(1)}
-if(game===3){if(frame%47===0)objects.push({x:150+Math.random()*500,y:445,t:'gap'});objects.forEach(o=>o.y-=5.2);objects=objects.filter(o=>o.y>-50);objects.forEach(o=>{if(Math.abs(o.x-player.x)<65&&o.y>315&&o.y<380&&jump<5)endGame()});if(frame%48===0)add(1);if(jump>0)jump--}
-if(game===4){objects.forEach(o=>{if(o.t==='guard'){o.x+=o.vx;if(o.x<100||o.x>700)o.vx*=-1;if(Math.hypot(o.x-player.x,o.y-player.y)<28)endGame()}else if(!o.got&&Math.hypot(o.x-player.x,o.y-player.y)<28){o.got=true;treasureCount++;add(10)}});if(treasureCount>=7)endGame()}}
-canvas.addEventListener('pointerdown',e=>{touchStart={x:e.clientX,y:e.clientY}});canvas.addEventListener('pointerup',e=>{if(!touchStart||game===null)return;let dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;if(Math.max(Math.abs(dx),Math.abs(dy))>24){if(Math.abs(dx)>Math.abs(dy))act(dx<0?0:game===0||game===1||game===2||game===3||game===4?game===1?2:3:2);else if(dy<0)act(game===1?1:game===0||game===3?1:game===4?1:1);else if(game===0)act(2);else if(game===4)player.y=Math.min(365,player.y+45)}touchStart=null});window.addEventListener('keydown',e=>{if(game===null)return;if(e.key==='ArrowLeft'||e.key==='a')act(0);if(e.key==='ArrowRight'||e.key==='d')act(game===1||game===2||game===3||game===4?2:3);if(e.key==='ArrowUp'||e.key===' '){e.preventDefault();act(1)}if(e.key==='ArrowDown'){if(game===0)act(2);if(game===4)player.y=Math.min(365,player.y+45)}});
-function shootBall(){ballX=player.x;ballY=305;let target=goalkeeper+(Math.random()-.5)*95;if(Math.abs(ballX-target)>58){add(2);document.getElementById('gameHint').textContent='The keeper saved it! Move sideways and try again.'}else{add(15);document.getElementById('gameHint').textContent='GOAL! Great finish. Keep scoring.'}ballY=100}
-function draw(){ctx.clearRect(0,0,800,440);ctx.fillStyle='#101a35';ctx.fillRect(0,0,800,440);if(game===0)drawChase();if(game===1)drawFootball();if(game===2)drawCar();if(game===3)drawParkour();if(game===4)drawTreasure();if(gameOver){ctx.fillStyle='#050817cc';ctx.fillRect(0,0,800,440);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 42px system-ui';ctx.fillText(game===4&&treasureCount>=7?'TREASURE FOUND!':'GAME OVER',400,205);ctx.font='22px system-ui';ctx.fillText('Score: '+score+' · Tap Restart to play again',400,248);ctx.textAlign='left'}}
-function person(x,y,shirt='#75dcff',scale=1,run=0){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.strokeStyle='#f0c69e';ctx.lineWidth=9;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,20);ctx.lineTo(-14+Math.sin(run)*9,43);ctx.moveTo(7,20);ctx.lineTo(14-Math.sin(run)*9,43);ctx.stroke();ctx.fillStyle=shirt;ctx.fillRect(-13,-8,26,34);ctx.strokeStyle='#e9b991';ctx.beginPath();ctx.moveTo(-10,0);ctx.lineTo(-23+Math.sin(run)*7,16);ctx.moveTo(10,0);ctx.lineTo(23-Math.sin(run)*7,16);ctx.stroke();ctx.fillStyle='#dca77e';ctx.beginPath();ctx.arc(0,-23,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#30233a';ctx.beginPath();ctx.arc(0,-29,13,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle='#202033';ctx.fillRect(-5,-24,3,3);ctx.fillRect(4,-24,3,3);ctx.restore()}
-function drawChase(){ctx.fillStyle='#17284b';ctx.fillRect(130,0,540,440);for(let y=(frame*7)%90-90;y<440;y+=90){ctx.fillStyle='#506087';ctx.fillRect(265,y,7,43);ctx.fillRect(525,y,7,43)}ctx.fillStyle='#25395b';ctx.fillRect(0,0,130,440);ctx.fillRect(670,0,130,440);objects.forEach(o=>{if(o.t==='star'){ctx.fillStyle='#ffd76b';ctx.font='30px sans-serif';ctx.fillText('★',o.x-12,o.y)}else{ctx.fillStyle='#e56b72';ctx.fillRect(o.x-32,o.y-22,64,44);ctx.fillStyle='#ffd2a4';ctx.fillRect(o.x-22,o.y-12,44,9)}});person(player.x,slide?380:jump?300:350,'#55d5ff',1,frame/5);ctx.fillStyle='#ff657d';ctx.beginPath();ctx.ellipse(400,420,58,25,0,0,Math.PI*2);ctx.fill();ctx.font='26px sans-serif';ctx.fillText('👾',370,425);ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('THE CHASER IS RIGHT BEHIND YOU!',245,28)}
-function drawFootball(){ctx.fillStyle='#24634f';ctx.fillRect(65,25,670,390);ctx.strokeStyle='#d5f4df';ctx.lineWidth=4;ctx.strokeRect(90,45,620,350);ctx.beginPath();ctx.arc(400,220,65,0,Math.PI*2);ctx.stroke();ctx.strokeRect(275,45,250,75);ctx.strokeRect(330,45,140,35);ctx.fillStyle='#fff';ctx.fillRect(355,45,90,7);person(player.x,340,'#61d5ff',1,frame/8);person(goalkeeper,95,'#ff718c',1,frame/7);objects.forEach(o=>person(o.x,o.y,'#ffc36b',.9,frame/6));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ballX,ballY,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#17223c';ctx.font='16px sans-serif';ctx.fillText('MOVE AROUND DEFENDERS · SHOOT TO SCORE',245,430)}
-function drawCar(){ctx.fillStyle='#19274a';ctx.fillRect(150,0,500,440);ctx.strokeStyle='#aab7d9';ctx.setLineDash([30,25]);ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(400,0);ctx.lineTo(400,440);ctx.stroke();ctx.setLineDash([]);for(let y=(frame*9)%100-100;y<440;y+=100){ctx.fillStyle='#f6d36e';ctx.fillRect(175,y,10,42);ctx.fillRect(615,y,10,42)}objects.forEach(o=>carSprite(o.x,o.y,'#ffb15f'));carSprite(carX,345,'#5bd7ff');carSprite(400+Math.sin(frame/12)*45,420,'#ff5f79');ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('ESCAPE THE PURSUER',300,28)}
-function carSprite(x,y,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x-28,y-43,56,86,12);ctx.fill();ctx.fillStyle='#b9eaff';ctx.fillRect(x-19,y-29,38,20);ctx.fillStyle='#18203a';ctx.fillRect(x-30,y-25,6,19);ctx.fillRect(x+24,y-25,6,19);ctx.fillRect(x-30,y+22,6,19);ctx.fillRect(x+24,y+22,6,19)}
-function drawParkour(){ctx.fillStyle='#162c49';ctx.fillRect(0,0,800,440);for(let i=0;i<6;i++){let x=i*160-(frame*2%160);ctx.fillStyle=i%2?'#6957a8':'#347c91';ctx.fillRect(x,350,120,90);ctx.fillStyle='#9ad7e8';ctx.fillRect(x,345,120,7)}objects.forEach(o=>{ctx.fillStyle='#11172c';ctx.fillRect(o.x-30,o.y,60,18)});person(player.x,jump?275:350,'#ffbd69',1,frame/5);ctx.fillStyle='#ffd76b';ctx.font='30px sans-serif';ctx.fillText('✦',620,120);ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('JUMP OVER THE GAPS',300,28)}
-function drawTreasure(){ctx.fillStyle='#244c45';ctx.fillRect(45,35,710,370);for(let i=0;i<12;i++){ctx.fillStyle=i%2?'#326b58':'#2c604f';ctx.beginPath();ctx.arc(90+(i%4)*205,90+Math.floor(i/4)*120,40,0,Math.PI*2);ctx.fill()}objects.forEach(o=>{if(o.t==='gem'&&!o.got){ctx.fillStyle='#ffd76b';ctx.font='25px sans-serif';ctx.fillText('◆',o.x-10,o.y+9)}if(o.t==='guard'){ctx.font='27px sans-serif';ctx.fillText('🛡️',o.x-14,o.y+10)}});person(player.x,player.y,'#67d9ff',1,frame/6);ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('TREASURE: '+treasureCount+'/7',330,25)}
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-const facts=[
-['Science','A day on Venus is longer than its year: Venus takes longer to rotate once than to orbit the Sun.'],
-['Science','Lightning can heat the air around it to temperatures hotter than the surface of the Sun.'],
-['Science','The Eiffel Tower can become slightly taller in hot weather because metal expands when heated.'],
-['Science','A teaspoon of neutron-star material would have an extraordinary mass because the star is incredibly dense.'],
-['Science','Water can boil and freeze at the same time at a special condition called the triple point.'],
-['Science','Some metals, such as gallium, can melt in the warmth of your hand.'],
-['Science','Your bones are living tissue that constantly renews and repairs itself.'],
-['Science','A group of flamingos is called a flamboyance.'],
-['Nature','Octopuses have three hearts and blue blood.'],
-['Nature','Wombats produce cube-shaped droppings.'],
-['Nature','A sea otter often wraps itself in kelp so it does not drift away while resting.'],
-['Nature','Butterflies taste using sensors on their feet.'],
-['Nature','Crows can recognise human faces and remember people who treated them badly.'],
-['Nature','The fingerprints of koalas are remarkably similar in appearance to human fingerprints.'],
-['Nature','A group of owls is sometimes called a parliament.'],
-['Nature','Sharks existed before trees appeared on Earth.'],
-['Nature','Hummingbirds can fly backwards.'],
-['Nature','The blue whale is the largest animal known to have lived on Earth.'],
-['History','The shortest recorded war, between Britain and Zanzibar in 1896, lasted less than an hour.'],
-['History','The ancient city of Petra in Jordan was carved into rose-coloured rock.'],
-['History','The first modern Olympic Games were held in Athens in 1896.'],
-['History','Cleopatra lived closer in time to the first Moon landing than to the building of the Great Pyramid.'],
-['History','Oxford University was already teaching students before the Aztec Empire was founded.'],
-['History','The Rosetta Stone helped scholars decipher ancient Egyptian hieroglyphs.'],
-['History','The Great Wall of China is a network of fortifications built across many centuries, not one single wall.'],
-['History','The Library of Alexandria became famous as a centre of learning in the ancient world.'],
-['Football','The FIFA World Cup trophy currently awarded is called the FIFA World Cup Trophy; it was introduced in 1974.'],
-['Football','The first FIFA World Cup took place in Uruguay in 1930.'],
-['Football','The Champions League was previously known as the European Cup before its 1992 rebrand.'],
-['Football','A football pitch does not have one universal exact size; the Laws of the Game allow a range.'],
-['Football','The first official international football match recognised by FIFA was Scotland versus England in 1872.'],
-['Football','The Ballon d’Or award began in 1956.'],
-['Football','The World Cup has been won by teams from only a small group of countries.'],
-['Football','Goal-line technology was approved for use in football in 2012.'],
-['Music & Film','The first feature-length animated film was made in Argentina: El Apóstol, released in 1917.'],
-['Music & Film','The Academy Awards statuette is officially nicknamed Oscar, though the origin of the name is disputed.'],
-['Music & Film','The first music video shown on MTV was “Video Killed the Radio Star” by The Buggles.'],
-['Music & Film','The sound of a lightsaber in Star Wars was created using a mix of film and electronic sounds.'],
-['Music & Film','The Hollywood sign originally read “Hollywoodland” when it was erected in 1923.'],
-['Music & Film','The first feature film released with synchronised dialogue was The Jazz Singer in 1927.'],
-['Music & Film','The Beatles performed their final public concert on a rooftop in London in 1969.'],
-['Music & Film','The first ever Eurovision Song Contest was held in 1956 in Switzerland.'],
-['World','The national flag of Nepal is the only national flag that is not a quadrilateral.'],
-['World','There are more than 7,000 living languages spoken around the world.'],
-['World','Lesotho is entirely surrounded by South Africa.'],
-['World','The world’s largest desert is Antarctica, because deserts are defined by low precipitation.'],
-['World','Iceland has no standing army.'],
-['World','The Canadian coastline is the longest national coastline in the world.'],
-['World','The country of Bolivia has two capital cities commonly recognised for different government functions.'],
-['World','The Pacific Ocean is larger than all of Earth’s land area combined.'],
-['Technology','The first computer mouse was made of wood.'],
-['Technology','The @ symbol was chosen for email addresses by Ray Tomlinson in the early 1970s.'],
-['Technology','The first website is still available online as a historical page hosted by CERN.'],
-['Technology','Bluetooth is named after a 10th-century Scandinavian king, Harald Bluetooth.'],
-['Technology','The QR code was invented in Japan in 1994 to track car parts.'],
-['Technology','The first iPhone was introduced in 2007.'],
-['Technology','The word “robot” comes from a Czech word associated with forced labour.'],
-['Technology','The first domain name ever registered was symbolics.com in 1985.'],
-['Space','The footprints left by Apollo astronauts can remain on the Moon for a very long time because there is no wind or rain to erase them.'],
-['Space','Saturn would float in water in a giant imaginary ocean because its average density is lower than water.'],
-['Space','The Sun contains more than 99 percent of the total mass of the Solar System.'],
-['Space','A sunset on Mars can appear blue near the Sun because of how its dust scatters light.'],
-['Space','There are more stars in the observable universe than grains of sand on all Earth’s beaches, according to common astronomical estimates.'],
-['Space','Jupiter has the shortest day of all the planets in our Solar System.'],
-['Space','The Moon is slowly moving away from Earth by a few centimetres each year.'],
-['Space','One day on Mercury lasts longer than its year.'],
-['Science','A bolt of lightning can travel many kilometres through the atmosphere.'],
-['Science','Some fungi can glow in the dark through a process called bioluminescence.'],
-['Science','The smell after rain has a name: petrichor.'],
-['Science','A cloud can contain hundreds of tonnes of water droplets and ice crystals.'],
-['Nature','Penguins have knees; their legs are simply mostly hidden inside their bodies.'],
-['Nature','The heart of a blue whale is so large that a small human could fit inside some of its major blood vessels only in exaggerated popular descriptions; the real heart is still enormous.'],
-['History','The ancient Romans used concrete in buildings that have survived for nearly two thousand years.'],
-['World','Ethiopia uses a calendar system that has 13 months.'],
-['Football','The offside law has changed several times since the earliest rules of association football.'],
-['Music & Film','The first animated feature film made with hand-drawn animation is widely recognised as Disney’s Snow White and the Seven Dwarfs (1937).'],
-['Technology','The first text message ever sent said “Merry Christmas” in 1992.'],
-['Space','Uranus rotates on its side compared with most planets.'],
-['Science','Honey can remain edible for a very long time when sealed and stored properly.'],
-['Nature','A narwhal’s tusk is actually an enlarged tooth.'],
-['World','The equator passes through 13 countries, depending on how territories and island states are counted.']
-];
-const extraCountryFacts=[['Countries','Lesotho is completely surrounded by South Africa.'],['Countries','The Gambia follows the course of the Gambia River and is almost surrounded by Senegal.'],['Countries','Kazakhstan is the world’s largest landlocked country.'],['Countries','Nepal contains eight of the world’s fourteen mountains higher than 8,000 metres.'],['Countries','Bolivia has two capital cities commonly recognised for different government functions: Sucre and La Paz.'],['Countries','Iceland has no standing army.'],['Countries','Madagascar is the fourth-largest island in the world.'],['Countries','The Philippines is an archipelago made up of thousands of islands.'],['Countries','Bhutan measures development using the idea of Gross National Happiness alongside economic measures.'],['Countries','Ethiopia uses a calendar with 13 months.'],['Countries','The national flag of Nepal is the only national flag that is not rectangular or square.'],['Countries','Indonesia spans more than three time zones.'],['Countries','The official languages of Zimbabwe include 16 languages.'],['Countries','The capital of Australia is Canberra, not Sydney or Melbourne.'],['Countries','Mongolia is the world’s most sparsely populated sovereign country.'],['Countries','Suriname is the smallest sovereign country in South America by area.'],['Countries','Algeria is the largest country in Africa by area.'],['Countries','The equator passes through Ecuador, Colombia and Brazil in South America.'],['Countries','The city of La Paz in Bolivia is one of the world’s highest administrative capitals.'],['Countries','Kiribati is the only country whose territory extends into all four hemispheres.']];
-let allFacts=facts.concat(extraCountryFacts),factPool=[],factIndex=0,currentFact=null,seenLive=new Set(),liveFacts=[];
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function resetFacts(){let cat=document.getElementById('factCategory').value;let pool=allFacts.concat(liveFacts);factPool=shuffle(pool.filter(f=>cat==='All categories'||f[0]===cat).slice());if(!factPool.length&&cat==='Discovery')factPool=shuffle(allFacts.slice());factIndex=0;showFact()}
-function showFact(){if(!factPool.length){factPool=shuffle(allFacts.slice());factIndex=0}currentFact=factPool[factIndex];document.getElementById('factCategoryLabel').textContent=currentFact[0]+' · DID YOU KNOW?';document.getElementById('factText').textContent=currentFact[1];document.getElementById('factCount').textContent=`Fact ${factIndex+1} of ${factPool.length} in this round · reshuffles without repeats`;document.getElementById('factSource').innerHTML=currentFact[2]?'Source: <a href="'+currentFact[2]+'" target="_blank" rel="noopener">Open original article ↗</a>':'Curated starter fact. New discoveries are added when the live encyclopedia connection is available.'}
-function nextFact(){factIndex++;if(factIndex>=factPool.length){resetFacts();return}showFact()}
-function shareFact(){let s=currentFact?currentFact[1]+' — via TERRAVA':'Discover TERRAVA';if(navigator.share)navigator.share({text:s}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>alert('Fact copied!'))}
-async function loadLiveFacts(){try{let urls=['https://en.wikipedia.org/api/rest_v1/page/random/summary','https://en.wikipedia.org/api/rest_v1/page/random/summary','https://en.wikipedia.org/api/rest_v1/page/random/summary','https://en.wikipedia.org/api/rest_v1/page/random/summary'];let results=await Promise.all(urls.map(u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null)));results.forEach(d=>{if(d&&d.extract&&d.title&&!seenLive.has(d.title)&&d.type!=='disambiguation'){seenLive.add(d.title);let sentence=d.extract.split(/(?<=[.!?])\s+/).slice(0,2).join(' ');if(sentence.length>45){let f=['Discovery',sentence,d.content_urls?.desktop?.page||'https://en.wikipedia.org/wiki/'+encodeURIComponent(d.title)];liveFacts.push(f)}}});let cat=document.getElementById('factCategory').value;if(cat==='All categories'||cat==='Discovery'){factPool=shuffle(factPool.concat(liveFacts));document.getElementById('factCount').textContent=`${factPool.length} facts/discoveries loaded · new encyclopedia discoveries added`}}catch(e){document.getElementById('factCount').textContent='Offline mode · curated facts are ready'} }
-resetFacts();loadLiveFacts();
-const stories=[
-{title:'The Man Who Vanished After a Flight',kicker:'Unsolved mystery · United States · 1971',intro:'A quiet passenger, an assumed name and a disappearance that became one of aviation’s most enduring mysteries.',chapters:[
-['A name that was not quite right',`In November 1971, a man travelling under the name Dan Cooper boarded a flight in the north-western United States. He appeared ordinary enough that the people around him had little reason to remember him. The name itself would later become famous, although newspapers helped turn it into “D. B. Cooper” through an early reporting error.`,`The case became extraordinary because the passenger disappeared from the story. Investigators would learn that he had left the aircraft during the flight, but no confirmed trace of him was ever found. The mystery was not simply where he went. It was how much of the story could ever be proved.`],
-['A case grows larger than its clues',`The investigation drew national attention. Authorities examined witness accounts, physical evidence and the money connected to the case. A portion of the ransom money was found years later near the Columbia River, creating new questions rather than resolving the old ones.`,`The discovery was important, but it did not identify the person responsible or explain what happened after the disappearance. Different theories developed, and several people were investigated over the years. None was conclusively established as Cooper.`],
-['What remains',`The FBI investigated the case for decades before redirecting resources in 2016 toward other priorities. The agency has said that the identity of the person known as Cooper remains unknown.`,`That is why the story still attracts attention: it has a recognisable beginning, a trail of evidence, and an ending that refuses to arrive. The most honest conclusion is also the least satisfying one—some central questions remain unanswered.`]
-],source:'FBI historical case information: https://www.fbi.gov/history/famous-cases/db-cooper-hijacking'}
-,
-{title:'The Message Hidden in an Old Book',kicker:'Historical mystery · Australia · 1948',intro:'An unidentified man, a tiny printed clue and a decades-long attempt to discover who he was.',chapters:[
-['A discovery on the beach',`In December 1948, an unidentified man was found dead on Somerton Beach in Adelaide, Australia. He had no identification that could establish his name. Investigators faced a difficult problem: the person had left behind very few clear answers about his identity.`,`Among the clues later discussed was a small piece of paper bearing the words “Tamám Shud”, meaning “ended” or “finished” in Persian. The phrase had been cut from a copy of a book of poetry. That unusual detail gave the case a name and a direction for further investigation.`],
-['A book and a puzzle',`A copy of the book was eventually located, and it contained markings that attracted intense interest. The markings were sometimes described as a code, but no universally accepted explanation turned them into a proven message. The case gathered theories about secret work, travel and hidden relationships, yet theories are not the same as evidence.`,`For many years, the man’s identity remained unknown. The mystery endured partly because the clues seemed tantalisingly close to an answer while remaining incomplete.`],
-['A name, with questions left',`In 2022, researchers using genetic genealogy announced that they believed the man was Carl “Charles” Webb, an Australian born in 1905. The identification was widely reported, but it was not the same as every question being solved.`,`The case shows how modern scientific methods can revisit old evidence. It also shows why careful wording matters: a proposed identification can be a major breakthrough while details of a person’s final days remain uncertain.`]
-],source:'South Australian historical reporting and research; identification reported by ABC News: https://www.abc.net.au/news/2022-07-27/somerton-man-identified-carl-webb/101269258'}
-,
-{title:'The Painting That Disappeared from the Louvre',kicker:'Art history · France · 1911',intro:'A missing masterpiece turned a famous painting into a global obsession—and the recovery was stranger than many expected.',chapters:[
-['An empty space',`In August 1911, the Louvre in Paris discovered that Leonardo da Vinci’s Mona Lisa was missing. The empty space where the painting had hung quickly became a headline around the world. Visitors came to look at the blank wall, and the museum’s most famous portrait became even more famous because it was gone.`,`The disappearance prompted a major investigation. The painting was not immediately recovered, and the public followed the mystery with fascination. The incident also exposed how vulnerable even celebrated cultural objects could be.`],
-['The search and the recovery',`More than two years passed before the painting resurfaced in Italy. A man named Vincenzo Peruggia had taken it and later tried to sell it. The painting was recovered in Florence and returned to France.`,`The recovery transformed the story from an open mystery into a remarkable episode in art history. The Mona Lisa had been known before, but the disappearance and international search gave it an extraordinary level of public attention.`],
-['Fame after the mystery',`Today the Mona Lisa is one of the most recognised artworks in the world. Its fame comes from many things: Leonardo’s technique, the portrait’s enigmatic expression, its history and the enormous cultural attention it has received.`,`The theft did not create the painting’s artistic importance, but it changed the way millions of people encountered it. Sometimes a work of art becomes part of a much larger story beyond the frame.`]
-],source:'Louvre Museum: https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-louvre'}
-,
-{title:'The Great Molasses Flood',kicker:'Historical event · Boston · 1919',intro:'A strange industrial disaster that changed safety conversations in a crowded American neighbourhood.',chapters:[
-['A city hears an unexpected roar',`In January 1919, residents of Boston’s North End experienced a disaster few could have imagined. A large storage tank holding molasses failed, releasing a powerful wave through nearby streets. The event became known as the Great Molasses Flood.`,`The incident was not a quirky legend. It caused serious damage, disrupted daily life and led to loss of life. It also raised urgent questions about the design, inspection and responsibility surrounding industrial structures.`],
-['Questions about responsibility',`Investigators and engineers examined the tank and the circumstances surrounding its failure. The case became part of a legal dispute over who should be held responsible. The evidence and testimony helped establish that the failure was not simply an unavoidable freak event.`,`The disaster showed how ordinary industrial materials can become dangerous when stored at large scale without adequate safeguards. It also demonstrated why engineering decisions must be tested, inspected and reviewed rather than trusted on appearance alone.`],
-['A lasting lesson',`The neighbourhood rebuilt, but the event remained part of Boston’s local memory. It is often remembered for its unusual material, yet the deeper story is about public safety and accountability.`,`The Great Molasses Flood is a reminder that history is not only made by kings, wars and inventions. Sometimes it is shaped by a preventable failure—and by the people who insist that lessons be learned afterwards.`]
-],source:'Massachusetts historical archives and engineering histories: https://www.mass.gov/'}
-,
-{title:'The Lost City of Petra',kicker:'Ancient history · Jordan',intro:'A city of carved stone, ingenious water systems and trade routes that connected distant worlds.',chapters:[
-['A city shaped from rock',`Petra, in present-day Jordan, is famous for monumental buildings carved directly into rose-coloured sandstone. It was a major centre of the Nabataean civilisation, whose merchants connected trade routes across Arabia, the Mediterranean and beyond.`,`The city’s dramatic façades are only one part of its story. Petra also depended on careful planning, including systems that collected, stored and channelled water in a dry landscape. Its success came from architecture, engineering and geography working together.`],
-['Trade, skill and influence',`The Nabataeans became skilled traders and builders. Their location helped them benefit from routes carrying valuable goods, while their city developed distinctive architecture influenced by several neighbouring cultures.`,`Petra was not an isolated wonder. It was part of a connected ancient world in which ideas, materials and people travelled across long distances. The remains of the city offer clues about how communities adapted to challenging environments.`],
-['A world heritage site',`Over time, trade patterns shifted and the city’s role changed. Petra later became known internationally as an archaeological treasure and is now protected as a UNESCO World Heritage Site.`,`Its most impressive lesson may be that a city is more than its famous monuments. Petra reveals the everyday intelligence behind survival: water management, transport, craftsmanship and cooperation.`]
-],source:'UNESCO World Heritage Centre: https://whc.unesco.org/en/list/326/'}
-,
-{title:'The First Message Across the Internet',kicker:'Technology history · 1969',intro:'A tiny attempted message marked the beginning of a network that would reshape everyday life.',chapters:[
-['A new kind of connection',`In 1969, researchers working on ARPANET were testing whether computers at different universities could communicate over a network. The project was small compared with today’s internet, but its ambition was enormous: share information between distant machines.`,`The first attempt to send a login message from UCLA to the Stanford Research Institute did not go perfectly. The system managed to transmit only the first two letters before the receiving computer crashed. The intended word was “LOGIN”; the first message became “LO”.`],
-['A small beginning',`The team corrected the problem and continued testing. ARPANET grew as more research institutions joined, and the network helped develop ideas and technologies that later influenced the internet.`,`It is easy to look at modern video calls, streaming and global social networks and imagine that the internet began fully formed. In reality, it grew through experiments, setbacks and collaboration among researchers.`],
-['From two letters to billions of connections',`The “LO” story is memorable because it captures the early internet perfectly: a big idea, a modest test and an unexpected technical failure. It also reminds us that major inventions often begin with something that looks almost insignificant.`,`Today’s internet is the result of decades of work by many people and institutions. That first partial message was not the whole story, but it was a small milestone on the way to a connected world.`]
-],source:'UCLA and Computer History Museum historical material: https://www.computerhistory.org/internethistory/'}
-];
-const moreStories=[{title:'The Endurance Expedition',kicker:'Exploration · Antarctica · 1914–1917',intro:'Ernest Shackleton’s Antarctic expedition became a story of leadership and survival after its ship was trapped in ice.',chapters:[['An ambitious journey',`In 1914, Ernest Shackleton set out with the Imperial Trans-Antarctic Expedition, aiming to cross Antarctica. The expedition ship Endurance became trapped in pack ice before the planned crossing could begin.`,`The crew faced months of uncertainty as the ice carried the ship. Their original mission had to be abandoned, and the priority became bringing everyone home safely.`],['A difficult route home',`After the Endurance was lost, the crew camped on drifting ice and later reached remote Elephant Island. Shackleton and a small group then made a dangerous open-boat journey to seek help.`,`The journey required navigation, teamwork and extraordinary endurance. The men who remained behind also had to organise themselves and keep hope alive.`],['A remarkable return',`Shackleton eventually reached a whaling station and organised a rescue. All members of the Endurance crew survived. The expedition did not achieve its original goal, but its story became a lasting example of leadership under pressure.`,`The record is remembered not as a completed crossing, but as a remarkable rescue and a testament to preparation, cooperation and persistence.`]],source:'https://www.rmg.co.uk/stories/topics/shackletons-endurance-expedition'} ,{title:'The Discovery of Penicillin',kicker:'Science history · United Kingdom · 1928',intro:'A chance observation in a laboratory helped transform modern medicine.',chapters:[['An unexpected observation',`In 1928, Alexander Fleming returned to his laboratory at St Mary’s Hospital in London and noticed that a mould had affected bacteria growing in a dish. Around the mould, the bacteria were not growing as they normally would.`,`Fleming investigated the substance produced by the mould and called it penicillin. His observation opened a path toward a powerful new treatment, although turning it into a medicine that could be produced at scale would take more work.`],['From observation to treatment',`During the early 1940s, researchers including Howard Florey, Ernst Boris Chain and their colleagues developed methods to purify and test penicillin. Their work helped move the discovery from a laboratory observation toward practical medical use.`,`Large-scale production expanded during the Second World War, making penicillin available to treat bacterial infections that had previously been much harder to manage.`],['A turning point',`Fleming, Florey and Chain shared the 1945 Nobel Prize in Physiology or Medicine. Penicillin became a landmark in the development of antibiotics, while also reminding scientists that a discovery often depends on many people building on one another’s work.`,`The story is both a tale of careful observation and a lesson in collaboration between basic research, engineering and medicine.`]],source:'https://www.nobelprize.org/prizes/medicine/1945/summary/'} ,{title:'Great Zimbabwe: A City of Stone',kicker:'African history · Zimbabwe',intro:'A remarkable stone-built city became a centre of trade, craftsmanship and political life in southern Africa.',chapters:[['A city rises',`Great Zimbabwe developed between roughly the 11th and 15th centuries. Its impressive dry-stone walls were built without mortar, using carefully shaped granite blocks. The settlement was a major centre of the Shona-speaking ancestors of the region.`,`The stone enclosures were part of a wider settlement that included homes, trade activity and spaces for leadership. The site reflects skilled construction and an organised society.`],['Connections across the Indian Ocean',`Archaeological evidence, including imported ceramics and glass beads, points to Great Zimbabwe’s participation in long-distance trade networks. Gold and other goods moved through regional and international routes.`,`The city was not isolated from the wider world. Its people took part in exchanges that connected inland southern Africa with the Swahili coast and markets beyond.`],['A heritage for the world',`Great Zimbabwe is now a UNESCO World Heritage Site and an important symbol of the region’s history. Its stone architecture and archaeological record continue to help researchers understand the societies that flourished in southern Africa.`,`The site challenges the idea that complex cities and monumental architecture belonged only to a few familiar parts of the world. It is one of Africa’s great historic places.`]],source:'https://whc.unesco.org/en/list/364/'} ,{title:'Mary Anning and the Fossils of Lyme Regis',kicker:'Science history · England · 19th century',intro:'A young fossil collector made discoveries that changed how scientists understood ancient life.',chapters:[['A coastline full of clues',`Mary Anning grew up near Lyme Regis on England’s Jurassic Coast, an area rich in fossils. She learned to search the cliffs and beaches for preserved remains, developing remarkable skill at recognising and preparing specimens.`,`Her family sold fossils to visitors and collectors, but Anning’s knowledge went far beyond finding interesting objects. She made important discoveries that attracted the attention of scientists.`],['Discoveries that changed science',`Anning found major marine reptile fossils, including important ichthyosaur and plesiosaur specimens. These finds helped researchers study animals that had lived long before humans.`,`Women in science faced serious barriers in the 19th century, and Anning did not always receive the recognition or opportunities given to male scholars. Even so, her discoveries contributed to the development of palaeontology.`],['A lasting contribution',`Today Mary Anning is recognised as a significant figure in the history of palaeontology. Her story highlights the value of careful observation, practical expertise and curiosity, wherever those qualities are found.`,`The cliffs around Lyme Regis remain an important fossil-hunting and geological area, connecting modern visitors with the discoveries that helped change science.`]],source:'https://www.nhm.ac.uk/discover/mary-anning-unsung-hero.html'}];
-const allStories=stories.concat(moreStories);let storyIndex=0,storyResults=[];
-function renderStories(list=allStories){let grid=document.getElementById('storyGrid');grid.innerHTML='';list.forEach(s=>{let d=document.createElement('div');d.className='story-card';d.innerHTML=`<div class="story-kicker">${escapeHTML(s.kicker||'Encyclopedia discovery')}</div><h3>${escapeHTML(s.title)}</h3><p>${escapeHTML(s.intro||s.extract||'Explore this real-world topic and follow the source link for more.')}</p><button class="secondary">${s.chapters?'Read full story →':'Open discovery →'}</button>`;d.querySelector('button').onclick=()=>s.chapters?openStory(allStories.indexOf(s)):openDiscovery(s);grid.appendChild(d)})}
-function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openStory(i){storyIndex=i;let s=allStories[i];document.getElementById('storyContent').innerHTML=`<div class="eyebrow">${escapeHTML(s.kicker)}</div><h2>${escapeHTML(s.title)}</h2><p style="font-size:1.1rem;color:#b9c5e8">${escapeHTML(s.intro)}</p>`+s.chapters.map((c,j)=>`<h3>Chapter ${j+1}: ${escapeHTML(c[0])}</h3>${c.slice(1).map(p=>`<p>${escapeHTML(p)}</p>`).join('')}`).join('')+`<p><strong>Further reading:</strong> <a href="${s.source}" target="_blank" rel="noopener">Open source and learn more ↗</a></p>`;document.getElementById('storyView').classList.add('active');document.getElementById('storyView').scrollIntoView({behavior:'smooth'})}
-function openDiscovery(s){document.getElementById('storyContent').innerHTML=`<div class="eyebrow">Live encyclopedia discovery</div><h2>${escapeHTML(s.title)}</h2><p>${escapeHTML(s.extract||s.intro)}</p><p>This is an encyclopedia preview, not a rewritten full-length story. Open the original source to read the complete article.</p><p><a href="${s.url}" target="_blank" rel="noopener">Read the original article ↗</a></p>`;document.getElementById('storyView').classList.add('active');document.getElementById('storyView').scrollIntoView({behavior:'smooth'})}
-function closeStory(){document.getElementById('storyView').classList.remove('active');document.getElementById('stories').scrollIntoView({behavior:'smooth'})}function nextStory(){openStory((storyIndex+1)%allStories.length)}function previousStory(){openStory((storyIndex+allStories.length-1)%allStories.length)}
-async function searchStories(){let q=document.getElementById('storySearch').value.trim();if(!q){document.getElementById('storyStatus').textContent='Type a topic, person, event or place to search.';return}document.getElementById('storyStatus').textContent='Searching the encyclopedia…';try{let u='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrnamespace=0&gsrlimit=10&prop=extracts|info&exintro=1&explaintext=1&inprop=url&format=json&origin=*';let r=await fetch(u);let j=await r.json();let pages=Object.values(j.query?.pages||{});storyResults=pages.map(p=>({title:p.title,kicker:'Live encyclopedia result',intro:(p.extract||'').slice(0,250),extract:p.extract||'Open the source article for details.',url:p.fullurl||'https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title)}));let combined=allStories.filter(s=>(s.title+' '+s.kicker+' '+s.intro).toLowerCase().includes(q.toLowerCase())).concat(storyResults);renderStories(combined);document.getElementById('storyStatus').textContent=`Found ${combined.length} results. Curated multi-chapter stories are labelled by category; encyclopedia previews link to the original articles.`}catch(e){document.getElementById('storyStatus').textContent='Search is unavailable right now. The curated story library is still ready.'}}
-async function loadStoryDiscoveries(){document.getElementById('storyStatus').textContent='Finding more real-world topics…';let topics=['history of African cities','scientific discoveries','famous explorations','ancient civilizations','space missions','remarkable inventions'];let q=topics[Math.floor(Math.random()*topics.length)];document.getElementById('storySearch').value=q;await searchStories()}
-document.getElementById('storySearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchStories()});renderStories();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERRAVA — True Crime Vault, Facts &amp; Story Arcade</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --border: #273046;
+      --text: #f3f5f9;
+      --muted: #9aa5be;
+      --accent: #ff4d4d;
+      --accent-2: #ffb020;
+      --accent-3: #38bdf8;
+      --success: #22c55e;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1b1528 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 13, 18, 0.86);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 5px 9px;
+      border-radius: 8px;
+      text-transform: uppercase;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #3d4b6e;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 77, 77, 0.14), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero h2 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.95rem;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-width: 110px;
+    }
+
+    .stat-pill .num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .stat-pill .lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--surface-2);
+      color: var(--accent-2);
+      border-color: var(--accent-2);
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      min-width: 220px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 77, 77, 0.16);
+      color: #ff8585;
+      margin-bottom: 8px;
+    }
+
+    .tag.gold {
+      background: rgba(255, 176, 32, 0.16);
+      color: var(--accent-2);
+    }
+
+    .tag.blue {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-3);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .beat {
+      margin-top: 8px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+      font-size: 0.88rem;
+      color: #d6dce8;
+    }
+
+    .beat strong {
+      color: var(--accent-2);
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-3);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover {
+      opacity: 0.92;
+    }
+
+    .game-arena {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 14px;
+    }
+
+    .game-status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent-2);
+    }
+
+    .choice-btn.correct {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--accent);
+      background: rgba(255, 77, 77, 0.16);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .clue-list {
+      margin: 12px 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .clue-list li {
+      margin-bottom: 6px;
+    }
+
+    .note-box {
+      margin-top: 28px;
+      background: rgba(255, 176, 32, 0.08);
+      border: 1px solid rgba(255, 176, 32, 0.3);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .note-box strong {
+      color: var(--accent-2);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">TERRAVA</span>
+        <h1>True Crime Vault, Facts &amp; Story Arcade</h1>
+      </div>
+      <nav class="nav-tabs" aria-label="Main sections">
+        <button class="tab-btn active" data-tab="stories">Stories</button>
+        <button class="tab-btn" data-tab="facts">True Facts</button>
+        <button class="tab-btn" data-tab="games">Mini Games</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h2>Punchy True Crime Stories, Real Facts &amp; Interactive Games</h2>
+        <p>
+          Built for fast, hook-driven reading and quick play—combining real-case crime breakdowns,
+          micro-stories, historical seed-bank facts, and three playable crime &amp; mystery mini-games
+          in one standalone file.
+        </p>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-pill">
+          <div class="num" id="storyCount">0</div>
+          <div class="lbl">Stories</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num" id="factCount">0</div>
+          <div class="lbl">Facts</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num">3</div>
+          <div class="lbl">Mini Games</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORIES TAB -->
+    <section id="stories" class="section active">
+      <div class="toolbar">
+        <div class="filter-group" id="storyFilters">
+          <button class="chip active" data-filter="All">All Stories</button>
+          <button class="chip" data-filter="Punchy True Crime">Punchy True Crime</button>
+          <button class="chip" data-filter="Micro-Story">Micro-Stories</button>
+          <button class="chip" data-filter="Historical Siege">Historical Siege</button>
+        </div>
+        <input id="storySearch" class="search-input" type="search" placeholder="Search stories..." />
+      </div>
+      <div class="grid" id="storiesGrid"></div>
+    </section>
+
+    <!-- FACTS TAB -->
+    <section id="facts" class="section">
+      <div class="toolbar">
+        <div class="filter-group" id="factFilters">
+          <button class="chip active" data-filter="All">All Facts</button>
+          <button class="chip" data-filter="Crime & Heists">Crime &amp; Heists</button>
+          <button class="chip" data-filter="Siege of Leningrad">Siege of Leningrad</button>
+        </div>
+        <input id="factSearch" class="search-input" type="search" placeholder="Search facts..." />
+      </div>
+      <div class="grid" id="factsGrid"></div>
+    </section>
+
+    <!-- GAMES TAB -->
+    <section id="games" class="section">
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="btn primary" id="launchTriviaBtn">1. Heist &amp; Case Trivia</button>
+          <button class="btn" id="launchSuspectBtn">2. Suspect Lineup Logic</button>
+          <button class="btn" id="launchVaultBtn">3. Vault Code Breaker</button>
+        </div>
+      </div>
+      <div class="game-arena" id="gameArena"></div>
+    </section>
+
+    <div class="note-box">
+      <strong>Scale Note:</strong> Generating 1 billion facts or 1 million stories inside a single file or chat isn't practical, so this file bundles a curated, high-retention starter set of real-case crime stories, micro-stories, historical facts, and playable mini-games that you can expand anytime.
+    </div>
+  </main>
+
+  <script>
+    const STORIES = [
+      {
+        title: "The Vault That Nobody Bothered to Lock Right",
+        category: "Punchy True Crime",
+        hook: "Imagine spending years planning the steal of a lifetime—checking alarm sensors, studying guard shifts, mapping out a high-security vault—only for the real plot twist to happen after you already have the loot in your hands.",
+        setup: "In February 2003, a crew pulled off what became known as the Antwerp diamond heist in Belgium's diamond district. On paper, it looked like a movie job: disguised access, careful recon, and a vault stacked with valuables.",
+        twist: "Pulling off the break-in wasn't what tripped them up. It was the sloppy cleanup afterward—ditching evidence along a nearby highway and leaving a trail that pointed straight back to the mastermind.",
+        takeaway: "Even elaborate crimes often fall apart over the smallest, laziest detail at the finish line."
+      },
+      {
+        title: "Two Cops Who Weren't Cops at All",
+        category: "Punchy True Crime",
+        hook: "At 1:24 AM on March 18, 1990, two men in Boston police uniforms show up at the Isabella Stewart Gardner Museum—and instead of stopping a robbery, they *are* the robbery.",
+        setup: "The overnight guard lets them in after being told there's a warrant or disturbance to check out. Once inside, the story flips fast: the guards are restrained, and the thieves have over an hour to move through the galleries.",
+        twist: "They walk out with thirteen artworks—including pieces by Rembrandt and Vermeer—and yet not a single piece has been officially recovered since that night, making it one of the most famous unsolved art thefts ever.",
+        takeaway: "Sometimes the biggest heists don't rely on cutting-edge gadgets—just confidence, timing, and catching people off guard."
+      },
+      {
+        title: "The Disappearance That Turned Into a Cold Case",
+        category: "Punchy True Crime",
+        hook: "Someone vanishes without a clean trace, leaving behind a handful of clues that look like a puzzle piece—until you look closer and realize every piece is a different shape.",
+        setup: "Investigators pull old witness notes, timelines, and physical evidence that sat untouched for years while rumors fill the silence.",
+        twist: "Years later, a fresh look—whether a forgotten detail, a new forensic method, or a witness coming forward—suddenly shifts who looks guilty and who looks innocent.",
+        takeaway: "Cold cases stay alive because human behavior leaves fingerprints across time, even when the trail goes cold for decades."
+      },
+      {
+        title: "Two Badges at 1:24 AM",
+        category: "Micro-Story",
+        hook: "Two men in uniform knock at a side door claiming they're investigating a disturbance.",
+        setup: "Once inside, the routine check flips in seconds.",
+        twist: "The night becomes one of the biggest art heists in history.",
+        takeaway: "A convincing uniform can bypass security faster than force."
+      },
+      {
+        title: "The Receipt in the Trash",
+        category: "Micro-Story",
+        hook: "Every detail of the plan worked—the alarm was tripped safely, the lock was bypassed, and the bags were packed.",
+        setup: "The crew thought the hardest part was behind them.",
+        twist: "The undoing wasn't a guard or a siren; it was what got tossed aside after the getaway.",
+        takeaway: "Careless disposal often erases careful planning."
+      },
+      {
+        title: "The Fake Signature",
+        category: "Micro-Story",
+        hook: "A crisp uniform, a calm voice, and a piece of paper that looks official enough at a glance.",
+        setup: "Nobody slows down to verify the details in the rush of the moment.",
+        twist: "By the time anyone checks the numbers, the person who signed it is already three cities away.",
+        takeaway: "Slow verification beats fast trust."
+      },
+      {
+        title: "The Vault Door",
+        category: "Historical Siege",
+        hook: "Inside a freezing room surrounded by edible grains and tubers, a researcher logs inventory numbers by candlelight.",
+        setup: "Outside the walls, Leningrad faces severe food shortages during the 1941–1944 blockade.",
+        twist: "Botanists refuse to touch the seed collection meant to help rebuild crops after the war.",
+        takeaway: "Preserving future harvests required extraordinary restraint in the present."
+      },
+      {
+        title: "The Quiet Debate",
+        category: "Historical Siege",
+        hook: "Over rationed tea, scientists argue over the heaviest moral choice of the blockade.",
+        setup: "They weigh holding onto rare plant varieties for future agriculture against immediate survival.",
+        twist: "The collection survived the siege as one of history's earliest major seed repositories.",
+        takeaway: "Long-term preservation often carries a steep human cost."
+      }
+    ];
+
+    const FACTS = [
+      {
+        topic: "Crime & Heists",
+        title: "The Antwerp Diamond Heist (2003)",
+        detail: "Thieves bypassed an underground vault in Antwerp's diamond district—long thought nearly impregnable—using clever observation, a disguise, and low-tech prep rather than high-tech laser gear, before a careless mistake left evidence behind."
+      },
+      {
+        topic: "Crime & Heists",
+        title: "Frank Abagnale Jr. & Paper Trails",
+        detail: "High-profile imposter and check-fraud cases in the 1960s and 1970s exposed how easily convincing uniforms, fake credentials, and slow banking verification could fool institutions before modern digital checks existed."
+      },
+      {
+        topic: "Crime & Heists",
+        title: "The Gardner Museum Art Theft (1990)",
+        detail: "Two thieves dressed as Boston police officers walked into the Isabella Stewart Gardner Museum early on St. Patrick's Day morning, tied up the security guards, and left with thirteen artworks still missing today."
+      },
+      {
+        topic: "Crime & Heists",
+        title: "Forensic Genealogy & Cold Cases",
+        detail: "Decades-old unsolved cases have increasingly been cracked when investigators combined public or investigative genetic databases with traditional police files."
+      },
+      {
+        topic: "Siege of Leningrad",
+        title: "Summer 1941 Blockade Begins",
+        detail: "German forces surrounded Leningrad (now St. Petersburg) in the summer of 1941, starting one of history's longest city blockades lasting until 1944."
+      },
+      {
+        topic: "Siege of Leningrad",
+        title: "Guarding the Seed Bank",
+        detail: "Botanists at the city's plant institute guarded one of the world's earliest and largest seed collections during the siege."
+      },
+      {
+        topic: "Siege of Leningrad",
+        title: "Survival vs. Future Agriculture",
+        detail: "Severe food shortages caused massive loss of life across the city while researchers weighed saving seeds for future agriculture against immediate survival."
+      }
+    ];
+
+    const TRIVIA_QUESTIONS = [
+      {
+        q: "What undid the crew behind the 2003 Antwerp diamond heist after getting into the vault?",
+        options: [
+          "Laser tripwires inside the vault door",
+          "Sloppy post-heist cleanup and discarded evidence pointing back to the mastermind",
+          "A silent alarm triggered at the entrance gate"
+        ],
+        answer: 1,
+        explain: "The break-in itself relied on observation and low-tech prep; sloppy disposal afterward left crucial leads."
+      },
+      {
+        q: "How did the thieves gain entry to the Isabella Stewart Gardner Museum in 1990?",
+        options: [
+          "Cutting through the roof skylight",
+          "Disguising themselves as Boston police officers at 1:24 AM",
+          "Bribining the daytime curator"
+        ],
+        answer: 1,
+        explain: "Two men dressed as police officers told the overnight guard they were responding to a disturbance."
+      },
+      {
+        q: "What did botanists in Leningrad protect during the 1941–1944 siege despite severe starvation?",
+        options: [
+          "An underground gold reserve",
+          "One of the world's earliest and largest seed collections",
+          "Naval blueprints"
+        ],
+        answer: 1,
+        explain: "Researchers guarded plant varieties intended to help restore agriculture after the war."
+      }
+    ];
+
+    const SUSPECT_CASES = [
+      {
+        title: "Case #1: The Midnight Gallery Entry",
+        clues: [
+          "Security camera log shows two figures in dark uniforms arriving at 1:24 AM.",
+          "Suspect A was documented on a flight out of the country at 11:00 PM that same night.",
+          "Suspect B was seen earlier that evening buying uniform patches near the precinct.",
+          "Suspect C worked day shifts only and had a verified hospital alibi at 1:24 AM."
+        ],
+        suspects: ["Suspect A", "Suspect B", "Suspect C"],
+        guilty: "Suspect B",
+        reason: "Suspect A left before midnight, Suspect C had a verified hospital alibi, and Suspect B matched the uniform prep and timing."
+      },
+      {
+        title: "Case #2: The Highway Disposal Trail",
+        clues: [
+          "Discarded packaging near the getaway route matched a specific hardware store batch.",
+          "Suspect X paid with a card linked to a rental car picked up two hours after the heist.",
+          "Suspect Y was out of the country for three weeks prior to the incident.",
+          "Suspect Z never left the city center and had no link to the rental or packaging."
+        ],
+        suspects: ["Suspect X", "Suspect Y", "Suspect Z"],
+        guilty: "Suspect X",
+        reason: "Suspect X's rental timeline and payment trail tied directly to the post-heist movement."
+      }
+    ];
+
+    // Update counts
+    document.getElementById("storyCount").textContent = STORIES.length;
+    document.getElementById("factCount").textContent = FACTS.length;
+
+    // Navigation tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll(".section");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        sections.forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Stories rendering & filtering
+    let activeStoryFilter = "All";
+    const storiesGrid = document.getElementById("storiesGrid");
+    const storySearch = document.getElementById("storySearch");
+
+    function renderStories() {
+      const q = storySearch.value.trim().toLowerCase();
+      const filtered = STORIES.filter((item) => {
+        const matchesCat = activeStoryFilter === "All" || item.category === activeStoryFilter;
+        const text = `${item.title} ${item.category} ${item.hook} ${item.setup} ${item.twist} ${item.takeaway}`.toLowerCase();
+        return matchesCat && (!q || text.includes(q));
+      });
+
+      storiesGrid.innerHTML = filtered.length
+        ? filtered
+            .map(
+              (s) => `
+          <article class="card">
+            <div>
+              <span class="tag">${s.category}</span>
+              <h3>${s.title}</h3>
+              <div class="beat"><strong>Hook:</strong> ${s.hook}</div>
+              <div class="beat"><strong>Setup:</strong> ${s.setup}</div>
+              <div class="beat"><strong>Twist:</strong> ${s.twist}</div>
+              <div class="beat"><strong>Takeaway:</strong> ${s.takeaway}</div>
+            </div>
+          </article>
+        `
+            )
+            .join("")
+        : `<p style="color:var(--muted)">No matching stories found.</p>`;
+    }
+
+    document.querySelectorAll("#storyFilters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#storyFilters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeStoryFilter = chip.dataset.filter;
+        renderStories();
+      });
+    });
+    storySearch.addEventListener("input", renderStories);
+    renderStories();
+
+    // Facts rendering & filtering
+    let activeFactFilter = "All";
+    const factsGrid = document.getElementById("factsGrid");
+    const factSearch = document.getElementById("factSearch");
+
+    function renderFacts() {
+      const q = factSearch.value.trim().toLowerCase();
+      const filtered = FACTS.filter((item) => {
+        const matchesTopic = activeFactFilter === "All" || item.topic === activeFactFilter;
+        const text = `${item.topic} ${item.title} ${item.detail}`.toLowerCase();
+        return matchesTopic && (!q || text.includes(q));
+      });
+
+      factsGrid.innerHTML = filtered.length
+        ? filtered
+            .map(
+              (f) => `
+          <article class="card">
+            <div>
+              <span class="tag gold">${f.topic}</span>
+              <h3>${f.title}</h3>
+              <p>${f.detail}</p>
+            </div>
+          </article>
+        `
+            )
+            .join("")
+        : `<p style="color:var(--muted)">No matching facts found.</p>`;
+    }
+
+    document.querySelectorAll("#factFilters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#factFilters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFactFilter = chip.dataset.filter;
+        renderFacts();
+      });
+    });
+    factSearch.addEventListener("input", renderFacts);
+    renderFacts();
+
+    // Mini Games
+    const gameArena = document.getElementById("gameArena");
+    const launchTriviaBtn = document.getElementById("launchTriviaBtn");
+    const launchSuspectBtn = document.getElementById("launchSuspectBtn");
+    const launchVaultBtn = document.getElementById("launchVaultBtn");
+
+    function setActiveGameBtn(activeBtn) {
+      [launchTriviaBtn, launchSuspectBtn, launchVaultBtn].forEach((b) => b.classList.remove("primary"));
+      activeBtn.classList.add("primary");
+    }
+
+    // Game 1: Trivia
+    let triviaIndex = 0;
+    let triviaScore = 0;
+
+    function startTrivia() {
+      setActiveGameBtn(launchTriviaBtn);
+      triviaIndex = 0;
+      triviaScore = 0;
+      renderTriviaQuestion();
+    }
+
+    function renderTriviaQuestion() {
+      if (triviaIndex >= TRIVIA_QUESTIONS.length) {
+        gameArena.innerHTML = `
+          <span class="tag blue">Heist &amp; Case Trivia Complete</span>
+          <h3>Final Score: ${triviaScore} / ${TRIVIA_QUESTIONS.length}</h3>
+          <p style="margin-top:8px;">Want another run through the case details?</p>
+          <button class="btn primary" style="margin-top:14px;" onclick="startTrivia()">Play Again</button>
+        `;
+        return;
+      }
+
+      const item = TRIVIA_QUESTIONS[triviaIndex];
+      gameArena.innerHTML = `
+        <span class="tag blue">Heist &amp; Case Trivia</span>
+        <div class="game-status">
+          <span>Question ${triviaIndex + 1} of ${TRIVIA_QUESTIONS.length}</span>
+          <span>Score: ${triviaScore}</span>
+        </div>
+        <h3>${item.q}</h3>
+        <div class="choices" id="triviaChoices"></div>
+        <div id="triviaFeedback"></div>
+      `;
+
+      const choicesEl = document.getElementById("triviaChoices");
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          const allBtns = choicesEl.querySelectorAll("button");
+          allBtns.forEach((b) => (b.disabled = true));
+          const feedback = document.getElementById("triviaFeedback");
+          if (idx === item.answer) {
+            btn.classList.add("correct");
+            triviaScore++;
+            feedback.innerHTML = `<div class="feedback"><strong>Spot on:</strong> ${item.explain}</div>`;
+          } else {
+            btn.classList.add("wrong");
+            allBtns[item.answer].classList.add("correct");
+            feedback.innerHTML = `<div class="feedback"><strong>Not quite:</strong> ${item.explain}</div>`;
+          }
+          const nextBtn = document.createElement("button");
+          nextBtn.className = "btn primary";
+          nextBtn.style.marginTop = "12px";
+          nextBtn.textContent = triviaIndex + 1 < TRIVIA_QUESTIONS.length ? "Next Question" : "See Final Score";
+          nextBtn.addEventListener("click", () => {
+            triviaIndex++;
+            renderTriviaQuestion();
+          });
+          feedback.appendChild(nextBtn);
+        });
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    // Game 2: Suspect Lineup Logic
+    let suspectIdx = 0;
+    let suspectScore = 0;
+
+    function startSuspectGame() {
+      setActiveGameBtn(launchSuspectBtn);
+      suspectIdx = 0;
+      suspectScore = 0;
+      renderSuspectCase();
+    }
+
+    function renderSuspectCase() {
+      if (suspectIdx >= SUSPECT_CASES.length) {
+        gameArena.innerHTML = `
+          <span class="tag gold">Suspect Lineup Complete</span>
+          <h3>Cases Solved: ${suspectScore} / ${SUSPECT_CASES.length}</h3>
+          <button class="btn primary" style="margin-top:14px;" onclick="startSuspectGame()">Play Lineup Again</button>
+        `;
+        return;
+      }
+
+      const c = SUSPECT_CASES[suspectIdx];
+      gameArena.innerHTML = `
+        <span class="tag gold">Suspect Lineup Logic</span>
+        <div class="game-status">
+          <span>Case ${suspectIdx + 1} of ${SUSPECT_CASES.length}</span>
+          <span>Solved: ${suspectScore}</span>
+        </div>
+        <h3>${c.title}</h3>
+        <ul class="clue-list">${c.clues.map((cl) => `<li>${cl}</li>`).join("")}</ul>
+        <p><strong>Who fits the evidence?</strong></p>
+        <div class="choices" id="suspectChoices"></div>
+        <div id="suspectFeedback"></div>
+      `;
+
+      const box = document.getElementById("suspectChoices");
+      c.suspects.forEach((name) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = name;
+        btn.addEventListener("click", () => {
+          box.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          const fb = document.getElementById("suspectFeedback");
+          if (name === c.guilty) {
+            btn.classList.add("correct");
+            suspectScore++;
+            fb.innerHTML = `<div class="feedback"><strong>Case closed:</strong> ${c.reason}</div>`;
+          } else {
+            btn.classList.add("wrong");
+            fb.innerHTML = `<div class="feedback"><strong>Alibi mismatch:</strong> Target was ${c.guilty}. ${c.reason}</div>`;
+          }
+          const nextBtn = document.createElement("button");
+          nextBtn.className = "btn primary";
+          nextBtn.style.marginTop = "12px";
+          nextBtn.textContent = suspectIdx + 1 < SUSPECT_CASES.length ? "Next Case" : "Finish Cases";
+          nextBtn.addEventListener("click", () => {
+            suspectIdx++;
+            renderSuspectCase();
+          });
+          fb.appendChild(nextBtn);
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    // Game 3: Vault Code Breaker
+    let secretCode = [];
+    let attempts = 0;
+    const maxAttempts = 6;
+
+    function startVaultGame() {
+      setActiveGameBtn(launchVaultBtn);
+      const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+      secretCode = [];
+      while (secretCode.length < 3) {
+        const pick = digits.splice(Math.floor(Math.random() * digits.length), 1)[0];
+        secretCode.push(pick);
+      }
+      attempts = 0;
+
+      gameArena.innerHTML = `
+        <span class="tag">Vault Code Breaker</span>
+        <div class="game-status">
+          <span id="vaultAttempts">Attempts left: ${maxAttempts}</span>
+          <span>3 Unique Digits (0–9)</span>
+        </div>
+        <h3>Crack the 3-Digit Vault Lock</h3>
+        <p style="color:var(--muted); margin-top:4px;">
+          Enter 3 unique digits. After each guess, you'll see how many digits are in the <strong>exact right spot</strong> and how many are in the code in a <strong>different spot</strong>.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <input id="vaultGuess" class="search-input" maxlength="3" placeholder="e.g. 147" style="min-width:140px;" />
+          <button class="btn primary" id="submitVaultBtn">Try Code</button>
+          <button class="btn" onclick="startVaultGame()">Reset Lock</button>
+        </div>
+        <div id="vaultLog" style="margin-top:14px;"></div>
+      `;
+
+      document.getElementById("submitVaultBtn").addEventListener("click", handleVaultGuess);
+    }
+
+    function handleVaultGuess() {
+      const input = document.getElementById("vaultGuess");
+      const log = document.getElementById("vaultLog");
+      const val = input.value.trim();
+
+      if (!/^\d{3}$/.test(val)) {
+        log.innerHTML = `<div class="feedback">Enter exactly 3 digits (0–9).</div>`;
+        return;
+      }
+
+      const guessArr = val.split("").map(Number);
+      if (new Set(guessArr).size !== 3) {
+        log.innerHTML = `<div class="feedback">Use 3 different digits for this lock.</div>`;
+        return;
+      }
+
+      attempts++;
+      const left = maxAttempts - attempts;
+      document.getElementById("vaultAttempts").textContent = `Attempts left: ${left}`;
+
+      let exact = 0;
+      let misplaced = 0;
+      guessArr.forEach((d, idx) => {
+        if (d === secretCode[idx]) {
+          exact++;
+        } else if (secretCode.includes(d)) {
+          misplaced++;
+        }
+      });
+
+      const entry = document.createElement("div");
+      entry.className = "feedback";
+      entry.style.marginTop = "8px";
+      entry.innerHTML = `<strong>Guess #${attempts} (${val}):</strong> ${exact} exact spot, ${misplaced} wrong spot`;
+      log.prepend(entry);
+
+      if (exact === 3) {
+        input.disabled = true;
+        document.getElementById("submitVaultBtn").disabled = true;
+        log.innerHTML = `<div class="feedback" style="border-color:var(--success);"><strong>Vault Unlocked!</strong> The code was <strong>${secretCode.join("")}</strong> in ${attempts} attempt(s).</div>` + log.innerHTML;
+      } else if (left <= 0) {
+        input.disabled = true;
+        document.getElementById("submitVaultBtn").disabled = true;
+        log.innerHTML = `<div class="feedback" style="border-color:var(--accent);"><strong>Lockdown Triggered!</strong> The code was <strong>${secretCode.join("")}</strong>.</div>` + log.innerHTML;
+      }
+      input.value = "";
+      input.focus();
+    }
+
+    launchTriviaBtn.addEventListener("click", startTrivia);
+    launchSuspectBtn.addEventListener("click", startSuspectGame);
+    launchVaultBtn.addEventListener("click", startVaultGame);
+
+    // Default active game
+    startTrivia();
+  </script>
+</body>
+</html>
