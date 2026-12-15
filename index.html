@@ -168,6 +168,7 @@ let quizAnswered=false;
 const sessionId="u_"+Math.random().toString(36).slice(2,10)+"_"+Date.now().toString(36);
 let strangerState="idle"; // idle | searching | matched
 const RANDOM_QUEUE_KEY="ANON_RANDOM";
+let currentQueueKey="";
 let currentChatId="";
 let pollTimer=null;
 let seenMessageIds=new Set();
@@ -465,3 +466,279 @@ function showCountry(c,shouldScroll=true){
  const facts=getAmazingFacts(c);
  const flagUrl=c.flag || c.flags?.png || c.flags?.svg || "";
  const flagImage=(!liteMode && flagUrl && /^https:\/\//.test(flagUrl))
+  ? `<img class="flag-image" src="${safeText(flagUrl)}" alt="Flag of ${safeText(name)}">`
+  : "";
+
+ $("result").style.display="block";
+ $("result").innerHTML=` <div class="flag">${flag}</div> <h2>${safeText(name)}</h2> <div id="country-live-clock" class="clock-pill">🕒 Local time: ${safeText(getCountryClockInfo(c))}</div> ${flagImage} <div class="highlights-box"> <h3>Amazing facts about ${safeText(name)}</h3> <ul class="highlights-list"> ${facts.map(item=>`<li>${safeText(item)}</li>`).join("")}
+   </ul>
+  </div>
+  <div class="fact">Capital: <b>${safeText(capitalName(c))}</b></div>
+  <div class="fact">Region: <b>${safeText(c.region||"Not listed")}</b> · Subregion: <b>${safeText(c.subregion||"Not listed")}</b></div>
+  <div class="fact">Population: <b>${formatNumber(c.population)}</b></div>
+  <div class="fact">Area: <b>${formatNumber(c.area)} km²</b></div>
+  <div class="fact">Languages: <b>${safeText(languageNames(c))}</b></div>
+  <div class="fact">Currency: <b>${safeText(currencyNames(c))}</b></div>
+  <div class="fact">Land borders: <b>${(c.borders||[]).length}</b></div>
+  <div class="qa-box">
+   <div class="small"><b>SEARCH ANYTHING ABOUT ${safeText(name.toUpperCase())}</b></div>
+   <form class="qa-row" onsubmit="askCountryQuestion(event)">
+    <input id="country-question" placeholder="Ask about people, food, currency, borders, time...">
+    <button type="submit">Search</button>
+   </form>
+   <div class="action-row">
+    <button type="button" class="secondary small-btn" onclick="quickAsk('people')">People</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('staple food')">Food</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('capital')">Capital</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('population')">Population</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('currency')">Currency</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('time')">Local time</button>
+   </div>
+   <div id="qa-answer" class="qa-answer"></div>
+  </div>
+  <div class="action-row">
+   <button type="button" onclick="openCommunity('${safeText(countryCode(c))}')">Open ${safeText(name)} community ↗</button>
+  </div>
+ `;
+ if(shouldScroll)$("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function quickAsk(topic){
+ const input=$("country-question");
+ if(input)input.value=topic;
+ askCountryQuestion();
+}
+
+function askCountryQuestion(event){
+ if(event)event.preventDefault();
+ const c=findCountry(activeCountryCode);
+ const ansBox=$("qa-answer");
+ if(!c || !ansBox)return;
+ const q=($("country-question")?.value || "").toLowerCase().trim();
+ const name=countryName(c);
+ const code=countryCode(c).toUpperCase();
+ const codesList=listValues(c.callingCodes).map(String).filter(Boolean).join(", ");
+ let reply="";
+
+ if(!q){
+  reply=getAmazingFacts(c)[0];
+ }else if(q.includes("black") || q.includes("people") || q.includes("ethnic") || q.includes("race") || q.includes("demograph")){
+  reply=COUNTRY_PEOPLE[code] ||
+   `No detailed demographic breakdown is loaded for ${name} yet. Population is ~${formatNumber(c.population)} and listed languages are ${languageNames(c)}.`;
+ }else if(q.includes("food") || q.includes("staple") || q.includes("eat") || q.includes("dish") || q.includes("cuisine")){
+  reply=COUNTRY_FOOD[code] ||
+   `No staple food notes are loaded for ${name} yet. Listed languages are ${languageNames(c)} and currency is ${currencyNames(c)}.`;
+ }else if(q.includes("capital")){
+  reply=`Capital of ${name}: ${capitalName(c)}.`;
+ }else if(q.includes("pop") || q.includes("people") || q.includes("how many live")){
+  reply=`Population of ${name}: ~${formatNumber(c.population)}.`;
+ }else if(q.includes("area") || q.includes("size") || q.includes("big") || q.includes("km")){
+  reply=`Area of ${name}: ${formatNumber(c.area)} km².`;
+ }else if(q.includes("lang") || q.includes("speak") || q.includes("talk")){
+  reply=`Languages in ${name}: ${languageNames(c)}.`;
+ }else if(q.includes("curr") || q.includes("money") || q.includes("coin")){
+  reply=`Currency in ${name}: ${currencyNames(c)}.`;
+ }else if(q.includes("border") || q.includes("neighbor") || q.includes("neighbour")){
+  const count=(c.borders||[]).length;
+  reply=`${name} has ${count} land ${count===1 ? "border" : "borders"}.`;
+ }else if(q.includes("time") || q.includes("clock") || q.includes("utc")){
+  reply=`Estimated local time in ${name}: ${getCountryClockInfo(c)}.`;
+ }else if(q.includes("phone") || q.includes("call") || q.includes("dial") || q.includes("code")){
+  reply=codesList
+   ? `Calling code for ${name}: +${codesList.replace(/^\++/,"")}.`
+   : `Country codes for ${name}: ${c.alpha2Code || c.cca2 || "N/A"} / ${code || "N/A"}.`;
+ }else if(q.includes("region") || q.includes("continent") || q.includes("where")){
+  reply=`${name} is in ${c.region || "Not listed"}${c.subregion ? ` (${c.subregion})` : ""}.`;
+ }else{
+  reply=`${name}: capital is ${capitalName(c)}, population is ~${formatNumber(c.population)}, and currency is ${currencyNames(c)}.`;
+ }
+
+ ansBox.style.display="block";
+ ansBox.textContent=reply;
+}
+
+function newQuiz(){
+ if(countries.length<4)return;
+ quizAnswered=false;
+ const correct=countries[Math.floor(Math.random()*countries.length)];
+ currentQuizCountry=correct;
+ const choices=[
+  correct,
+  ...countries.filter(c=>countryCode(c)!==countryCode(correct)).sort(()=>Math.random()-.5).slice(0,3)
+ ].sort(()=>Math.random()-.5);
+
+ $("question").textContent="What is the capital of "+countryName(correct)+"?";
+ $("quiz-feedback").textContent="";
+ $("answers").innerHTML=choices.map(c=>`
+  <button class="secondary" onclick="answerQuiz('${safeText(countryCode(c))}','${safeText(countryCode(correct))}')">
+   ${safeText(capitalName(c))}
+  </button>
+ `).join("");
+}
+
+function answerQuiz(choice,correct){
+ if(quizAnswered)return;
+ quizAnswered=true;
+ if(choice===correct){
+  quizStreak+=1;
+  if(quizStreak>bestStreak)bestStreak=quizStreak;
+  $("quiz-feedback").textContent="Correct! Streak: "+quizStreak;
+ }else{
+  quizStreak=0;
+  $("quiz-feedback").textContent="Not quite. The capital of "+countryName(currentQuizCountry)+" is "+capitalName(currentQuizCountry)+".";
+ }
+ try{
+  localStorage.setItem("terravastreak",String(quizStreak));
+  localStorage.setItem("terravabest",String(bestStreak));
+ }catch(_){}
+ updateStreakDisplay();
+}
+
+function selectTopic(topic){
+ activeTopic=topic;
+ document.querySelectorAll("#topic-filters button").forEach(btn=>{
+  const isSelected=btn.dataset.topic===topic;
+  btn.classList.toggle("active-pill",isSelected);
+  btn.classList.toggle("secondary",!isSelected);
+ });
+ showCommunities();
+ if(selectedCommunityCode)openCommunity(selectedCommunityCode,false);
+}
+
+function showCommunities(){
+ const search=$("community-search").value.toLowerCase();
+ const matches=countries.filter(c=>countryName(c).toLowerCase().includes(search));
+ if(!matches.length){
+  $("community-list").innerHTML="<p>No matching country found.</p>";
+  return;
+ }
+ const roomLabel=activeTopic==="All Topics" ? "All interest rooms" : activeTopic;
+ $("community-list").innerHTML=matches.map(c=>`
+  <div class="country-item">
+   <div class="country-name">
+    <span>${flagEmoji(c)}</span>
+    <div>
+     <b>${safeText(countryName(c))}</b><br>
+     <span class="small">${safeText(roomLabel)}</span>
+    </div>
+   </div>
+   <button class="secondary small-btn" onclick="openCommunity('${safeText(countryCode(c))}',true)">Open</button>
+  </div>
+ `).join("");
+}
+
+function dbBaseUrl(){
+ return String(FIREBASE_DB_URL||"").trim().replace(/\/+$/,"");
+}
+
+function makeRandomQueueKey(){
+ return RANDOM_QUEUE_KEY;
+}
+
+async function dbRequest(path,method="GET",body=null){
+ const base=dbBaseUrl();
+ if(!base)throw new Error("FIREBASE_DB_URL is not configured yet.");
+ const opts={method,headers:{}};
+ if(body!==null){
+  opts.headers["Content-Type"]="application/json";
+  opts.body=JSON.stringify(body);
+ }
+ const res=await fetch(`${base}/${path}.json`,opts);
+ if(!res.ok)throw new Error("Database error "+res.status);
+ return res.json();
+}
+
+function hasDisallowedMedia(text){
+ const lower=String(text||"").toLowerCase();
+ if(lower.includes("data:image/") || lower.includes("data:video/") || lower.includes("blob:"))return true;
+ return /\bhttps?:\/\/\S+\.(png|jpe?g|gif|webp|avif|svg|mp4|mov|webm|m4v|avi|mkv)(\?\S*)?\b/i.test(text);
+}
+
+function renderStrangerPanel(){
+ const panel=$("stranger-panel");
+ if(!panel)return;
+ let statusLine="Random stranger pool · Location hidden · Text only";
+ if(strangerState==="searching")statusLine="Finding a random available stranger · Location hidden...";
+ if(strangerState==="matched")statusLine="Connected with a random stranger · Location hidden · Text only";
+
+ const controlsHtml = strangerState==="idle"
+  ? `<button type="button" onclick="startStrangerSearch()">Talk with a stranger</button>`
+  : `
+    <button type="button" onclick="startStrangerSearch()">Next stranger</button>
+    <button type="button" class="secondary" onclick="leaveStrangerChat()">Leave chat</button>
+   `;
+
+ const chatHtml = strangerState==="matched" ? `
+  <div id="stranger-chat-log" class="chat-log"></div>
+  <form class="qa-row" onsubmit="sendStrangerMessage(event)">
+   <input id="stranger-input" maxlength="400" autocomplete="off" placeholder="Type text only (no pics or videos)...">
+   <button type="submit">Send</button>
+  </form>
+ ` : "";
+
+ panel.innerHTML=`
+  <div class="stranger-box">
+   <p class="small" style="margin:0">${safeText(statusLine)}</p>
+   <div class="action-row">${controlsHtml}</div>
+   ${chatHtml}
+  </div>
+ `;
+
+ if(strangerState==="matched")redrawChatMessages();
+}
+
+function redrawChatMessages(){
+ const log=$("stranger-chat-log");
+ if(!log)return;
+ log.innerHTML="";
+ for(const m of chatMessages){
+  const div=document.createElement("div");
+  div.className="msg "+(m.cls || "msg-them");
+  div.textContent=String(m.text || "");
+  log.appendChild(div);
+ }
+ log.scrollTop=log.scrollHeight;
+}
+
+function clearStrangerLoop(){
+ if(pollTimer){
+  clearInterval(pollTimer);
+  pollTimer=null;
+ }
+}
+
+async function startStrangerSearch(){
+ const token=verifyTerravaTurnstile();
+ if(!token)return;
+
+ const base=dbBaseUrl();
+ if(!base){
+  alert("Add your Firebase Realtime Database URL in FIREBASE_DB_URL inside index.html to enable live stranger matching.");
+  return;
+ }
+
+ clearStrangerLoop();
+ await leaveStrangerChat(true);
+
+ currentQueueKey=makeRandomQueueKey();
+ currentChatId="";
+ seenMessageIds=new Set();
+ chatMessages=[{cls:"msg-sys",text:"Matched randomly! Text only—your location is hidden."}];
+ strangerState="searching";
+ renderStrangerPanel();
+
+ try{
+  const now=Date.now();
+  await dbRequest(`queue/${currentQueueKey}/${sessionId}`,"PUT",{
+   userId:sessionId,
+   matchedChatId:"",
+   updatedAt:now
+  });
+
+  pollTimer=setInterval(pollStrangerMatch,1800);
+  await pollStrangerMatch();
+ }catch(err){
+  console.error(err);
+  strangerState="idle";
+  renderStrangerPanel();
+  alert("
