@@ -109,7 +109,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var
 
 <section id="connect" class="section">
  <h2>TERRAVA Connect 🌍</h2>
- <p>Pick an interest topic and tap to chat anonymously with an available stranger.</p>
+ <p>Tap to chat randomly with any available stranger.</p>
  <div class="topic-row" id="topic-filters">
   <button class="secondary small-btn active-pill" data-topic="All Topics" onclick="selectTopic('All Topics')">All Topics</button>
   <button class="secondary small-btn" data-topic="Sports & Football" onclick="selectTopic('Sports & Football')">Sports &amp; Football</button>
@@ -122,13 +122,13 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var
   <p>Loading communities...</p>
  </div>
  <div class="card section" id="community-detail">
-  <div class="eyebrow">ANONYMOUS STRANGER CHAT</div>
+  <div class="eyebrow">RANDOM ANONYMOUS CHAT</div>
   <h3>Ready when you are</h3>
-  <p>Location is never shared and photos or videos cannot be sent in stranger chat.</p>
+  <p>Random matching across all users · Location hidden · Text only (no pics or videos).</p>
   <div id="stranger-panel"></div>
  </div>
  <div class="notice section">
-  Stranger chat is text-only, hides where you are from, and requires your Firebase Realtime Database URL when configured. Do not share personal info.
+  Stranger matching is random, text-only, and hides where you are from. Requires your Firebase Realtime Database URL when configured. Do not share personal info.
  </div>
  <div id="terrava-turnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAGv0AfyHZFO3cnWZ"></div>
 </section>
@@ -155,7 +155,7 @@ let quizAnswered=false;
 
 const sessionId="u_"+Math.random().toString(36).slice(2,10)+"_"+Date.now().toString(36);
 let strangerState="idle"; // idle | searching | matched
-let currentQueueKey="";
+const RANDOM_QUEUE_KEY="ANON_RANDOM";
 let currentChatId="";
 let pollTimer=null;
 let seenMessageIds=new Set();
@@ -312,14 +312,149 @@ function getAmazingFacts(c){
  const area=Number(c.area||0);
  const borders=(c.borders||[]).length;
  const region=c.region || "the world";
- const sub=c.subregion ? ` (${c.subregion})` : "";
- const langs=languageNames(c);
- const curr=currencyNames(c);
-
- const densityFact=(pop>0 && area>0)
-  ? `Roughly ${(pop/area).toFixed(1)} people live per km² across ${formatNumber(area)} km² in ${region}${sub}.`
-  : `${name} sits in ${region}${sub} with a population of about ${formatNumber(pop)}.`;
+ const sub=c.subregion ? ` (${c.subregion})` : ""; const langs=languageNames(c); const curr=currencyNames(c);  const densityFact=(pop>0 && area>0) ? `Roughly ${(pop/area).toFixed(1)} people live per km² across ${formatNumber(area)} km² in ${region}${sub}.`
+  : `${name} sits in${region}${sub} with a population of about${formatNumber(pop)}.`;
 
  const borderFact=borders>0
-  ? `${name} shares land borders with ${borders} neighboring ${borders===1 ? "country" : "countries"}.`
-  
+  ? `${name} shares land borders with${borders} neighboring ${borders===1 ? "country" : "countries"}.` : `${name} has no land borders—making it an island or coastal-isolated spot on the map.`;
+
+ const cultureFact=`People in ${name} use ${curr}, with${langs} listed as key languages.`;
+
+ return [densityFact, borderFact, cultureFact];
+}
+
+function getCountryClockInfo(c){
+ if(!c || !Array.isArray(c.latlng) || c.latlng.length<2 || typeof c.latlng[1]!=="number"){
+  return "Local time unavailable";
+ }
+ const lon=c.latlng[1];
+ const offset=Math.max(-12,Math.min(14,Math.round(lon/15)));
+ const now=new Date();
+ const utcMs=now.getTime()+(now.getTimezoneOffset()*60000);
+ const targetDate=new Date(utcMs+(offset*3600000));
+
+ let hours24=targetDate.getHours();
+ const mins=String(targetDate.getMinutes()).padStart(2,"0");
+ const period=hours24>=12 ? "pm" : "am";
+ let hours12=hours24%12;
+ if(hours12===0)hours12=12;
+
+ return `${hours12}:${mins}${period}`;
+}
+
+function refreshCountryClocks(){
+ if(activeCountryCode){
+  const c=findCountry(activeCountryCode);
+  const el=$("country-live-clock");
+  if(c && el)el.textContent="🕒 Local time: "+getCountryClockInfo(c);
+ }
+ if(selectedCommunityCode){
+  const c=findCountry(selectedCommunityCode);
+  const el=$("community-live-clock");
+  if(c && el)el.textContent="🕒 Local time: "+getCountryClockInfo(c);
+ }
+}
+
+async function loadCountries(){
+ try{
+  const url="https://countries.dev/countries?fields=name,alpha2Code,alpha3Code,capital,region,subregion,population,area,latlng,languages,currencies,borders,flag,callingCodes";
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Error "+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data)||!data.length)throw new Error("Empty country list");
+
+  countries=data.sort((a,b)=>countryName(a).localeCompare(countryName(b)));
+  $("country-options").innerHTML=countries.map(c=>`<option value="${safeText(countryName(c))}">`).join("");
+  $("load-status").textContent="✓ "+countries.length+" countries ready.";
+
+  showCommunities();
+  newQuiz();
+ }catch(error){
+  console.error(error);
+  $("load-status").textContent="Could not load countries: "+error.message;
+ }
+}
+
+function findCountry(value){
+ if(!value)return null;
+ const term=String(value).trim().toLowerCase();
+ return countries.find(c=>
+  countryName(c).toLowerCase()===term ||
+  countryCode(c).toLowerCase()===term ||
+  (c.alpha2Code||"").toLowerCase()===term
+ ) || countries.find(c=>countryName(c).toLowerCase().includes(term));
+}
+
+function verifyTerravaTurnstile(){
+ const tokenInput=document.querySelector('input[name="cf-turnstile-response"]');
+ const token=tokenInput ? tokenInput.value.trim() : "";
+ if(!token){
+  alert("Please complete the Turnstile check first.");
+  return "";
+ }
+ return token;
+}
+
+function searchCountry(event){
+ if(event)event.preventDefault();
+ const c=findCountry($("search").value);
+ if(!c){
+  alert("Country not found. Check the spelling.");
+  return;
+ }
+ showCountry(c,true);
+}
+
+function randomCountry(){
+ if(!countries.length)return;
+ const c=countries[Math.floor(Math.random()*countries.length)];
+ $("search").value=countryName(c);
+ showCountry(c,true);
+}
+
+function showCountry(c,shouldScroll=true){
+ if(!c)return;
+ activeCountryCode=countryCode(c);
+ const name=countryName(c);
+ const flag=flagEmoji(c);
+ const facts=getAmazingFacts(c);
+ const flagImage=(!liteMode && c.flag && /^https:\/\//.test(c.flag))
+  ? `<img class="flag-image" src="${safeText(c.flag)}" alt="Flag of ${safeText(name)}">`
+  : "";
+
+ $("result").style.display="block";
+ $("result").innerHTML=`
+  <div class="flag">${flag}</div>
+  <h2>${safeText(name)}</h2>
+  <div id="country-live-clock" class="clock-pill">🕒 Local time: ${safeText(getCountryClockInfo(c))}</div>${flagImage}
+  <div class="highlights-box">
+   <h3>Amazing facts about ${safeText(name)}</h3>
+   <ul class="highlights-list">
+    ${facts.map(item=>`<li>${safeText(item)}</li>`).join("")}
+   </ul>
+  </div>
+  <div class="fact">Capital: <b>${safeText(capitalName(c))}</b></div>
+  <div class="fact">Region: <b>${safeText(c.region\vert{}\vert{}"Not listed")}</b> · Subregion: <b>${safeText(c.subregion||"Not listed")}</b></div>
+  <div class="fact">Population: <b>${formatNumber(c.population)}</b></div>
+  <div class="fact">Area: <b>${formatNumber(c.area)} km²</b></div>
+  <div class="fact">Languages: <b>${safeText(languageNames(c))}</b></div>
+  <div class="fact">Currency: <b>${safeText(currencyNames(c))}</b></div>
+  <div class="fact">Land borders: <b>${(c.borders||[]).length}</b></div>
+  <div class="qa-box">
+   <div class="small"><b>SEARCH ANYTHING ABOUT ${safeText(name.toUpperCase())}</b></div>
+   <form class="qa-row" onsubmit="askCountryQuestion(event)">
+    <input id="country-question" placeholder="Ask about people, food, currency, borders, time...">
+    <button type="submit">Search</button>
+   </form>
+   <div class="action-row">
+    <button type="button" class="secondary small-btn" onclick="quickAsk('people')">People</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('staple food')">Food</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('capital')">Capital</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('population')">Population</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('currency')">Currency</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('time')">Local time</button>
+   </div>
+   <div id="qa-answer" class="qa-answer"></div>
+  </div>
+  <div class="action-row">
+   <button
