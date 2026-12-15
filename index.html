@@ -3,957 +3,1052 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090711">
-<meta name="description" content="TERRAVA — Discover new music, movies, TV shows and entertainment from around the world.">
-<title>TERRAVA — Discover What's Trending. Everywhere.</title>
+<meta name="description" content="Discover trending music, movies and TV shows from around the world with TERRAVA.">
+<title>TERRAVA — Entertainment Discovery</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
-:root {
-  --bg:#090711;
-  --panel:#151222;
-  --panel2:#1c172d;
-  --purple:#a855f7;
-  --purple2:#7427e8;
-  --green:#b7ff65;
-  --white:#f8f6ff;
-  --muted:#aaa4ba;
-  --border:rgba(255,255,255,.09);
+:root{
+ --bg:#090711;
+ --surface:#151222;
+ --surface2:#201a31;
+ --purple:#a855f7;
+ --purple2:#7829dc;
+ --green:#b7ff65;
+ --white:#faf8ff;
+ --muted:#a9a2b9;
+ --line:rgba(255,255,255,.09);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-
 html{scroll-behavior:smooth}
-
 body{
-  background:
-    radial-gradient(ellipse at 15% 5%,rgba(115,40,190,.22),transparent 35%),
-    radial-gradient(ellipse at 90% 35%,rgba(65,35,120,.16),transparent 35%),
-    var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  min-height:100vh;
+ background:
+ radial-gradient(ellipse at 10% 0%,rgba(115,40,190,.2),transparent 35%),
+ var(--bg);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
 }
-
 button,input,select{font:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-
-.container{width:min(1200px,92%);margin:auto}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
 
 /* HEADER */
 
 header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:rgba(9,7,17,.88);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:50;
+ background:rgba(9,7,17,.93);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
 }
-
 .nav{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+ min-height:70px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
 }
-
 .logo{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:27px;
-  font-weight:800;
-  letter-spacing:-1.5px;
+ font-family:'Space Grotesk',sans-serif;
+ font-size:27px;
+ font-weight:800;
+ letter-spacing:-1.5px;
 }
-
 .logo span{color:var(--green)}
-
-nav{display:flex;gap:25px;align-items:center}
-
-nav a{
-  font-size:13px;
-  color:var(--muted);
-  transition:.2s;
+.navlinks{display:flex;gap:24px}
+.navlinks a{font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--green)}
+.navright{display:flex;align-items:center;gap:9px}
+select{
+ background:var(--surface);
+ border:1px solid var(--line);
+ color:white;
+ padding:10px;
+ border-radius:10px;
+ max-width:135px;
 }
-
-nav a:hover{color:white}
-
-.nav-right{display:flex;align-items:center;gap:10px}
-
-.country{
-  background:#171324;
-  border:1px solid var(--border);
-  border-radius:30px;
-  color:white;
-  padding:10px 12px;
-  font-size:12px;
-  max-width:145px;
-}
-
-.mobile-menu{
-  display:none;
-  border:1px solid var(--border);
-  color:white;
-  background:var(--panel);
-  border-radius:10px;
-  padding:9px 12px;
+.menu{
+ display:none;
+ border:1px solid var(--line);
+ color:white;
+ background:var(--surface);
+ padding:9px 12px;
+ border-radius:9px;
 }
 
 /* HERO */
 
 .hero{
-  position:relative;
-  overflow:hidden;
-  margin-top:30px;
-  min-height:430px;
-  border-radius:25px;
-  padding:65px 55px;
-  display:flex;
-  align-items:center;
-  background:
-    linear-gradient(90deg,rgba(13,8,25,.98),rgba(17,8,32,.84) 48%,rgba(20,8,35,.15)),
-    radial-gradient(circle at 78% 45%,#8139bb 0%,#3b176b 27%,#171026 65%);
-  border:1px solid rgba(183,255,101,.17);
+ margin:25px 0 25px;
+ min-height:370px;
+ border:1px solid rgba(168,85,247,.3);
+ border-radius:24px;
+ overflow:hidden;
+ position:relative;
+ display:flex;
+ align-items:center;
+ padding:45px;
+ background:
+ radial-gradient(circle at 85% 45%,rgba(168,85,247,.55),transparent 33%),
+ radial-gradient(circle at 70% 90%,rgba(183,255,101,.12),transparent 32%),
+ linear-gradient(110deg,#100b1e,#211137 65%,#120c20);
 }
-
 .hero:after{
-  content:"";
-  position:absolute;
-  width:360px;
-  height:360px;
-  border-radius:50%;
-  right:8%;
-  top:35px;
-  background:radial-gradient(circle,rgba(183,255,101,.2),rgba(168,85,247,.35),transparent 70%);
-  filter:blur(8px);
+ content:"✦";
+ position:absolute;
+ right:10%;
+ top:5%;
+ font-size:190px;
+ color:rgba(255,255,255,.055);
 }
-
-.hero-content{position:relative;z-index:2;max-width:570px}
-
+.hero-content{position:relative;z-index:2;max-width:590px}
 .eyebrow{
-  color:var(--green);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2.5px;
-  text-transform:uppercase;
-  margin-bottom:18px;
+ color:var(--green);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2.5px;
+ margin-bottom:17px;
 }
-
 .hero h1{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(39px,6vw,68px);
-  line-height:1.04;
-  letter-spacing:-3px;
-  margin-bottom:20px;
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(40px,6vw,68px);
+ letter-spacing:-3px;
+ line-height:1.04;
+ margin-bottom:17px;
 }
-
-.hero h1 span{
-  color:var(--green);
-}
-
+.hero h1 span{color:var(--green)}
 .hero p{
-  color:#d0c9dd;
-  line-height:1.8;
-  font-size:15px;
-  max-width:450px;
-  margin-bottom:28px;
+ color:#d0c9dc;
+ line-height:1.8;
+ font-size:14px;
+ max-width:450px;
+ margin-bottom:25px;
 }
-
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-
-.primary-btn,.secondary-btn{
-  padding:13px 21px;
-  border-radius:30px;
-  border:0;
-  font-weight:800;
-  font-size:13px;
+.btn{
+ border:0;
+ border-radius:30px;
+ padding:13px 19px;
+ font-size:12px;
+ font-weight:800;
 }
-
-.primary-btn{
-  background:var(--green);
-  color:#10120c;
-}
-
-.secondary-btn{
-  color:white;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.17);
-}
+.btn-green{background:var(--green);color:#10120c}
+.btn-purple{background:var(--purple);color:white}
+.btn-dark{background:#292139;color:white;border:1px solid var(--line)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
 
 /* SEARCH */
 
-.search-area{
-  margin:28px 0 45px;
-  display:flex;
-  gap:10px;
-  background:#151222;
-  border:1px solid var(--border);
-  padding:9px;
-  border-radius:16px;
+.searchbox{
+ display:flex;
+ gap:9px;
+ padding:9px;
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:15px;
+ margin-bottom:40px;
 }
-
-.search-area input{
-  flex:1;
-  min-width:0;
-  background:transparent;
-  border:0;
-  outline:0;
-  color:white;
-  padding:10px;
-  font-size:14px;
+.searchbox input{
+ min-width:0;
+ flex:1;
+ background:transparent;
+ border:0;
+ outline:0;
+ padding:10px;
+ color:white;
+ font-size:14px;
 }
-
-.search-area button{
-  border:0;
-  border-radius:11px;
-  padding:12px 20px;
-  background:var(--purple);
-  color:white;
-  font-weight:700;
+.searchbox button{
+ border:0;
+ border-radius:10px;
+ background:var(--purple);
+ color:white;
+ font-weight:800;
+ padding:12px 19px;
 }
 
 /* SECTIONS */
 
-section{margin-bottom:55px}
-
+section{margin-bottom:48px}
 .section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:15px;
-  margin-bottom:21px;
+ display:flex;
+ align-items:end;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:18px;
 }
-
 .section-head h2{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:25px;
-  letter-spacing:-.8px;
+ font-family:'Space Grotesk',sans-serif;
+ font-size:24px;
+ letter-spacing:-.8px;
 }
-
 .section-head p{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
+ color:var(--muted);
+ font-size:12px;
+ margin-top:5px;
+}
+.text-link{
+ color:var(--green);
+ font-size:12px;
+ font-weight:700;
+ white-space:nowrap;
+}
+.tabs{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ scrollbar-width:none;
+ padding:3px 0 15px;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+ white-space:nowrap;
+ padding:9px 15px;
+ border:1px solid var(--line);
+ background:var(--surface);
+ color:#c9c1d5;
+ border-radius:30px;
+ font-size:12px;
+}
+.tab.active,.tab:hover{
+ background:var(--purple2);
+ color:white;
+ border-color:var(--purple2);
 }
 
-.section-link{
-  color:var(--green);
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
+/* FEATURED OPTIONS */
+
+.main-options{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.option{
+ min-height:170px;
+ border-radius:18px;
+ padding:24px;
+ border:1px solid var(--line);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+.option.trending{
+ background:linear-gradient(130deg,#39205f,#171125);
+}
+.option.upcoming{
+ background:linear-gradient(130deg,#174b3a,#151525);
+}
+.option-icon{font-size:30px}
+.option h3{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:23px;
+ margin:9px 0 5px;
+}
+.option p{font-size:12px;color:#d0c8db}
+.option button{
+ align-self:flex-start;
+ margin-top:18px;
+ background:rgba(255,255,255,.12);
+ border:1px solid rgba(255,255,255,.12);
+ color:white;
+ padding:9px 14px;
+ border-radius:25px;
+ font-size:11px;
 }
 
-.chips{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:3px 0 15px;
-  scrollbar-width:none;
+/* EXPLORE */
+
+.explore-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
 }
-
-.chips::-webkit-scrollbar{display:none}
-
-.chip{
-  white-space:nowrap;
-  border:1px solid var(--border);
-  border-radius:30px;
-  padding:9px 15px;
-  background:#151222;
-  color:#c6bfd2;
-  font-size:12px;
+.explore-card{
+ padding:23px;
+ min-height:145px;
+ border:1px solid var(--line);
+ border-radius:17px;
+ background:linear-gradient(145deg,#211832,#151222);
+ transition:.2s;
+ cursor:pointer;
 }
-
-.chip.active,.chip:hover{
-  background:var(--purple2);
-  border-color:var(--purple2);
-  color:white;
+.explore-card:hover{
+ border-color:var(--purple);
+ transform:translateY(-3px);
 }
+.explore-card .emoji{font-size:29px}
+.explore-card h3{font-size:17px;margin-top:14px}
+.explore-card p{color:var(--muted);font-size:11px;margin-top:5px}
 
-/* DISCOVERY CARDS */
+/* CARDS */
 
 .cards{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:17px;
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:14px;
 }
-
 .item{
-  min-width:0;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  overflow:hidden;
-  transition:.25s;
+ min-width:0;
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:14px;
+ overflow:hidden;
+ transition:.2s;
 }
-
-.item:hover{
-  transform:translateY(-5px);
-  border-color:rgba(183,255,101,.4);
-}
-
+.item:hover{transform:translateY(-4px);border-color:var(--purple)}
 .poster{
-  position:relative;
-  width:100%;
-  aspect-ratio:3/4;
-  background:linear-gradient(145deg,#37204e,#171126);
-  overflow:hidden;
+ aspect-ratio:3/4;
+ background:linear-gradient(145deg,#39204f,#151222);
+ overflow:hidden;
 }
-
-.poster img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
+.poster img{width:100%;height:100%;object-fit:cover}
 .poster-placeholder{
-  width:100%;
-  height:100%;
-  display:grid;
-  place-items:center;
-  font-size:42px;
-  color:var(--green);
+ height:100%;
+ display:grid;
+ place-items:center;
+ font-size:40px;
+ color:var(--green);
 }
-
-.item-info{padding:13px}
-
+.item-info{padding:11px}
 .item-info h3{
-  font-size:13px;
-  line-height:1.4;
-  overflow:hidden;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
+ font-size:12px;
+ line-height:1.5;
+ display:-webkit-box;
+ -webkit-line-clamp:2;
+ -webkit-box-orient:vertical;
+ overflow:hidden;
 }
-
-.item-info p{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:6px;
+.item-info p{color:var(--muted);font-size:10px;margin-top:5px}
+.release{
+ color:var(--green)!important;
+ font-size:10px!important;
+ margin-top:8px!important;
+ line-height:1.5;
 }
-
 .item-info a{
-  display:inline-block;
-  margin-top:12px;
-  color:var(--green);
-  font-size:11px;
-  font-weight:700;
+ display:inline-block;
+ color:var(--green);
+ font-size:10px;
+ font-weight:800;
+ margin-top:10px;
 }
-
-/* FEATURE STRIP */
-
-.feature-strip{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-
-.feature{
-  border:1px solid var(--border);
-  border-radius:19px;
-  min-height:190px;
-  padding:28px;
-  overflow:hidden;
-  position:relative;
-}
-
-.feature.music{
-  background:linear-gradient(120deg,#31145d,#171026);
-}
-
-.feature.movies{
-  background:linear-gradient(120deg,#143d37,#171026);
-}
-
-.feature small{
-  color:var(--green);
-  text-transform:uppercase;
-  font-size:10px;
-  letter-spacing:2px;
-  font-weight:800;
-}
-
-.feature h3{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:27px;
-  margin:12px 0;
-}
-
-.feature p{
-  color:#c7bfd2;
-  font-size:12px;
-  line-height:1.7;
-  max-width:300px;
-}
-
-.feature button{
-  margin-top:18px;
-  border:0;
-  background:rgba(255,255,255,.12);
-  color:white;
-  padding:10px 15px;
-  border-radius:25px;
-  font-size:11px;
-  font-weight:700;
-}
-
-/* SEARCH RESULTS */
-
-.results{
-  display:none;
-  margin-bottom:55px;
-}
-
 .status{
-  font-size:12px;
-  color:var(--muted);
-  margin:15px 0;
+ color:var(--muted);
+ font-size:12px;
+ margin:12px 0;
+ line-height:1.6;
 }
-
 .empty{
-  padding:30px;
-  text-align:center;
-  background:var(--panel);
-  border-radius:15px;
-  color:var(--muted);
-  font-size:13px;
+ background:var(--surface);
+ border:1px solid var(--line);
+ padding:25px;
+ border-radius:14px;
+ color:var(--muted);
+ font-size:12px;
+ text-align:center;
+ grid-column:1/-1;
 }
 
-/* SURPRISE */
+/* DETAIL VIEW */
 
-.surprise{
-  text-align:center;
-  padding:45px 20px;
-  border-radius:22px;
-  background:
-    radial-gradient(circle at 50% 0%,rgba(168,85,247,.3),transparent 65%),
-    #151222;
-  border:1px solid var(--border);
+.details{
+ display:none;
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:20px;
+ margin-bottom:45px;
 }
-
-.surprise h2{
-  font-family:'Space Grotesk',sans-serif;
-  font-size:28px;
+.detail-top{
+ display:flex;
+ gap:20px;
 }
-
-.surprise p{
-  color:var(--muted);
-  font-size:13px;
-  margin:10px 0 22px;
+.detail-poster{
+ width:145px;
+ min-width:110px;
+ aspect-ratio:2/3;
+ object-fit:cover;
+ border-radius:12px;
+ background:var(--surface2);
+}
+.detail-info{min-width:0}
+.detail-info h2{
+ font-family:'Space Grotesk',sans-serif;
+ font-size:25px;
+ margin-bottom:9px;
+}
+.detail-info p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+ margin-top:8px;
+}
+.detail-meta{
+ color:var(--green)!important;
+ font-weight:700;
+}
+.cast{
+ display:flex;
+ gap:12px;
+ overflow-x:auto;
+ padding:15px 0 5px;
+}
+.actor{
+ min-width:95px;
+ width:95px;
+}
+.actor img{
+ width:95px;
+ height:115px;
+ object-fit:cover;
+ border-radius:10px;
+ background:var(--surface2);
+}
+.actor strong{display:block;font-size:10px;margin-top:7px}
+.actor span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.detail-description{margin-top:17px}
+.detail-description h3{font-size:15px}
+.back{
+ background:transparent;
+ border:0;
+ color:var(--green);
+ margin-bottom:15px;
+ font-size:12px;
 }
 
 /* FOOTER */
 
 footer{
-  border-top:1px solid var(--border);
-  padding:35px 0;
-  margin-top:60px;
+ border-top:1px solid var(--line);
+ padding:32px 0;
 }
-
 .footer-inner{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
 }
-
-footer p{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-}
-
-.footer-links{
-  display:flex;
-  gap:18px;
-  color:var(--muted);
-  font-size:11px;
-}
+footer p{font-size:11px;color:var(--muted);line-height:1.8}
+.footer-links{display:flex;gap:15px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:var(--muted)}
 
 @media(max-width:850px){
-  nav{gap:13px}
-  nav a{font-size:11px}
-  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero{min-height:380px;padding:45px 35px}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .navlinks{gap:12px}
+ .navlinks a{font-size:11px}
 }
-
 @media(max-width:600px){
-  .nav{min-height:66px}
-  nav{
-    display:none;
-    position:absolute;
-    top:66px;
-    left:0;
-    right:0;
-    background:#100d1b;
-    padding:20px 5%;
-    flex-direction:column;
-    align-items:flex-start;
-    border-bottom:1px solid var(--border);
-  }
-  nav.open{display:flex}
-  nav a{font-size:14px}
-  .mobile-menu{display:block}
-  .country{max-width:115px}
-  .logo{font-size:24px}
-  .hero{
-    margin-top:19px;
-    min-height:410px;
-    padding:35px 23px;
-    background:
-      linear-gradient(90deg,rgba(13,8,25,.96),rgba(17,8,32,.76)),
-      radial-gradient(circle at 80% 30%,#8139bb,#171026 70%);
-  }
-  .hero h1{font-size:43px;letter-spacing:-2px}
-  .hero p{font-size:13px}
-  .search-area{margin:22px 0 38px}
-  .search-area button{padding:11px 14px}
-  .section-head h2{font-size:21px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .item-info{padding:10px}
-  .feature-strip{grid-template-columns:1fr}
-  .feature{min-height:175px}
-  .surprise h2{font-size:24px}
+ .nav{min-height:65px}
+ .navlinks{
+  display:none;
+  position:absolute;
+  top:65px;
+  left:0;right:0;
+  background:#100d1b;
+  padding:20px 5%;
+  flex-direction:column;
+  border-bottom:1px solid var(--line);
+ }
+ .navlinks.open{display:flex}
+ .navlinks a{font-size:14px}
+ .menu{display:block}
+ .logo{font-size:24px}
+ .hero{
+  min-height:360px;
+  padding:30px 22px;
+  margin-top:17px;
+ }
+ .hero h1{font-size:43px;letter-spacing:-2px}
+ .hero p{font-size:13px}
+ .main-options{grid-template-columns:1fr 1fr;gap:10px}
+ .option{padding:16px;min-height:165px}
+ .option h3{font-size:18px}
+ .option p{font-size:10px}
+ .explore-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .explore-card{padding:16px;min-height:125px}
+ .explore-card h3{font-size:15px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .section-head h2{font-size:21px}
+ .searchbox{margin-bottom:30px}
+ .detail-top{gap:12px}
+ .detail-poster{width:110px}
+ .detail-info h2{font-size:19px}
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="container nav">
-    <a class="logo" href="#">TERRA<span>VA</span></a>
+ <div class="container nav">
+  <a href="#home" class="logo">TERRA<span>VA</span></a>
 
-    <nav id="navigation">
-      <a href="#home">Home</a>
-      <a href="#music">Music</a>
-      <a href="#movies">Movies</a>
-      <a href="#shows">TV Shows</a>
-      <a href="#discover">Discover</a>
-    </nav>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">Home</a>
+   <a href="#trending">Trending</a>
+   <a href="#upcoming">Upcoming</a>
+   <a href="#explore">Explore</a>
+  </nav>
 
-    <div class="nav-right">
-      <select class="country" id="country" aria-label="Choose country">
-        <option value="us">🌍 Worldwide</option>
-        <option value="zw">🇿🇼 Zimbabwe</option>
-        <option value="za">🇿🇦 South Africa</option>
-        <option value="ng">🇳🇬 Nigeria</option>
-        <option value="gb">🇬🇧 United Kingdom</option>
-        <option value="us">🇺🇸 United States</option>
-        <option value="in">🇮🇳 India</option>
-        <option value="gh">🇬🇭 Ghana</option>
-        <option value="ke">🇰🇪 Kenya</option>
-        <option value="br">🇧🇷 Brazil</option>
-      </select>
-      <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-    </div>
+  <div class="navright">
+   <select id="country" aria-label="Country">
+    <option value="US">🌍 Worldwide</option>
+    <option value="ZW">🇿🇼 Zimbabwe</option>
+    <option value="ZA">🇿🇦 South Africa</option>
+    <option value="NG">🇳🇬 Nigeria</option>
+    <option value="GB">🇬🇧 UK</option>
+    <option value="US">🇺🇸 USA</option>
+    <option value="IN">🇮🇳 India</option>
+    <option value="GH">🇬🇭 Ghana</option>
+   </select>
+   <button class="menu" onclick="toggleMenu()">☰</button>
   </div>
+ </div>
 </header>
 
 <main class="container" id="home">
 
-  <div class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">YOUR WORLD. YOUR NEXT DISCOVERY.</div>
-      <h1>Discover what's <span>next.</span></h1>
-      <p>
-        New music. Incredible movies. Unmissable shows.
-        Explore entertainment from around the world, all in one place.
-      </p>
-      <div class="actions">
-        <a class="primary-btn" href="#discover">Start discovering ↗</a>
-        <button class="secondary-btn" onclick="surpriseMe()">Surprise me ✦</button>
-      </div>
-    </div>
+ <section class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">DISCOVER THE WORLD OF ENTERTAINMENT</div>
+   <h1>What's next<br>for <span>you?</span></h1>
+   <p>
+    Discover trending movies, unforgettable music and
+    upcoming releases from around the world.
+   </p>
+   <div class="hero-actions">
+    <a class="btn btn-green" href="#trending">Explore trending ↗</a>
+    <a class="btn btn-dark" href="#explore">Explore genres</a>
+   </div>
+  </div>
+ </section>
+
+ <div class="searchbox">
+  <input id="search" placeholder="Search a song, movie, artist or show..."
+   onkeydown="if(event.key==='Enter')searchAll()">
+  <button onclick="searchAll()">Search ↗</button>
+ </div>
+
+ <section id="searchSection" style="display:none">
+  <div class="section-head">
+   <div>
+    <h2>Search results</h2>
+    <p>Discover details about what you searched.</p>
+   </div>
+  </div>
+  <div class="status" id="searchStatus"></div>
+  <div class="cards" id="searchCards"></div>
+ </section>
+
+ <section id="detailSection" class="details">
+  <button class="back" onclick="closeDetails()">← Back to discoveries</button>
+  <div id="detailContent"></div>
+ </section>
+
+ <section>
+  <div class="section-head">
+   <div>
+    <h2>Your entertainment, your choice</h2>
+    <p>Two ways to stay ahead of what's happening.</p>
+   </div>
   </div>
 
-  <div class="search-area" id="discover">
-    <input id="searchInput" type="search"
-      placeholder="Search songs, artists, movies or TV shows..."
-      onkeydown="if(event.key==='Enter')searchEverything()">
-    <button onclick="searchEverything()">Search ↗</button>
+  <div class="main-options">
+   <div class="option trending">
+    <div>
+     <div class="option-icon">🔥</div>
+     <h3>Trending Now</h3>
+     <p>Discover what's popular right now.</p>
+    </div>
+    <button onclick="goTo('trending')">See what's trending ↗</button>
+   </div>
+
+   <div class="option upcoming">
+    <div>
+     <div class="option-icon">📅</div>
+     <h3>Upcoming Releases</h3>
+     <p>Find out what's coming and when.</p>
+    </div>
+    <button onclick="goTo('upcoming')">See upcoming releases ↗</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="trending">
+  <div class="section-head">
+   <div>
+    <h2>🔥 Trending Now</h2>
+    <p>Explore current entertainment charts.</p>
+   </div>
   </div>
 
-  <div class="results" id="results">
-    <div class="section-head">
-      <div>
-        <h2>Search discoveries</h2>
-        <p>Results from available discovery sources</p>
-      </div>
-    </div>
-    <div class="status" id="searchStatus"></div>
-    <div class="cards" id="searchCards"></div>
+  <div class="tabs">
+   <button class="tab active" onclick="trendingType('movie',this)">Movies</button>
+   <button class="tab" onclick="trendingType('music',this)">Music</button>
+   <button class="tab" onclick="trendingType('tv',this)">TV Shows</button>
   </div>
 
-  <section>
-    <div class="section-head">
-      <div>
-        <h2>Explore your universe</h2>
-        <p>Different moods. Different worlds. Endless discoveries.</p>
-      </div>
-    </div>
+  <div class="status" id="trendingStatus">Loading discoveries...</div>
+  <div class="cards" id="trendingCards"></div>
+ </section>
 
-    <div class="feature-strip">
-      <div class="feature music">
-        <small>Find your next soundtrack</small>
-        <h3>Music without borders. 🎧</h3>
-        <p>Discover artists, new releases and sounds from different genres.</p>
-        <button onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
-          Explore music ↗
-        </button>
-      </div>
+ <section id="upcoming">
+  <div class="section-head">
+   <div>
+    <h2>📅 Coming Soon</h2>
+    <p>Entertainment with release dates to look forward to.</p>
+   </div>
+  </div>
 
-      <div class="feature movies">
-        <small>Your next movie night</small>
-        <h3>Stories worth finding. 🎬</h3>
-        <p>Explore films, upcoming releases and stories from around the world.</p>
-        <button onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">
-          Explore movies ↗
-        </button>
-      </div>
-    </div>
-  </section>
+  <div class="tabs">
+   <button class="tab active" onclick="upcomingType('movie',this)">Movies</button>
+   <button class="tab" onclick="upcomingType('music',this)">Music</button>
+   <button class="tab" onclick="upcomingType('tv',this)">TV Shows</button>
+  </div>
 
-  <section id="music">
-    <div class="section-head">
-      <div>
-        <h2>Music discoveries 🎵</h2>
-        <p>Explore sounds across different genres.</p>
-      </div>
-      <a class="section-link" href="#discover">Search music ↗</a>
-    </div>
+  <div class="status" id="upcomingStatus">
+   Upcoming movie listings need a movie data provider.
+  </div>
+  <div class="cards" id="upcomingCards"></div>
+ </section>
 
-    <div class="chips" id="musicGenres">
-      <button class="chip active" onclick="musicGenre('Hip-Hop',this)">Hip-Hop</button>
-      <button class="chip" onclick="musicGenre('Afrobeats',this)">Afrobeats</button>
-      <button class="chip" onclick="musicGenre('Amapiano',this)">Amapiano</button>
-      <button class="chip" onclick="musicGenre('R&B',this)">R&B</button>
-      <button class="chip" onclick="musicGenre('Pop',this)">Pop</button>
-      <button class="chip" onclick="musicGenre('Rock',this)">Rock</button>
-      <button class="chip" onclick="musicGenre('Gospel',this)">Gospel</button>
-      <button class="chip" onclick="musicGenre('Dancehall',this)">Dancehall</button>
-      <button class="chip" onclick="musicGenre('Jazz',this)">Jazz</button>
-      <button class="chip" onclick="musicGenre('Electronic',this)">Electronic</button>
-    </div>
+ <section id="explore">
+  <div class="section-head">
+   <div>
+    <h2>Explore your interests ✦</h2>
+    <p>Choose what you want to discover.</p>
+   </div>
+  </div>
 
-    <div class="status" id="musicStatus">Loading music discoveries...</div>
-    <div class="cards" id="musicCards"></div>
-  </section>
+  <div class="explore-grid">
+   <div class="explore-card" onclick="openExplore('movie')">
+    <div class="emoji">🎬</div>
+    <h3>Movies</h3>
+    <p>Explore every movie genre.</p>
+   </div>
+   <div class="explore-card" onclick="openExplore('music')">
+    <div class="emoji">🎵</div>
+    <h3>Music</h3>
+    <p>Find your next favourite sound.</p>
+   </div>
+   <div class="explore-card" onclick="openExplore('tv')">
+    <div class="emoji">📺</div>
+    <h3>TV Shows</h3>
+    <p>Discover amazing series.</p>
+   </div>
+  </div>
+ </section>
 
-  <section id="movies">
-    <div class="section-head">
-      <div>
-        <h2>Movie discoveries 🍿</h2>
-        <p>Find your next favourite story.</p>
-      </div>
-      <a class="section-link" href="#discover">Search movies ↗</a>
-    </div>
+ <section id="genreSection" style="display:none">
+  <div class="section-head">
+   <div>
+    <h2 id="genreTitle">Explore genres</h2>
+    <p id="genreDescription">Choose your favourite category.</p>
+   </div>
+  </div>
+  <div class="tabs" id="genreTabs"></div>
+  <div class="status" id="genreStatus"></div>
+  <div class="cards" id="genreCards"></div>
+ </section>
 
-    <div class="chips" id="movieGenres">
-      <button class="chip active" onclick="movieGenre('Action',this)">Action</button>
-      <button class="chip" onclick="movieGenre('Comedy',this)">Comedy</button>
-      <button class="chip" onclick="movieGenre('Drama',this)">Drama</button>
-      <button class="chip" onclick="movieGenre('Horror',this)">Horror</button>
-      <button class="chip" onclick="movieGenre('Adventure',this)">Adventure</button>
-      <button class="chip" onclick="movieGenre('Romance',this)">Romance</button>
-      <button class="chip" onclick="movieGenre('Animation',this)">Animation</button>
-      <button class="chip" onclick="movieGenre('Sci-Fi',this)">Sci-Fi</button>
-      <button class="chip" onclick="movieGenre('Thriller',this)">Thriller</button>
-      <button class="chip" onclick="movieGenre('Fantasy',this)">Fantasy</button>
-    </div>
-
-    <div class="status" id="movieStatus">Loading movie discoveries...</div>
-    <div class="cards" id="movieCards"></div>
-  </section>
-
-  <section id="shows">
-    <div class="section-head">
-      <div>
-        <h2>TV show discoveries 📺</h2>
-        <p>Series worth adding to your watchlist.</p>
-      </div>
-      <a class="section-link" href="#discover">Search shows ↗</a>
-    </div>
-
-    <div class="status" id="showStatus">Loading show discoveries...</div>
-    <div class="cards" id="showCards"></div>
-  </section>
-
-  <section>
-    <div class="surprise">
-      <div class="eyebrow">STEP OUTSIDE YOUR ALGORITHM</div>
-      <h2>Find something unexpected.</h2>
-      <p>Let TERRAVA choose a discovery for you.</p>
-      <button class="primary-btn" onclick="surpriseMe()">Surprise me ✦</button>
-      <div class="status" id="surpriseResult"></div>
-    </div>
-  </section>
+ <section>
+  <div class="option trending" style="text-align:center;align-items:center;padding:32px">
+   <div class="option-icon">✨</div>
+   <h3>Discover something unexpected.</h3>
+   <p>Let TERRAVA find something new for you.</p>
+   <button onclick="surpriseMe()">Surprise me ↗</button>
+   <div class="status" id="surpriseStatus"></div>
+  </div>
+ </section>
 
 </main>
 
 <footer>
-  <div class="container footer-inner">
-    <div>
-      <a class="logo" href="#">TERRA<span>VA</span></a>
-      <p>Discover What's Trending. Everywhere.<br>
-      © 2026 TERRAVA. All rights reserved.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#music">Music</a>
-      <a href="#movies">Movies</a>
-      <a href="#shows">TV Shows</a>
-    </div>
+ <div class="container footer-inner">
+  <div>
+   <a href="#home" class="logo">TERRA<span>VA</span></a>
+   <p>Discover What's Trending. Everywhere.<br>© 2026 TERRAVA.</p>
   </div>
+  <div class="footer-links">
+   <a href="#home">Home</a>
+   <a href="#trending">Trending</a>
+   <a href="#upcoming">Upcoming</a>
+   <a href="#explore">Explore</a>
+  </div>
+ </div>
 </footer>
 
 <script>
-const musicCards = document.getElementById("musicCards");
-const movieCards = document.getElementById("movieCards");
-const showCards = document.getElementById("showCards");
+const $=id=>document.getElementById(id);
 
-let loadedDiscoveries = [];
-let currentMusicGenre = "Hip-Hop";
-let currentMovieGenre = "Action";
+let currentTrending="movie";
+let currentUpcoming="movie";
+let currentExplore="movie";
+let lastItems=[];
+let genreItems=[];
+
+const movieGenres=[
+ ["Action",28],["Adventure",12],["Animation",16],
+ ["Comedy",35],["Crime",80],["Documentary",99],
+ ["Drama",18],["Family",10751],["Fantasy",14],
+ ["Horror",27],["Mystery",9648],["Romance",10749],
+ ["Sci-Fi",878],["Thriller",53],["War",10752]
+];
+
+const musicGenres=[
+ "Hip-Hop","Afrobeats","Amapiano","R&B","Pop",
+ "Rock","Gospel","Dancehall","Reggae","Jazz",
+ "Electronic","Country","Classical","Latin"
+];
+
+const tvGenres=[
+ "Drama","Comedy","Crime","Action","Adventure",
+ "Fantasy","Science-Fiction","Mystery","Thriller",
+ "Romance","Animation","Documentary"
+];
 
 function toggleMenu(){
-  document.getElementById("navigation").classList.toggle("open");
+ $("navlinks").classList.toggle("open");
 }
-
+function goTo(id){
+ $(id).scrollIntoView({behavior:"smooth"});
+}
 function closeMenu(){
-  document.getElementById("navigation").classList.remove("open");
+ $("navlinks").classList.remove("open");
 }
-
-document.querySelectorAll("nav a").forEach(link=>{
-  link.addEventListener("click",closeMenu);
+document.querySelectorAll(".navlinks a").forEach(a=>{
+ a.addEventListener("click",closeMenu);
 });
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function safeURL(value){
+ try{
+  const url=new URL(value);
+  return url.protocol==="https:"?url.href:"";
+ }catch(e){return ""}
+}
+function formatDate(value){
+ if(!value)return "Release date unavailable";
+ const date=new Date(value);
+ if(isNaN(date))return "Release date unavailable";
+ return date.toLocaleDateString(undefined,{
+  day:"numeric",month:"long",year:"numeric"
+ });
+}
+function makeCard(item){
+ const image=safeURL(item.image);
+ const title=escapeHTML(item.title);
+ const subtitle=escapeHTML(item.subtitle||"");
+ const release=escapeHTML(item.release||"Release date unavailable");
+ const id=escapeHTML(item.id||"");
+ return `
+ <article class="item">
+  <div class="poster">
+   ${image?`<img src="${image}" loading="lazy" alt="${title}">`:
+    `<div class="poster-placeholder">✦</div>`}
+  </div>
+  <div class="item-info">
+   <h3>${title}</h3>
+   <p>${subtitle}</p>
+   <p class="release">${release}</p>
+   <a href="${safeURL(item.link)||"#"}"
+    onclick="${id?`event.preventDefault();showDetails('${id}','${item.kind||""}')`:''}">
+    View details ↗
+   </a>
+  </div>
+ </article>`;
+}
+function renderCards(target,items){
+ target.innerHTML=items.length?
+  items.map(makeCard).join(""):
+  '<div class="empty">No results found.</div>';
+}
+function setStatus(id,message){$(id).textContent=message}
+
+async function getJSON(url){
+ const response=await fetch(url);
+ if(!response.ok)throw new Error("Request failed");
+ return response.json();
 }
 
-function card(item){
-  const title=escapeHTML(item.title);
-  const subtitle=escapeHTML(item.subtitle || "Discovery");
-  const image=item.image || "";
-  const link=item.link || "#";
+/* MUSIC */
 
-  const safeImage=image.startsWith("https://") ? image : "";
-
-  return `
-    <article class="item">
-      <div class="poster">
-        ${safeImage
-          ? `<img src="${safeImage}" alt="${title}" loading="lazy" onerror="this.style.display='none'">`
-          : `<div class="poster-placeholder">✦</div>`}
-      </div>
-      <div class="item-info">
-        <h3>${title}</h3>
-        <p>${subtitle}</p>
-        <a href="${link}" target="_blank" rel="noopener noreferrer">Discover ↗</a>
-      </div>
-    </article>`;
+function countryCode(){
+ return $("country").value.toLowerCase();
+}
+async function musicSearch(term){
+ const url=`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=15&country=${countryCode()}`;
+ const data=await getJSON(url);
+ return (data.results||[]).map(song=>({
+  title:song.trackName,
+  subtitle:song.artistName+" • "+(song.primaryGenreName||"Music"),
+  release:song.releaseDate?"Released "+formatDate(song.releaseDate):"Release date unavailable",
+  image:song.artworkUrl100?.replace("100x100","400x400"),
+  link:song.trackViewUrl,
+  kind:"music"
+ }));
+}
+async function musicCharts(){
+ const country=countryCode();
+ const url=`https://itunes.apple.com/${country}/rss/topsongs/limit=15/json`;
+ const data=await getJSON(url);
+ return (data.feed?.entry||[]).map(song=>({
+  title:song["im:name"]?.label,
+  subtitle:song["im:artist"]?.label+" • Music chart",
+  release:"Release date not supplied in chart",
+  image:song["im:image"]?.slice(-1)[0]?.label,
+  link:song.link?.attributes?.href,
+  kind:"music"
+ }));
 }
 
-function setStatus(id,message){
-  document.getElementById(id).textContent=message;
+/* MOVIE SEARCH AND CHARTS */
+
+async function movieSearch(term){
+ const url=`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=movie&limit=15&country=${countryCode()}`;
+ const data=await getJSON(url);
+ return (data.results||[]).map(movie=>({
+  title:movie.trackName,
+  subtitle:"Movie • "+(movie.primaryGenreName||"Film"),
+  release:movie.releaseDate?"Released "+formatDate(movie.releaseDate):"Release date unavailable",
+  image:movie.artworkUrl100?.replace("100x100","400x400"),
+  link:movie.trackViewUrl,
+  kind:"movie"
+ }));
+}
+async function movieCharts(){
+ const url=`https://itunes.apple.com/${countryCode()}/rss/topmovies/limit=15/json`;
+ const data=await getJSON(url);
+ return (data.feed?.entry||[]).map(movie=>({
+  title:movie["im:name"]?.label,
+  subtitle:"Movie chart",
+  release:"Release date not supplied in chart",
+  image:movie["im:image"]?.slice(-1)[0]?.label,
+  link:movie.link?.attributes?.href,
+  kind:"movie"
+ }));
 }
 
-function setChips(container,selected){
-  container.querySelectorAll(".chip").forEach(chip=>{
-    chip.classList.toggle("active",chip===selected);
+/* TV SHOWS */
+
+async function tvSearch(term){
+ const data=await getJSON(
+  `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(term)}`
+ );
+ return data.slice(0,15).map(result=>{
+  const show=result.show;
+  return {
+   title:show.name,
+   subtitle:(show.genres||[]).slice(0,2).join(" • ")||"TV Show",
+   release:show.premiered?"First released "+formatDate(show.premiered):"Release date unavailable",
+   image:show.image?.medium,
+   link:show.url,
+   id:String(show.id),
+   kind:"tv"
+  };
+ });
+}
+
+/* TRENDING */
+
+async function trendingType(type,button){
+ currentTrending=type;
+ setTabs(button);
+ setStatus("trendingStatus","Loading "+type+" discoveries...");
+ $("trendingCards").innerHTML="";
+ try{
+  let items=[];
+  if(type==="music")items=await musicCharts();
+  if(type==="movie")items=await movieCharts();
+  if(type==="tv")items=await tvSearch("popular");
+  lastItems=items;
+  renderCards($("trendingCards"),items);
+  setStatus("trendingStatus",
+   type==="tv"?
+   "TV show search results. These are not a verified popularity ranking.":
+   "Results from the selected country's Apple entertainment chart. These are not a worldwide ranking.");
+ }catch(e){
+  setStatus("trendingStatus","Could not load this chart. Please try again.");
+ }
+}
+function setTabs(button){
+ const parent=button.parentElement;
+ parent.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
+ button.classList.add("active");
+}
+
+/* UPCOMING */
+
+async function upcomingType(type,button){
+ currentUpcoming=type;
+ setTabs(button);
+ $("upcomingCards").innerHTML="";
+ if(type==="music"){
+  setStatus("upcomingStatus",
+   "Upcoming music release listings require a dedicated release calendar provider. We won't invent future release dates.");
+  return;
+ }
+ if(type==="movie"){
+  setStatus("upcomingStatus",
+   "Upcoming movie listings and confirmed release dates will be connected through a movie database.");
+  return;
+ }
+ setStatus("upcomingStatus",
+  "TV premiere dates will be shown when confirmed data is available.");
+}
+
+/* EXPLORE */
+
+function openExplore(type){
+ currentExplore=type;
+ $("genreSection").style.display="block";
+ $("genreSection").scrollIntoView({behavior:"smooth"});
+ const names={
+  movie:"Explore Movies",
+  music:"Explore Music",
+  tv:"Explore TV Shows"
+ };
+ $("genreTitle").textContent=names[type];
+ $("genreDescription").textContent="Choose a genre to find your next discovery.";
+ const genres=type==="movie"?movieGenres.map(x=>x[0]):
+  type==="music"?musicGenres:tvGenres;
+ $("genreTabs").innerHTML=genres.map((genre,index)=>
+  `<button class="tab ${index===0?"active":""}"
+  onclick="selectGenre('${escapeHTML(genre)}',this)">${escapeHTML(genre)}</button>`
+ ).join("");
+ selectGenre(genres[0],$("genreTabs").querySelector("button"));
+}
+async function selectGenre(genre,button){
+ setTabs(button);
+ setStatus("genreStatus","Finding "+genre+" discoveries...");
+ $("genreCards").innerHTML="";
+ try{
+  let items=[];
+  if(currentExplore==="music")items=await musicSearch(genre);
+  if(currentExplore==="movie")items=await movieSearch(genre+" movies");
+  if(currentExplore==="tv")items=await tvSearch(genre);
+  genreItems=items;
+  renderCards($("genreCards"),items);
+  setStatus("genreStatus",items.length+" results. Search results are not necessarily popularity rankings.");
+ }catch(e){
+  setStatus("genreStatus","Could not load results. Try another genre.");
+ }
+}
+
+/* SEARCH */
+
+async function searchAll(){
+ const query=$("search").value.trim();
+ if(!query)return;
+ $("searchSection").style.display="block";
+ $("searchSection").scrollIntoView({behavior:"smooth"});
+ $("searchCards").innerHTML="";
+ setStatus("searchStatus","Searching music, movies and TV shows...");
+ try{
+  const results=await Promise.allSettled([
+   musicSearch(query),
+   movieSearch(query),
+   tvSearch(query)
+  ]);
+  let items=[];
+  results.forEach(result=>{
+   if(result.status==="fulfilled")items=items.concat(result.value);
   });
+  lastItems=items;
+  renderCards($("searchCards"),items);
+  setStatus("searchStatus",
+   items.length+" discoveries. Select an item for available details.");
+ }catch(e){
+  setStatus("searchStatus","Search temporarily unavailable.");
+ }
 }
 
-async function loadMusic(term){
-  setStatus("musicStatus","Finding music discoveries...");
+/* DETAILS */
 
-  const country=document.getElementById("country").value;
-  const url=`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=10&country=${country}`;
-
-  try{
-    const response=await fetch(url);
-    if(!response.ok) throw new Error("Music search unavailable");
-
-    const data=await response.json();
-
-    const items=(data.results || []).map(song=>({
-      title:song.trackName,
-      subtitle:song.artistName,
-      image:song.artworkUrl100?.replace("100x100","400x400"),
-      link:song.trackViewUrl
-    }));
-
-    musicCards.innerHTML=items.map(card).join("") || '<div class="empty">No music results found.</div>';
-    loadedDiscoveries=loadedDiscoveries.concat(items);
-    setStatus("musicStatus",items.length+" music results. Explore more by choosing another genre.");
-  }catch(error){
-    setStatus("musicStatus","Music results could not load. Please try again.");
+async function showDetails(id,kind){
+ $("detailSection").style.display="block";
+ $("detailSection").scrollIntoView({behavior:"smooth"});
+ $("detailContent").innerHTML='<div class="status">Loading details...</div>';
+ try{
+  if(kind==="tv"){
+   const show=await getJSON(`https://api.tvmaze.com/shows/${encodeURIComponent(id)}?embed[]=cast`);
+   const cast=show._embedded?.cast||[];
+   $("detailContent").innerHTML=`
+    <div class="detail-top">
+     ${show.image?.original?`<img class="detail-poster" src="${safeURL(show.image.original)}">`:""}
+     <div class="detail-info">
+      <h2>${escapeHTML(show.name)}</h2>
+      <p class="detail-meta">First aired: ${formatDate(show.premiered)}</p>
+      <p>Genres: ${escapeHTML((show.genres||[]).join(", ")||"Unavailable")}</p>
+      <p>Status: ${escapeHTML(show.status||"Unavailable")}</p>
+      <p>Rating: ${show.rating?.average??"Not available"}</p>
+     </div>
+    </div>
+    <div class="detail-description">
+     <h3>About the show</h3>
+     <p>${show.summary||"Description unavailable."}</p>
+     <h3 style="margin-top:18px">Main cast</h3>
+     <div class="cast">${cast.map(person=>`
+      <div class="actor">
+       ${person.person.image?.medium?
+        `<img src="${safeURL(person.person.image.medium)}">`:
+        `<div class="actor-placeholder"></div>`}
+       <strong>${escapeHTML(person.person.name)}</strong>
+       <span>as ${escapeHTML(person.character.name)}</span>
+      </div>`).join("")}
+     </div>
+     <p><a class="text-link" href="${safeURL(show.url)}" target="_blank">More information ↗</a></p>
+    </div>`;
+  }else{
+   $("detailContent").innerHTML=`
+    <div class="empty">
+     More detailed movie and music information is being connected.
+     Search results already show available release dates and official links.
+    </div>`;
   }
+ }catch(e){
+  $("detailContent").innerHTML='<div class="empty">Details could not be loaded.</div>';
+ }
+}
+function closeDetails(){
+ $("detailSection").style.display="none";
 }
 
-function musicGenre(genre,button){
-  currentMusicGenre=genre;
-  setChips(document.getElementById("musicGenres"),button);
-  loadMusic(genre);
-}
-
-async function loadMovies(term){
-  setStatus("movieStatus","Finding movie discoveries...");
-
-  const country=document.getElementById("country").value;
-  const url=`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=movie&limit=10&country=${country}`;
-
-  try{
-    const response=await fetch(url);
-    if(!response.ok) throw new Error("Movie search unavailable");
-
-    const data=await response.json();
-
-    const items=(data.results || []).map(movie=>({
-      title:movie.trackName,
-      subtitle:movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : "Movie",
-      image:movie.artworkUrl100?.replace("100x100","400x400"),
-      link:movie.trackViewUrl
-    }));
-
-    movieCards.innerHTML=items.map(card).join("") || '<div class="empty">No movie results found.</div>';
-    loadedDiscoveries=loadedDiscoveries.concat(items);
-    setStatus("movieStatus",items.length+" movie results. Explore more genres.");
-  }catch(error){
-    setStatus("movieStatus","Movie results could not load. Please try again.");
-  }
-}
-
-function movieGenre(genre,button){
-  currentMovieGenre=genre;
-  setChips(document.getElementById("movieGenres"),button);
-  loadMovies(genre+" movies");
-}
-
-async function loadShows(){
-  setStatus("showStatus","Finding TV shows...");
-
-  try{
-    const response=await fetch("https://api.tvmaze.com/shows?page=1");
-    if(!response.ok) throw new Error("Shows unavailable");
-
-    const data=await response.json();
-
-    const items=data.slice(0,10).map(show=>({
-      title:show.name,
-      subtitle:show.genres?.slice(0,2).join(" • ") || "TV Series",
-      image:show.image?.medium,
-      link:show.url
-    }));
-
-    showCards.innerHTML=items.map(card).join("");
-    loadedDiscoveries=loadedDiscoveries.concat(items);
-    setStatus("Explore these TV series. This collection is not a live popularity ranking.");
-  }catch(error){
-    setStatus("TV show results could not load. Please try again.");
-  }
-}
-
-async function searchEverything(){
-  const query=document.getElementById("searchInput").value.trim();
-  if(!query) return;
-
-  const results=document.getElementById("results");
-  const cards=document.getElementById("searchCards");
-
-  results.style.display="block";
-  cards.innerHTML="";
-  setStatus("searchStatus","Searching music, movies and TV shows...");
-
-  results.scrollIntoView({behavior:"smooth",block:"start"});
-
-  const country=document.getElementById("country").value;
-
-  const musicURL=`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=6&country=${country}`;
-  const movieURL=`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=movie&limit=6&country=${country}`;
-  const showURL=`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`;
-
-  try{
-    const responses=await Promise.allSettled([
-      fetch(musicURL).then(r=>r.json()),
-      fetch(movieURL).then(r=>r.json()),
-      fetch(showURL).then(r=>r.json())
-    ]);
-
-    let items=[];
-
-    if(responses[0].status==="fulfilled"){
-      items=items.concat((responses[0].value.results || []).map(song=>({
-        title:song.trackName,
-        subtitle:"Music • "+song.artistName,
-        image:song.artworkUrl100?.replace("100x100","400x400"),
-        link:song.trackViewUrl
-      })));
-    }
-
-    if(responses[1].status==="fulfilled"){
-      items=items.concat((responses[1].value.results || []).map(movie=>({
-        title:movie.trackName,
-        subtitle:"Movie",
-        image:movie.artworkUrl100?.replace("100x100","400x400"),
-        link:movie.trackViewUrl
-      })));
-    }
-
-    if(responses[2].status==="fulfilled"){
-      items=items.concat((responses[2].value || []).slice(0,6).map(result=>({
-        title:result.show.name,
-        subtitle:"TV Show",
-        image:result.show.image?.medium,
-        link:result.show.url
-      })));
-    }
-
-    cards.innerHTML=items.map(card).join("") ||
-      '<div class="empty">No results found. Try another search.</div>';
-
-    setStatus("searchStatus",items.length+" results found across available sources.");
-  }catch(error){
-    setStatus("searchStatus","Search is temporarily unavailable. Try again.");
-  }
-}
+/* SURPRISE */
 
 function surpriseMe(){
-  const result=document.getElementById("surpriseResult");
-
-  if(!loadedDiscoveries.length){
-    result.textContent="Discoveries are still loading. Try again in a moment.";
-    return;
-  }
-
-  const item=loadedDiscoveries[
-    Math.floor(Math.random()*loadedDiscoveries.length)
-  ];
-
-  result.innerHTML=`Your surprise discovery: <strong>${escapeHTML(item.title)}</strong> — ${escapeHTML(item.subtitle)}`;
+ const items=lastItems.concat(genreItems);
+ if(!items.length){
+  setStatus("surpriseStatus","Search or explore a genre first to discover something unexpected.");
+  return;
+ }
+ const item=items[Math.floor(Math.random()*items.length)];
+ setStatus("surpriseStatus","Your discovery: "+item.title+" — "+item.subtitle);
 }
 
-document.getElementById("country").addEventListener("change",()=>{
-  loadMusic(currentMusicGenre);
-  loadMovies(currentMovieGenre+" movies");
+/* COUNTRY */
+
+$("country").addEventListener("change",()=>{
+ trendingType(currentTrending,
+  document.querySelector("#trending .tab.active")||document.querySelector("#trending .tab"));
 });
 
-loadMusic("Hip-Hop");
-loadMovies("Action movies");
-loadShows();
-</script>
+/* START */
 
+trendingType("movie",document.querySelector("#trending .tab.active"));
+upcomingType("movie",document.querySelector("#upcoming .tab.active"));
+
+</script>
 </body>
 </html>
