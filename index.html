@@ -191,6 +191,21 @@ const COUNTRY_SPOTLIGHTS={
   "Combines historic temples and gardens with modern cities and rail.",
   "Renowned for food craft, anime, gaming, and four distinct seasons.",
   "Known for seasonal scenery from spring blossoms to snowy mountains."
+ ],
+ "NGA":[
+  "Africa's most populous nation, famous for Afrobeats, Nollywood, and vibrant street energy.",
+  "Home to hundreds of ethnic groups and major commercial hubs like Lagos and Abuja.",
+  "Known for bold flavors, hospitality, and rich cultural traditions."
+ ],
+ "ZAF":[
+  "Known as the Rainbow Nation with 12 official languages and diverse landscapes.",
+  "Spans coastlines, mountains, safaris, and major cities like Johannesburg and Cape Town.",
+  "Renowned for music, sports, and wildlife conservation."
+ ],
+ "KEN":[
+  "Famous for wildlife safaris in the Maasai Mara and long-distance running legends.",
+  "Home to Nairobi—a major East African tech and cultural hub—and Indian Ocean beaches.",
+  "Known for Swahili culture, warm hospitality, and scenic highlands."
  ]
 };
 
@@ -199,7 +214,10 @@ const COUNTRY_FOOD={
  "IND":"Staple foods in India vary by region, with rice, wheat/roti, lentils (dal), vegetables, and spices at the core of everyday meals.",
  "ZWE":"Sadza (cooked maize meal) is a staple in Zimbabwe, often paired with greens/relishes, beans, or meat.",
  "JPN":"Rice is a staple in Japan, often served with soup, fish or meat, pickled vegetables, and seasonal dishes.",
- "BRA":"Rice and beans, cassava/farofa, beef, and tropical fruits are everyday staples across Brazil."
+ "BRA":"Rice and beans, cassava/farofa, beef, and tropical fruits are everyday staples across Brazil.",
+ "NGA":"Staples in Nigeria include rice (such as jollof and fried rice), cassava/garri/fufu, yam, beans, and rich soups with fish or meat.",
+ "ZAF":"Maize meal (pap/mealie meal) is a core staple in South Africa, often served with meat, stews, or greens alongside braai and diverse local dishes.",
+ "KEN":"Ugali (cooked maize meal) and rice are everyday staples in Kenya, typically eaten with sukuma wiki (collard greens), beans, or meat."
 };
 
 const COUNTRY_PEOPLE={
@@ -207,7 +225,10 @@ const COUNTRY_PEOPLE={
  "ZWE":"The vast majority of Zimbabwe's population is Black African (primarily Shona and Ndebele peoples), alongside smaller minority communities.",
  "USA":"The United States is diverse; Black Americans make up roughly 13–14% of the population alongside White, Hispanic/Latino, Asian, Indigenous, and multiracial communities.",
  "GBR":"The United Kingdom is majority White, with a notable Black British population (around 4% overall, and higher in major cities like London).",
- "BRA":"Brazil has a large mixed-race (Pardo) and Black (Preto) population—together making up over half of the country—alongside White and smaller Asian/Indigenous groups."
+ "BRA":"Brazil has a large mixed-race (Pardo) and Black (Preto) population—together making up over half of the country—alongside White and smaller Asian/Indigenous groups.",
+ "NGA":"The vast majority of Nigeria's population is Black African across major groups like Hausa-Fulani, Yoruba, and Igbo, alongside many other ethnic groups.",
+ "ZAF":"South Africa is predominantly Black African (around 80%+), alongside Coloured, White, and Indian/Asian communities.",
+ "KEN":"The vast majority of Kenya's population is Black African across diverse groups including Kikuyu, Luhya, Kalenjin, Luo, and Kamba, plus smaller communities."
 };
 
 const $=id=>document.getElementById(id);
@@ -301,18 +322,4 @@ function getAmazingFacts(c){
 
  const borderFact=borders>0
   ? `${name} shares land borders with ${borders} neighboring ${borders===1 ? "country" : "countries"}.`
-  : `${name} has no land borders—making it an island or coastal-isolated spot on the map.`;
-
- const cultureFact=`People in ${name} use ${curr}, with ${langs} listed as key languages.`;
-
- return [densityFact, borderFact, cultureFact];
-}
-
-function getCountryClockInfo(c){
- if(!c || !Array.isArray(c.latlng) || c.latlng.length<2 || typeof c.latlng[1]!=="number"){
-  return "Local time unavailable";
- }
- const lon=c.latlng[1];
- const offset=Math.max(-12,Math.min(14,Math.round(lon/15)));
- const now=new Date();
- const utcMs=now.get
+  
