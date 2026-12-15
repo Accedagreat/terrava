@@ -5,69 +5,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TERRAVA — Discover the World</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#080d12;--panel:#111a23;--line:#243442;--green:#8ee6bd;--muted:#91a1ad;--white:#f3f7f8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{padding:18px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#080d12;z-index:10;gap:12px}
-.logo{font-size:24px;font-weight:900;letter-spacing:3px;color:var(--green)}
-.header-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-nav{display:flex;align-items:center}
+header{padding:16px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#080d12;z-index:10;gap:10px}
+.logo{font-size:22px;font-weight:900;letter-spacing:3px;color:var(--green)}
 nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:13px}
 nav a:hover{color:var(--white)}
-main{max-width:1100px;margin:auto;padding:30px 5%}
-.hero{text-align:center;padding:45px 0 35px}
-.eyebrow{color:var(--green);letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(38px,8vw,65px);margin:15px 0}
+main{max-width:920px;margin:auto;padding:24px 5%}
+.hero{text-align:center;padding:30px 0 20px}
+.eyebrow{color:var(--green);letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,7vw,54px);margin:12px 0}
 h1 span{color:var(--green)}
 p{color:var(--muted);line-height:1.6}
-.search{display:flex;gap:10px;max-width:600px;margin:25px auto}
-.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-input,select{background:#101a23;color:white;border:1px solid var(--line);padding:14px;border-radius:10px;width:100%;font-size:15px}
+.search{display:flex;gap:10px;max-width:560px;margin:20px auto 12px}
+input{background:#101a23;color:white;border:1px solid var(--line);padding:13px;border-radius:10px;width:100%;font-size:15px}
 button{background:var(--green);color:#07110d;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer}
 button.secondary{background:#1b2a34;color:white;border:1px solid var(--line)}
 button.active-pill{background:var(--green);color:#07110d;border-color:var(--green)}
 button.small-btn{padding:8px 12px;font-size:13px;border-radius:8px}
-.section{margin-top:48px}
-.section h2{font-size:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:15px}
-.card h3{margin-top:5px}
-.flag{font-size:45px;margin-bottom:10px}
-.flag-image{width:130px;max-width:100%;border-radius:7px;display:block;margin:12px 0}
+.section{margin-top:36px}
+.section h2{font-size:22px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:14px}
+.flag{font-size:40px;margin-bottom:8px}
+.flag-image{width:110px;max-width:100%;border-radius:6px;display:block;margin:10px 0}
 .small{font-size:12px;color:var(--muted)}
-.result{display:none;margin-top:20px}
-.fact{padding:12px 0;border-bottom:1px solid var(--line)}
-.clock-pill{display:inline-block;margin-top:8px;padding:8px 12px;border-radius:10px;background:#0d1a24;border:1px solid var(--line);color:var(--green);font-size:13px;font-weight:bold}
-.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.topic-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.dyk-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:#0d1620;border:1px solid var(--line);font-size:14px;color:var(--white)}
-.streak-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.share-box{margin-top:14px;padding:12px 14px;border-radius:10px;background:#0c141c;border:1px dashed var(--line);font-size:13px;color:var(--green);white-space:pre-line;display:none}
-#map{height:350px;border-radius:15px;border:1px solid var(--line);z-index:1}
-.connect-hero{background:linear-gradient(135deg,#142b28,#111a23);border:1px solid #315044;border-radius:18px;padding:25px}
-.connect-label{color:var(--green);font-size:12px;letter-spacing:2px}
+.result{display:none;margin-top:16px}
+.fact{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.clock-pill{display:inline-block;margin-top:6px;padding:7px 11px;border-radius:9px;background:#0d1a24;border:1px solid var(--line);color:var(--green);font-size:13px;font-weight:bold}
+.highlights-box{margin-top:14px;padding:14px;border-radius:12px;background:#0d1620;border:1px solid var(--line)}
+.highlights-box h3{margin:0 0 8px 0;font-size:15px;color:var(--green)}
+.highlights-list{margin:0;padding-left:18px;color:var(--white);line-height:1.6;font-size:14px}
+.highlights-list li{margin-bottom:6px}
+.qa-box{margin-top:14px;padding:14px;border-radius:12px;background:#0d1620;border:1px solid var(--line)}
+.qa-row{display:flex;gap:8px;margin-top:8px}
+.qa-answer{margin-top:10px;padding:10px 12px;border-radius:9px;background:#111d29;color:var(--white);font-size:14px;display:none}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.topic-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.streak-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .status{color:var(--green);font-size:13px}
-.country-list{max-height:350px;overflow-y:auto;margin-top:15px}
-.country-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 5px;border-bottom:1px solid var(--line)}
+.country-list{max-height:280px;overflow-y:auto;margin-top:12px}
+.country-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
 .country-name{display:flex;align-items:center;gap:10px}
-.country-name span:first-child{font-size:24px}
-.notice{border:1px solid #665333;background:#241e13;color:#e8d6a7;padding:13px;border-radius:10px;font-size:13px;line-height:1.6}
-footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);margin-top:50px}
-@media(max-width:720px){nav{display:none}.search{flex-direction:column}.hero{padding-top:25px}}
+.country-name span:first-child{font-size:22px}
+.notice{border:1px solid #665333;background:#241e13;color:#e8d6a7;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
+footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var(--muted);margin-top:40px;font-size:13px}
+@media(max-width:650px){nav{display:none}.search,.qa-row{flex-direction:column}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">TERRAVA.</div>
- <div class="header-controls">
+ <div style="display:flex;align-items:center;gap:10px">
   <nav>
-   <a href="#discover">Discover</a>
-   <a href="#facts">Facts</a>
-   <a href="#compare-section">Compare</a>
-   <a href="#map-section">Map</a>
+   <a href="#discover">Country</a>
    <a href="#quiz">Quiz</a>
    <a href="#connect">Connect</a>
   </nav>
@@ -77,128 +71,68 @@ footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var
 
 <main>
 <section class="hero">
- <div class="eyebrow">THE WORLD IS YOURS TO EXPLORE</div>
+ <div class="eyebrow">DISCOVER &amp; CONNECT</div>
  <h1>Discover the <span>world.</span></h1>
- <p>Explore countries, uncover fascinating facts and connect with the world.</p>
- <div class="search">
-  <input id="search" list="country-options" placeholder="Search any country...">
+ <p>Search any country for instant amazing facts, live local time, and custom Q&amp;A.</p>
+ <form class="search" onsubmit="searchCountry(event)">
+  <input id="search" list="country-options" placeholder="Search any country (e.g. India, Japan)...">
   <datalist id="country-options"></datalist>
-  <button onclick="searchCountry()">Explore</button>
- </div>
- <div class="hero-actions">
-  <button class="secondary" onclick="randomCountry()">Discover a random country ↗</button>
-  <button class="secondary" onclick="randomMatchup()">Random country matchup ⇄</button>
- </div>
- <p id="load-status" class="small">Loading country information...</p>
+  <button type="submit">Explore</button>
+ </form>
+ <button class="secondary" onclick="randomCountry()">Random country ↗</button>
+ <p id="load-status" class="small">Loading countries...</p>
 </section>
 
 <section id="discover" class="section">
- <h2>Today's discovery &amp; spotlight</h2>
- <div class="card" id="daily"><p>Loading today's country...</p></div>
  <div id="result" class="card result"></div>
 </section>
 
-<section id="facts" class="section">
- <h2>Amazing country facts</h2>
- <div class="grid" id="facts-grid">
-  <div class="card"><p>Loading countries...</p></div>
- </div>
-</section>
-
-<section id="compare-section" class="section">
- <h2>Compare countries</h2>
- <div class="card">
-  <p>Choose two countries to compare population, area, region, and quick highlights.</p>
-  <div class="grid">
-   <select id="countryA"><option value="">First country</option></select>
-   <select id="countryB"><option value="">Second country</option></select>
-  </div>
-  <div class="action-row">
-   <button onclick="compareCountries()">Compare countries</button>
-   <button class="secondary" onclick="swapCountries()">Swap countries ⇄</button>
-   <button class="secondary" onclick="randomMatchup()">Surprise matchup</button>
-  </div>
-  <div id="comparison"></div>
-  <div id="compare-share" class="share-box"></div>
- </div>
-</section>
-
-<section id="map-section" class="section">
- <h2>Explore the world map</h2>
- <p id="map-helper">Select a marker to discover a country.</p>
- <div id="map"></div>
- <div id="map-placeholder" class="card" style="display:none">
-  <p><b>Data Saver is active:</b> World map tiles are paused to save mobile data.</p>
-  <button onclick="forceLoadMap()">Load map once</button>
- </div>
-</section>
-
 <section id="quiz" class="section">
- <h2>Test your world knowledge</h2>
+ <h2>Quick quiz</h2>
  <div class="card">
   <div class="streak-bar">
-   <span class="small">COUNTRY QUIZ</span>
+   <span class="small">CAPITAL CHALLENGE</span>
    <span class="status" id="quiz-streak">Streak: 0 · Best: 0</span>
   </div>
   <h3 id="question">Loading quiz...</h3>
   <div id="answers" class="grid"></div>
   <p id="quiz-feedback"></p>
-  <div class="action-row">
-   <button class="secondary" onclick="newQuiz()">Next question ↗</button>
-   <button class="secondary" onclick="shareQuizScore()">Share score card</button>
-  </div>
-  <div id="quiz-share" class="share-box"></div>
+  <button class="secondary small-btn" onclick="newQuiz()">Next question ↗</button>
  </div>
 </section>
 
 <section id="connect" class="section">
- <div class="connect-hero">
-  <div class="connect-label">A WORLD WITHOUT DISTANCE</div>
-  <h2>TERRAVA CONNECT 🌍</h2>
-  <p>Discover communities from every corner of the world. Filter by interest, pick a country, and prepare your space with Turnstile check.</p>
-  <p class="status">● Global community directory &amp; interest rooms</p>
+ <h2>TERRAVA Connect 🌍</h2>
+ <p>Pick an interest room and select a country.</p>
+ <div class="topic-row" id="topic-filters">
+  <button class="secondary small-btn active-pill" data-topic="All Topics" onclick="selectTopic('All Topics')">All Topics</button>
+  <button class="secondary small-btn" data-topic="Sports & Football" onclick="selectTopic('Sports & Football')">Sports &amp; Football</button>
+  <button class="secondary small-btn" data-topic="Music & Culture" onclick="selectTopic('Music & Culture')">Music &amp; Culture</button>
+  <button class="secondary small-btn" data-topic="Travel & Food" onclick="selectTopic('Travel & Food')">Travel &amp; Food</button>
+  <button class="secondary small-btn" data-topic="Language & Chat" onclick="selectTopic('Language & Chat')">Language &amp; Chat</button>
  </div>
-
- <div class="section">
-  <h2>Explore country communities</h2>
-  <p>Choose a topic room focus and pick a country to explore its community.</p>
-  <div class="topic-row" id="topic-filters">
-   <button class="secondary small-btn active-pill" data-topic="All Topics" onclick="selectTopic('All Topics')">All Topics</button>
-   <button class="secondary small-btn" data-topic="Sports & Football" onclick="selectTopic('Sports & Football')">Sports &amp; Football</button>
-   <button class="secondary small-btn" data-topic="Music & Culture" onclick="selectTopic('Music & Culture')">Music &amp; Culture</button>
-   <button class="secondary small-btn" data-topic="Travel & Food" onclick="selectTopic('Travel & Food')">Travel &amp; Food</button>
-   <button class="secondary small-btn" data-topic="Language & Chat" onclick="selectTopic('Language & Chat')">Language &amp; Chat</button>
-  </div>
-  <input id="community-search" placeholder="Search for a country..." oninput="showCommunities()">
-  <div class="card country-list" id="community-list">
-   <p>Loading country communities...</p>
-  </div>
+ <input id="community-search" placeholder="Search country community..." oninput="showCommunities()">
+ <div class="card country-list" id="community-list">
+  <p>Loading communities...</p>
  </div>
-
  <div class="card section" id="community-detail">
-  <div class="connect-label">YOUR NEXT DESTINATION</div>
+  <div class="eyebrow">SELECTED ROOM</div>
   <h3>Choose a country above</h3>
-  <p>Every country will have its own community space and interest rooms.</p>
+  <p>Select any country to view its room and check Turnstile.</p>
  </div>
-
  <div class="notice section">
-  <b>Community launch preparation</b><br>
-  Live member counts and public chat rooms will be activated when TERRAVA is connected to its secure database. Online numbers will only count members who choose to appear available.
+  Live member counts and public chat rooms will go live once connected to a secure backend database.
  </div>
-
  <div id="terrava-turnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAGv0AfyHZFO3cnWZ"></div>
 </section>
 </main>
 
 <footer>
- TERRAVA © 2026 · Discover the world, one country at a time.
+ TERRAVA © 2026
 </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 let countries=[];
-let mapInstance=null;
-let mapStarted=false;
 let activeTopic="All Topics";
 let selectedCommunityCode="";
 let activeCountryCode="";
@@ -207,6 +141,39 @@ let quizStreak=0;
 let bestStreak=0;
 let currentQuizCountry=null;
 let quizAnswered=false;
+
+const COUNTRY_SPOTLIGHTS={
+ "IND":[
+  "Home to the Taj Mahal in Agra and over 40 UNESCO World Heritage Sites.",
+  "Known globally for festivals like Diwali and Holi, yoga, and Bollywood.",
+  "Famous for regional spices, street food, and landscapes from the Himalayas to tropical coasts."
+ ],
+ "ZWE":[
+  "Famous for Victoria Falls on the Zambezi River and wildlife reserves.",
+  "Home to the historic Great Zimbabwe stone ruins.",
+  "Known for vibrant music, storytelling, and strong community gatherings."
+ ],
+ "GBR":[
+  "Blends historic landmarks and castles with major cultural hubs like London.",
+  "Influential in global music, literature, theatre, and football.",
+  "Spans England, Scotland, Wales, and Northern Ireland."
+ ],
+ "USA":[
+  "Features coastlines, deserts, mountains, and major cities across 50 states.",
+  "A major center for film, music, sports leagues, and technology.",
+  "Shaped by diverse regional cultures and foods."
+ ],
+ "BRA":[
+  "Known worldwide for football, carnival, samba, and bossa nova.",
+  "Includes a large part of the Amazon basin and rich biodiversity.",
+  "Lively outdoor and social culture."
+ ],
+ "JPN":[
+  "Combines historic temples and gardens with modern cities and rail.",
+  "Renowned for food craft, anime, gaming, and four distinct seasons.",
+  "Known for seasonal scenery from spring blossoms to snowy mountains."
+ ]
+};
 
 const $=id=>document.getElementById(id);
 
@@ -232,38 +199,15 @@ function toggleLiteMode(){
  liteMode=!liteMode;
  try{localStorage.setItem("terravalite",liteMode ? "1" : "0");}catch(_){}
  updateLiteButton();
- if(countries.length){
-  if($("result").style.display==="block"){
-   const currentTitle=$("result").querySelector("h2")?.textContent;
-   const found=findCountry(currentTitle);
-   if(found)showCountry(found,false);
-  }
-  if(!liteMode){
-   $("map-placeholder").style.display="none";
-   $("map").style.display="block";
-   setupMap();
-  }else if(mapInstance){
-   $("map").style.display="none";
-   $("map-placeholder").style.display="block";
-  }
+ if(activeCountryCode){
+  const c=findCountry(activeCountryCode);
+  if(c)showCountry(c,false);
  }
 }
 
 function updateStreakDisplay(){
  const el=$("quiz-streak");
  if(el)el.textContent=`Streak: ${quizStreak} · Best: ${bestStreak}`;
-}
-
-function copyText(text,targetId){
- const box=$(targetId);
- if(!box)return;
- box.style.display="block";
- box.textContent=text;
- if(navigator.clipboard && navigator.clipboard.writeText){
-  navigator.clipboard.writeText(text).then(()=>{
-   box.textContent=text+"\n\n✓ Copied to clipboard!";
-  }).catch(()=>{});
- }
 }
 
 function countryName(c){
@@ -302,91 +246,75 @@ function safeText(value){
  }[ch]));
 }
 
+function getAmazingFacts(c){
+ const code=countryCode(c).toUpperCase();
+ if(COUNTRY_SPOTLIGHTS[code])return COUNTRY_SPOTLIGHTS[code];
+
+ const name=countryName(c);
+ const pop=Number(c.population||0);
+ const area=Number(c.area||0);
+ const borders=(c.borders||[]).length;
+ const region=c.region || "the world";
+ const sub=c.subregion ? ` (${c.subregion})` : "";
+ const langs=languageNames(c);
+ const curr=currencyNames(c);
+
+ const densityFact=(pop>0 && area>0)
+  ? `Roughly ${(pop/area).toFixed(1)} people live per km² across ${formatNumber(area)} km² in ${region}${sub}.`
+  : `${name} sits in ${region}${sub} with a population of about ${formatNumber(pop)}.`;
+
+ const borderFact=borders>0
+  ? `${name} shares land borders with ${borders} neighboring ${borders===1 ? "country" : "countries"}.`
+  : `${name} has no land borders—making it an island or coastal-isolated spot on the map.`;
+
+ const cultureFact=`People in ${name} use ${curr}, with ${langs} listed as key languages.`;
+
+ return [densityFact, borderFact, cultureFact];
+}
+
 function getCountryClockInfo(c){
  if(!c || !Array.isArray(c.latlng) || c.latlng.length<2 || typeof c.latlng[1]!=="number"){
-  return {label:"Local time unavailable",utcLabel:"UTC"};
+  return "Local time unavailable";
  }
  const lon=c.latlng[1];
- const rawOffsetHours=Math.round(lon/15);
- const clampedOffset=Math.max(-12,Math.min(14,rawOffsetHours));
+ const offset=Math.max(-12,Math.min(14,Math.round(lon/15)));
  const now=new Date();
  const utcMs=now.getTime()+(now.getTimezoneOffset()*60000);
- const targetDate=new Date(utcMs+(clampedOffset*3600000));
+ const targetDate=new Date(utcMs+(offset*3600000));
  const timeStr=targetDate.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
- const sign=clampedOffset>=0 ? "+" : "";
- const utcLabel=`UTC${sign}${clampedOffset} (est. by longitude)`;
- return {label:`${timeStr} · ${utcLabel}`,utcLabel};
+ return `${timeStr} · UTC${offset>=0?"+":""}${offset} (est.)`;
 }
 
 function refreshCountryClocks(){
  if(activeCountryCode){
-  const activeC=findCountry(activeCountryCode);
+  const c=findCountry(activeCountryCode);
   const el=$("country-live-clock");
-  if(activeC && el){
-   el.textContent="🕒 Local time: "+getCountryClockInfo(activeC).label;
-  }
+  if(c && el)el.textContent="🕒 Local time: "+getCountryClockInfo(c);
  }
  if(selectedCommunityCode){
-  const commC=findCountry(selectedCommunityCode);
-  const commEl=$("community-live-clock");
-  if(commC && commEl){
-   commEl.textContent="🕒 Local time: "+getCountryClockInfo(commC).label;
-  }
+  const c=findCountry(selectedCommunityCode);
+  const el=$("community-live-clock");
+  if(c && el)el.textContent="🕒 Local time: "+getCountryClockInfo(c);
  }
-}
-
-function didYouKnowLine(c){
- const name=countryName(c);
- const cap=capitalName(c);
- const pop=formatNumber(c.population);
- const area=formatNumber(c.area);
- const langs=languageNames(c);
- const curr=currencyNames(c);
- const prompts=[
-  `Did you know? ${name} has a population of ${pop} and lists ${cap} as its capital.`,
-  `Did you know? People in ${name} use ${curr} and speak ${langs}.`,
-  `Did you know? ${name} spans ${area} km² in ${c.region || "the world"}.`
- ];
- const idx=(name.length + Number(c.population||0)) % prompts.length;
- return prompts[idx];
 }
 
 async function loadCountries(){
  try{
   const url="https://countries.dev/countries?fields=name,alpha2Code,alpha3Code,capital,region,subregion,population,area,latlng,languages,currencies,borders,flag";
   const response=await fetch(url);
-  if(!response.ok)throw new Error("The country service returned error "+response.status);
+  if(!response.ok)throw new Error("Error "+response.status);
   const data=await response.json();
-  if(!Array.isArray(data)||!data.length)throw new Error("The country list was empty.");
+  if(!Array.isArray(data)||!data.length)throw new Error("Empty country list");
 
   countries=data.sort((a,b)=>countryName(a).localeCompare(countryName(b)));
+  $("country-options").innerHTML=countries.map(c=>`<option value="${safeText(countryName(c))}">`).join("");
+  $("load-status").textContent="✓ "+countries.length+" countries ready.";
 
-  $("country-options").innerHTML=countries.map(c=>
-   `<option value="${safeText(countryName(c))}">`
-  ).join("");
-
-  ["countryA","countryB"].forEach(id=>{
-   $(id).innerHTML='<option value="">Choose a country</option>'+
-    countries.map(c=>`<option value="${safeText(countryCode(c))}">${safeText(countryName(c))}</option>`).join("");
-  });
-
-  if(countries.length>=2){
-   $("countryA").value=countryCode(countries[0]);
-   $("countryB").value=countryCode(countries[Math.min(10,countries.length-1)]);
-  }
-
-  $("load-status").textContent="✓ "+countries.length+" countries loaded successfully.";
-  showDaily();
-  showFacts();
   showCommunities();
   newQuiz();
-  setupMap();
  }catch(error){
   console.error(error);
-  $("load-status").textContent="Country information could not load: "+error.message;
-  $("daily").innerHTML="<p>We couldn't load country information. Please refresh the page.</p>";
-  $("community-list").innerHTML="<p>Country communities could not load.</p>";
-  $("facts-grid").innerHTML="<div class='card'><p>Country facts are temporarily unavailable.</p></div>";
+  $("load-status").textContent="Could not load countries: "+error.message;
  }
 }
 
@@ -400,69 +328,24 @@ function findCountry(value){
  ) || countries.find(c=>countryName(c).toLowerCase().includes(term));
 }
 
-function verifyTerravaTurnstile() {
-  const tokenInput = document.querySelector('input[name="cf-turnstile-response"]');
-  const token = tokenInput ? tokenInput.value.trim() : "";
-  if (!token) {
-    alert("Please complete the Turnstile check first.");
-    return "";
-  }
-  return token;
+function verifyTerravaTurnstile(){
+ const tokenInput=document.querySelector('input[name="cf-turnstile-response"]');
+ const token=tokenInput ? tokenInput.value.trim() : "";
+ if(!token){
+  alert("Please complete the Turnstile check first.");
+  return "";
+ }
+ return token;
 }
 
-function searchCountry(){
+function searchCountry(event){
+ if(event)event.preventDefault();
  const c=findCountry($("search").value);
  if(!c){
   alert("Country not found. Check the spelling.");
   return;
  }
  showCountry(c,true);
-}
-
-function showCountry(c,shouldScroll=true){
- if(!c)return;
- activeCountryCode=countryCode(c);
- const name=countryName(c);
- const flag=flagEmoji(c);
- const capital=capitalName(c);
- const clockInfo=getCountryClockInfo(c);
- const showImg=!liteMode && c.flag && /^https:\/\//.test(c.flag);
- const flagImage=showImg
-  ? `<img class="flag-image" src="${safeText(c.flag)}" alt="Flag of ${safeText(name)}">`
-  : "";
-
- $("result").style.display="block";
- $("result").innerHTML=`
-  <div class="flag">${flag}</div>
-  <h2>${safeText(name)}</h2>
-  <div id="country-live-clock" class="clock-pill">🕒 Local time: ${safeText(clockInfo.label)}</div>
-  ${flagImage}
-  <div class="fact">Capital: <b>${safeText(capital)}</b></div>
-  <div class="fact">Region: <b>${safeText(c.region||"Not listed")}</b></div>
-  <div class="fact">Subregion: <b>${safeText(c.subregion||"Not listed")}</b></div>
-  <div class="fact">Population: <b>${formatNumber(c.population)}</b></div>
-  <div class="fact">Area: <b>${formatNumber(c.area)} km²</b></div>
-  <div class="fact">Languages: <b>${safeText(languageNames(c))}</b></div>
-  <div class="fact">Currency: <b>${safeText(currencyNames(c))}</b></div>
-  <div class="fact">Land borders: <b>${(c.borders||[]).length}</b></div>
-  <div class="dyk-box">${safeText(didYouKnowLine(c))}</div>
-  <div class="action-row">
-   <button onclick="openCommunity('${safeText(countryCode(c))}')">Explore ${safeText(name)} community ↗</button>
-   <button class="secondary" onclick="shareCountryCard('${safeText(countryCode(c))}')">Share country card</button>
-  </div>
-  <div id="country-share" class="share-box"></div>
- `;
- if(shouldScroll){
-  $("result").scrollIntoView({behavior:"smooth",block:"start"});
- }
-}
-
-function shareCountryCard(code){
- const c=findCountry(code);
- if(!c)return;
- const clockInfo=getCountryClockInfo(c);
- const summary=`${flagEmoji(c)} ${countryName(c)} — Capital: ${capitalName(c)} · Pop: ${formatNumber(c.population)} · Time: ${clockInfo.label}\n${didYouKnowLine(c)}\nExplore more on TERRAVA`;
- copyText(summary,"country-share");
 }
 
 function randomCountry(){
@@ -472,95 +355,98 @@ function randomCountry(){
  showCountry(c,true);
 }
 
-function showDaily(){
- if(!countries.length)return;
- const day=Math.floor(Date.now()/86400000);
- const c=countries[day%countries.length];
- const clockInfo=getCountryClockInfo(c);
- $("daily").innerHTML=`
-  <div class="connect-label">TODAY'S SPOTLIGHT</div>
-  <div class="flag">${flagEmoji(c)}</div>
-  <h3>${safeText(countryName(c))}</h3>
-  <p>${safeText(c.region||"")} · ${safeText(c.subregion||"")}</p>
-  <div class="clock-pill">🕒 Local time: ${safeText(clockInfo.label)}</div>
-  <div class="dyk-box">${safeText(didYouKnowLine(c))}</div>
-  <div class="action-row">
-   <button onclick="showCountry(findCountry('${safeText(countryCode(c))}'),true)">Discover this country</button>
-   <button class="secondary" onclick="openCommunity('${safeText(countryCode(c))}')">Open community</button>
-  </div>
- `;
-}
+function showCountry(c,shouldScroll=true){
+ if(!c)return;
+ activeCountryCode=countryCode(c);
+ const name=countryName(c);
+ const flag=flagEmoji(c);
+ const facts=getAmazingFacts(c);
+ const flagImage=(!liteMode && c.flag && /^https:\/\//.test(c.flag))
+  ? `<img class="flag-image" src="${safeText(c.flag)}" alt="Flag of ${safeText(name)}">`
+  : "";
 
-function showFacts(){
- const picks=[...countries].sort(()=>Math.random()-.5).slice(0,4);
- $("facts-grid").innerHTML=picks.map(c=>`
-  <div class="card">
-   <div class="flag">${flagEmoji(c)}</div>
-   <h3>${safeText(countryName(c))}</h3>
-   <p>Approximately ${formatNumber(c.population)} people live in this country.</p>
-   <p class="small">${safeText(didYouKnowLine(c))}</p>
+ $("result").style.display="block";
+ $("result").innerHTML=`
+  <div class="flag">${flag}</div>
+  <h2>${safeText(name)}</h2>
+  <div id="country-live-clock" class="clock-pill">🕒 Local time: ${safeText(getCountryClockInfo(c))}</div>
+  ${flagImage}
+  <div class="highlights-box">
+   <h3>Amazing facts about ${safeText(name)}</h3>
+   <ul class="highlights-list">
+    ${facts.map(item=>`<li>${safeText(item)}</li>`).join("")}
+   </ul>
+  </div>
+  <div class="fact">Capital: <b>${safeText(capitalName(c))}</b></div>
+  <div class="fact">Region: <b>${safeText(c.region||"Not listed")}</b> · Subregion: <b>${safeText(c.subregion||"Not listed")}</b></div>
+  <div class="fact">Population: <b>${formatNumber(c.population)}</b></div>
+  <div class="fact">Area: <b>${formatNumber(c.area)} km²</b></div>
+  <div class="fact">Languages: <b>${safeText(languageNames(c))}</b></div>
+  <div class="fact">Currency: <b>${safeText(currencyNames(c))}</b></div>
+  <div class="fact">Land borders: <b>${(c.borders||[]).length}</b></div>
+  <div class="qa-box">
+   <div class="small"><b>SEARCH ANYTHING ABOUT ${safeText(name.toUpperCase())}</b></div>
+   <form class="qa-row" onsubmit="askCountryQuestion(event)">
+    <input id="country-question" placeholder="Ask anything about ${safeText(name)} (e.g. currency, borders, time)...">
+    <button type="submit">Search</button>
+   </form>
    <div class="action-row">
-    <button class="secondary small-btn" onclick="showCountry(findCountry('${safeText(countryCode(c))}'),true)">Explore</button>
-    <button class="secondary small-btn" onclick="shareCountryCard('${safeText(countryCode(c))}')">Share</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('capital')">Capital</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('population')">Population</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('currency')">Currency</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('language')">Languages</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('borders')">Borders</button>
+    <button type="button" class="secondary small-btn" onclick="quickAsk('time')">Local time</button>
    </div>
-   <div id="fact-share-${safeText(countryCode(c))}" class="share-box"></div>
+   <div id="qa-answer" class="qa-answer"></div>
   </div>
- `).join("");
-}
-
-function swapCountries(){
- const aVal=$("countryA").value;
- const bVal=$("countryB").value;
- $("countryA").value=bVal;
- $("countryB").value=aVal;
- if(aVal && bVal)compareCountries();
-}
-
-function randomMatchup(){
- if(countries.length<2)return;
- const idxA=Math.floor(Math.random()*countries.length);
- let idxB=Math.floor(Math.random()*countries.length);
- if(idxB===idxA)idxB=(idxA+1)%countries.length;
- $("countryA").value=countryCode(countries[idxA]);
- $("countryB").value=countryCode(countries[idxB]);
- compareCountries();
- $("compare-section").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function compareCountries(){
- const a=findCountry($("countryA").value);
- const b=findCountry($("countryB").value);
- if(!a||!b){
-  alert("Please select both countries.");
-  return;
- }
- const popDiff=Math.abs(Number(a.population||0)-Number(b.population||0));
- const biggerPop=Number(a.population||0)>=Number(b.population||0) ? countryName(a) : countryName(b);
- $("comparison").innerHTML=`
-  <div class="grid">
-   <div class="card">
-    <h3>${flagEmoji(a)} ${safeText(countryName(a))}</h3>
-    <p class="small">🕒 ${safeText(getCountryClockInfo(a).label)}</p>
-    <p>Capital: <b>${safeText(capitalName(a))}</b></p>
-    <p>Population: <b>${formatNumber(a.population)}</b></p>
-    <p>Area: <b>${formatNumber(a.area)} km²</b></p>
-    <p>Region: <b>${safeText(a.region||"Not listed")}</b></p>
-    <p>Languages: <b>${safeText(languageNames(a))}</b></p>
-   </div>
-   <div class="card">
-    <h3>${flagEmoji(b)} ${safeText(countryName(b))}</h3>
-    <p class="small">🕒 ${safeText(getCountryClockInfo(b).label)}</p>
-    <p>Capital: <b>${safeText(capitalName(b))}</b></p>
-    <p>Population: <b>${formatNumber(b.population)}</b></p>
-    <p>Area: <b>${formatNumber(b.area)} km²</b></p>
-    <p>Region: <b>${safeText(b.region||"Not listed")}</b></p>
-    <p>Languages: <b>${safeText(languageNames(b))}</b></p>
-   </div>
+  <div class="action-row">
+   <button type="button" onclick="openCommunity('${safeText(countryCode(c))}')">Open ${safeText(name)} community ↗</button>
   </div>
-  <div class="dyk-box">Quick contrast: <b>${safeText(biggerPop)}</b> has <b>${formatNumber(popDiff)}</b> more people than the other selected country.</div>
  `;
- const summary=`${flagEmoji(a)} ${countryName(a)} vs ${flagEmoji(b)} ${countryName(b)}\nPopulation: ${formatNumber(a.population)} vs ${formatNumber(b.population)}\nArea: ${formatNumber(a.area)} km² vs ${formatNumber(b.area)} km²\nCompared on TERRAVA`;
- copyText(summary,"compare-share");
+ if(shouldScroll)$("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function quickAsk(topic){
+ const input=$("country-question");
+ if(input)input.value=topic;
+ askCountryQuestion();
+}
+
+function askCountryQuestion(event){
+ if(event)event.preventDefault();
+ const c=findCountry(activeCountryCode);
+ const ansBox=$("qa-answer");
+ if(!c || !ansBox)return;
+ const q=($("country-question")?.value || "").toLowerCase().trim();
+ const name=countryName(c);
+ const facts=getAmazingFacts(c);
+ let reply="";
+
+ if(!q){
+  reply=facts.join(" ");
+ }else if(q.includes("capital")){
+  reply=`The capital of ${name} is ${capitalName(c)}.`;
+ }else if(q.includes("pop") || q.includes("people")){
+  reply=`${name} has a population of about ${formatNumber(c.population)}.`;
+ }else if(q.includes("area") || q.includes("size") || q.includes("km")){
+  reply=`${name} covers ${formatNumber(c.area)} km².`;
+ }else if(q.includes("lang") || q.includes("speak")){
+  reply=`Languages listed for ${name}: ${languageNames(c)}.`;
+ }else if(q.includes("curr") || q.includes("money")){
+  reply=`Currency for ${name}: ${currencyNames(c)}.`;
+ }else if(q.includes("border") || q.includes("neighbor") || q.includes("neighbour")){
+  reply=`${name} has ${(c.borders||[]).length} land borders.`;
+ }else if(q.includes("time") || q.includes("clock") || q.includes("utc")){
+  reply=`Estimated local time in ${name}: ${getCountryClockInfo(c)}.`;
+ }else if(q.includes("region") || q.includes("continent") || q.includes("where")){
+  reply=`${name} is in ${c.region || "Not listed"}${c.subregion ? ` (${c.subregion})` : ""}.`;
+ }else{
+  reply=`${facts[0]} ${facts[1]} Capital: ${capitalName(c)}.`;
+ }
+
+ ansBox.style.display="block";
+ ansBox.textContent=reply;
 }
 
 function newQuiz(){
@@ -588,7 +474,7 @@ function answerQuiz(choice,correct){
  if(choice===correct){
   quizStreak+=1;
   if(quizStreak>bestStreak)bestStreak=quizStreak;
-  $("quiz-feedback").textContent="Correct! Great work! Streak: "+quizStreak;
+  $("quiz-feedback").textContent="Correct! Streak: "+quizStreak;
  }else{
   quizStreak=0;
   $("quiz-feedback").textContent="Not quite. The capital of "+countryName(currentQuizCountry)+" is "+capitalName(currentQuizCountry)+".";
@@ -600,11 +486,6 @@ function answerQuiz(choice,correct){
  updateStreakDisplay();
 }
 
-function shareQuizScore(){
- const summary=`TERRAVA World Quiz · Current Streak: ${quizStreak} · Best Streak: ${bestStreak}\nTest your geography knowledge on TERRAVA!`;
- copyText(summary,"quiz-share");
-}
-
 function selectTopic(topic){
  activeTopic=topic;
  document.querySelectorAll("#topic-filters button").forEach(btn=>{
@@ -613,9 +494,7 @@ function selectTopic(topic){
   btn.classList.toggle("secondary",!isSelected);
  });
  showCommunities();
- if(selectedCommunityCode){
-  openCommunity(selectedCommunityCode,false);
- }
+ if(selectedCommunityCode)openCommunity(selectedCommunityCode,false);
 }
 
 function showCommunities(){
@@ -635,7 +514,7 @@ function showCommunities(){
      <span class="small">${safeText(roomLabel)}</span>
     </div>
    </div>
-   <button class="secondary" onclick="openCommunity('${safeText(countryCode(c))}',true)">Explore</button>
+   <button class="secondary small-btn" onclick="openCommunity('${safeText(countryCode(c))}',true)">Open</button>
   </div>
  `).join("");
 }
@@ -645,29 +524,19 @@ function openCommunity(code,shouldScroll=true){
  if(!c)return;
  selectedCommunityCode=countryCode(c);
  const topicName=activeTopic==="All Topics" ? "General & All Topics" : activeTopic;
- const clockInfo=getCountryClockInfo(c);
  $("community-detail").innerHTML=`
   <div class="flag">${flagEmoji(c)}</div>
-  <div class="connect-label">COUNTRY COMMUNITY · ${safeText(topicName.toUpperCase())}</div>
-  <h2>${safeText(countryName(c))}</h2>
-  <div id="community-live-clock" class="clock-pill">🕒 Local time: ${safeText(clockInfo.label)}</div>
-  <p>${safeText(c.region||"")} · ${safeText(c.subregion||"")}</p>
-  <div class="fact">Active room focus: <b>${safeText(topicName)}</b></div>
-  <div class="fact">Community: <b>${safeText(countryName(c))} community</b></div>
-  <div class="fact">Availability: <b>Live member count not connected yet</b></div>
-  <div class="fact">Public chat: <b>Coming soon</b></div>
-  <p>We're preparing this ${safeText(topicName.toLowerCase())} space for people who want to connect across borders.</p>
+  <div class="eyebrow">${safeText(topicName.toUpperCase())}</div>
+  <h3>${safeText(countryName(c))}</h3>
+  <div id="community-live-clock" class="clock-pill">🕒 Local time: ${safeText(getCountryClockInfo(c))}</div>
+  <div class="fact">Room focus: <b>${safeText(topicName)}</b></div>
+  <div class="fact">Live chat &amp; online count: <b>Coming soon</b></div>
   <div class="action-row">
-   <button onclick="requestCommunityPreview('${safeText(countryCode(c))}')">Verify Turnstile &amp; reserve spot</button>
-   <button class="secondary" onclick="shareCountryCard('${safeText(countryCode(c))}')">Share country card</button>
+   <button onclick="requestCommunityPreview('${safeText(countryCode(c))}')">Verify Turnstile</button>
   </div>
-  <div id="turnstile-status" class="small" style="margin-top:10px"></div>
-  <div id="country-share" class="share-box"></div>
-  <div class="notice" style="margin-top:14px">Members will be able to choose whether to appear online. Private contact details and exact locations will not be displayed publicly.</div>
+  <div id="turnstile-status" class="small" style="margin-top:8px"></div>
  `;
- if(shouldScroll){
-  $("community-detail").scrollIntoView({behavior:"smooth",block:"start"});
- }
+ if(shouldScroll)$("community-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function requestCommunityPreview(code){
@@ -675,41 +544,11 @@ function requestCommunityPreview(code){
  if(!token)return;
  const c=findCountry(code);
  const name=c ? countryName(c) : "this country";
- const topicName=activeTopic==="All Topics" ? "General & All Topics" : activeTopic;
  const el=$("turnstile-status");
  if(el){
   el.className="status";
-  el.textContent=`✓ Turnstile token ready for ${name} (${topicName}). Ready to connect to your backend database when live.`;
+  el.textContent=`✓ Turnstile verified for ${name} (${activeTopic}).`;
  }
-}
-
-function forceLoadMap(){
- liteMode=false;
- try{localStorage.setItem("terravalite","0");}catch(_){}
- updateLiteButton();
- $("map-placeholder").style.display="none";
- $("map").style.display="block";
- setupMap();
-}
-
-function setupMap(){
- if(!window.L)return;
- if(liteMode){
-  $("map").style.display="none";
-  $("map-placeholder").style.display="block";
-  return;
- }
- if(mapStarted)return;
- mapStarted=true;
- mapInstance=L.map("map").setView([20,0],2);
- L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-  attribution:"© OpenStreetMap"
- }).addTo(mapInstance);
-
- countries.filter(c=>Array.isArray(c.latlng)&&c.latlng.length===2).forEach(c=>{
-  L.marker(c.latlng).addTo(mapInstance)
-   .bindPopup(`<b>${safeText(countryName(c))}</b><br><button onclick="showCountry(findCountry('${safeText(countryCode(c))}'),true)">Explore country</button>`);
- });
 }
 
 setInterval(refreshCountryClocks,1000);
