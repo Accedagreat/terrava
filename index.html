@@ -31,6 +31,12 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .country-body{padding:22px}.country-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.stat{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:14px}.stat small{display:block;color:var(--muted)}.stat b{display:block;margin-top:4px}
 .fact-discovery{margin-top:18px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:18px}.fact-line{font-size:18px;line-height:1.55;min-height:110px}.fact-controls{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.fact-controls button{flex:1}.fact-source{font-size:11px;color:var(--muted);margin-top:9px}.close-country{font-size:25px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text)}
 
+
+.local-clock{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.clock-tile{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 13px;min-width:145px;flex:1}
+.clock-city{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.clock-time{display:block;font-size:22px;font-weight:750;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-top:3px}
+.clock-date{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -49,8 +55,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 </main>
 
 <div class="country-modal" id="countryModal" role="dialog" aria-modal="true">
- <div class="country-sheet"><div class="country-head"><div class="country-headtop"><div class="country-flag" id="profileFlag">🌍</div><button class="close-country" id="closeCountry" aria-label="Close">×</button></div><div class="eyebrow" id="profileRegion"></div><h2 class="country-title" id="countryModalTitle"></h2><div class="muted" id="profileSubtitle"></div></div>
- <div class="country-body"><div class="eyebrow">AT A GLANCE</div><div class="country-stats" id="profileStats"></div><div class="fact-discovery"><div class="eyebrow">DID YOU KNOW?</div><h2>Amazing facts about <span id="profileFactCountry"></span></h2><div class="fact-line" id="profileFactText"></div><div class="fact-controls"><button class="btn primary" id="nextCountryFact">Next fact →</button><button class="btn" id="backToSearch">Back to explorer</button></div><div class="fact-source" id="profileFactSource">Preloaded facts · Instant display.</div></div></div></div>
+ <div class="country-sheet"><div class="country-head"><div class="country-headtop"><div class="country-flag" id="profileFlag">🌍</div><button class="close-country" id="closeCountry" aria-label="Close">×</button></div><div class="eyebrow" id="profileRegion"></div><h2 class="country-title" id="countryModalTitle"></h2><div class="muted" id="profileSubtitle"></div><div class="local-clock" id="profileClock" aria-live="off"></div></div>
+ <div class="country-body"><div class="eyebrow">AT A GLANCE</div><div class="country-stats" id="profileStats"></div><div class="fact-discovery"><div class="eyebrow">DID YOU KNOW?</div><h2>Amazing facts about <span id="profileFactCountry"></span></h2><div class="fact-line" id="profileFactText"></div><div class="fact-controls"><button class="btn" id="previousCountryFact">← Previous fact</button><button class="btn primary" id="nextCountryFact">Next fact →</button><button class="btn" id="backToSearch">Back to explorer</button></div><div class="fact-source" id="profileFactSource">Preloaded facts · Instant display.</div></div></div></div>
 </div>
 <footer class="footer">TERRAVA © 2026 · Discover the World</footer><div id="toast" class="toast hidden"></div>
 <script>
@@ -265,6 +271,382 @@ function renderResults(){let q=$("search").value.trim().toLowerCase();visible=co
 function renderSuggestions(){let q=$("search").value.trim().toLowerCase(),box=$("suggestions");if(!q){box.classList.add("hidden");return}let hits=countries.filter(c=>[c.name,c.capital,c.region].some(v=>v.toLowerCase().includes(q))).slice(0,7);box.innerHTML=hits.map(c=>`<button data-code="${c.cca3}"><span>${c.flag}</span><span>${esc(c.name)} <small class="muted">· ${esc(c.capital)}</small></span></button>`).join("");box.classList.toggle("hidden",!hits.length);box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.classList.add("hidden");openCountry(b.dataset.code)})}
 
 const countryFactBank={"China": ["Did you know in China they use domestic platforms such as WeChat and Douyin because many international social platforms, including global TikTok and WhatsApp, are unavailable there.", "Did you know China has the world's longest high-speed rail network.", "It might sound crazy, but China stretches across several climate zones, from tropical areas in the south to cold regions in the north.", "Did you know the giant panda is native to China and is protected through major conservation programmes.", "Did you know the Great Wall is a network of fortifications built and rebuilt across different periods."], "South Korea": ["Did you know many camera phones sold in South Korea have been subject to audible shutter-sound requirements under industry guidelines intended to discourage covert photography.", "Did you know South Korea has one of the world's fastest and most widely used internet infrastructures.", "It might sound crazy, but Seoul's subway system serves a huge metropolitan area."], "Japan": ["Did you know in Japan many schools ask students to help clean classrooms and shared spaces, teaching responsibility for places everyone uses.", "Did you know Japan is made up of thousands of islands, with four main islands: Honshu, Hokkaido, Kyushu and Shikoku.", "It might sound crazy, but Japan has vending machines selling a wide range of everyday items.", "Did you know the Shinkansen high-speed rail network began operating in 1964.", "Did you know Mount Fuji is Japan's highest mountain and an active volcano."], "Brazil": ["Did you know in Brazil the Amazon rainforest covers a large part of the country's north and is home to extraordinary biodiversity.", "It might sound crazy, but Brazil is the largest country in South America and the only Portuguese-speaking country in the Americas.", "Did you know Brazil shares a border with every South American country except Chile and Ecuador.", "Did you know Brazil contains part of the Pantanal, one of the world's largest tropical wetland areas."], "Zimbabwe": ["Did you know in Zimbabwe Victoria Falls is known locally as Mosi-oa-Tunya, meaning 'The Smoke That Thunders'.", "Did you know Zimbabwe has five UNESCO World Heritage Sites, including Great Zimbabwe and Mana Pools.", "It might sound crazy, but Zimbabwe has one of Africa's largest man-made lakes, Lake Kariba.", "Did you know the name Zimbabwe is linked to the Shona phrase 'dzimba dzemabwe', often translated as 'houses of stone'."], "Canada": ["Did you know Canada has more lakes than any other country.", "It might sound crazy, but Canada stretches across six time zones and has coastlines on the Atlantic, Pacific and Arctic oceans."], "United States": ["Did you know the United States spans climate zones from Arctic Alaska to tropical Hawaii.", "Did you know the US contains both Death Valley, the lowest point in North America, and Denali, its highest peak."], "India": ["Did you know India is the world's most populous country according to recent United Nations estimates.", "Did you know India has 22 constitutionally recognised scheduled languages.", "It might sound crazy, but Indian Railways is one of the world's largest rail networks."], "Australia": ["Did you know Australia is the only country that covers an entire continent.", "Did you know the Great Barrier Reef is the world's largest coral reef system."], "Russia": ["Did you know Russia spans 11 time zones.", "Did you know Lake Baikal in Russia is the world's deepest freshwater lake.", "It might sound crazy, but Russia is the largest country in the world by land area."], "Egypt": ["Did you know the Suez Canal connects the Mediterranean Sea and the Red Sea.", "Did you know most of Egypt's population lives close to the Nile River and its delta."], "United Kingdom": ["Did you know the United Kingdom is made up of England, Scotland, Wales and Northern Ireland.", "Did you know the London Underground is the world's oldest underground railway, opening in 1863."], "United Arab Emirates": ["Did you know Dubai is one of the seven emirates that make up the United Arab Emirates; Abu Dhabi is the country's capital.", "Did you know the UAE has desert landscapes as well as mountain scenery in its eastern regions.", "Did you know UAE laws cover online communications and privacy; visitors should avoid insulting messages and photographing people without consent."], "South Africa": ["Did you know South Africa has three capital cities: Pretoria, Cape Town and Bloemfontein.", "Did you know South Africa has 12 official languages under its constitution."], "New Zealand": ["Did you know the kiwi is a flightless bird and a national symbol of New Zealand.", "Did you know New Zealand's landscapes include active volcanoes, glaciers, fjords and subtropical forests."], "Mexico": ["Did you know Mexico is home to the Great Pyramid of Cholula, one of the world's largest pyramids by volume.", "Did you know Mexico City was built on the site of the former Aztec capital, Tenochtitlan."], "Kenya": ["Did you know Kenya's Great Rift Valley is part of a huge geological system stretching across eastern Africa.", "Did you know Kenya's landscapes range from Indian Ocean beaches to Mount Kenya."]};
+
+// Expanded offline fact pack supplied for TERRAVA. Wording is qualified where laws or customs vary by place or change over time.
+const addedOfflineFactBank={
+"China":[
+"Did you know many major international platforms, including Google services, WhatsApp, Instagram and YouTube, are blocked on mainland Chinese networks, while domestic services such as WeChat and Douyin are widely used.",
+"Did you know China officially uses one standard time zone, China Standard Time, across the entire country, despite spanning a huge distance from east to west.",
+"Did you know Chinese regulations introduced in 2007 require state approval for certain processes involving the recognition of reincarnated Tibetan Buddhist living Buddhas.",
+"Did you know China has the world's largest high-speed rail network, connecting major cities across the country.",
+"Did you know some Chinese cities have introduced local rules and campaigns against public spitting and other forms of littering.",
+"Did you know facial-recognition technology is used in some Chinese cities for services such as identity checks, payments and building access, although use varies by setting."
+],
+"Japan":[
+"Did you know many Japanese schools have students take part in cleaning classrooms and shared spaces as part of everyday school routines.",
+"Did you know camera phones sold for the Japanese market have commonly used audible shutter sounds, a measure associated with discouraging covert photography.",
+"Did you know tipping is generally not customary in Japan, where attentive service is usually considered part of the job.",
+"Did you know household rubbish rules can be very detailed in Japan, with sorting categories and collection days set by each municipality.",
+"Did you know slurping noodles is widely accepted in Japan and can signal that someone is enjoying the meal.",
+"Did you know some Japanese railway lines operate women-only carriages during designated periods, often during busy commuting hours."
+],
+"South Korea":[
+"Did you know camera phones sold in South Korea have been subject to audible shutter-sound guidelines intended to discourage covert photography.",
+"Did you know South Korea officially adopted the international age-counting system for legal and administrative purposes in 2023, replacing the traditional system in most official contexts.",
+"Did you know South Korea uses volume-based waste fees in many areas, meaning residents pay for designated rubbish bags or disposal according to the amount they throw away.",
+"Did you know quiet and considerate behaviour is encouraged on public transport, although expectations vary by situation.",
+"Did you know late-night cafés, restaurants and convenience stores are a familiar part of urban life in South Korea, especially in major cities.",
+"Did you know removing shoes before entering homes is a common custom in South Korea, where indoor floors are often used for sitting and relaxing."
+],
+"United Arab Emirates":[
+"Did you know the UAE has laws covering online insults, privacy and photographing people without permission, and visitors should take care with what they post or share.",
+"Did you know internet voice and video calling services in the UAE are regulated, and availability depends on the service and approved local providers.",
+"Did you know public behaviour, clothing and alcohol rules in the UAE are governed by local laws and venue-specific rules, so visitors should check the guidance for the emirate they are visiting.",
+"Did you know the UAE has high smartphone and digital-government service adoption, with many public services designed to be accessed by phone.",
+"Did you know Ramadan can change daily schedules in the UAE, including business hours and public routines, and visitors are expected to respect local customs.",
+"Did you know UAE traffic laws include substantial penalties for dangerous driving and certain phone-use offences while driving."
+],
+"Singapore":[
+"Did you know the import and sale of ordinary chewing gum in Singapore are generally restricted, with exceptions for certain approved dental and medicinal products.",
+"Did you know Singapore has fines for a range of public-order offences, including littering, which supports its strong emphasis on clean shared spaces.",
+"Did you know judicial caning remains a legal punishment in Singapore for certain offences, subject to the limits and procedures set by law.",
+"Did you know most Singapore residents live in public housing developed by the Housing & Development Board, commonly called HDB flats.",
+"Did you know Singapore has four official languages: English, Malay, Mandarin Chinese and Tamil, with English widely used in education and government.",
+"Did you know public campaigns and regulations in Singapore place strong emphasis on keeping shared spaces clean and orderly."
+],
+"India":[
+"Did you know gestures such as a head wobble can communicate agreement, acknowledgement or uncertainty in parts of India, and their meaning depends on context and region.",
+"Did you know removing shoes before entering many homes and places of worship is a common sign of respect in India.",
+"Did you know India's Unified Payments Interface, known as UPI, lets people make instant digital payments, including for very small everyday purchases.",
+"Did you know multi-generational households are common in many parts of India, although family living arrangements vary widely.",
+"Did you know Indian Railways uses a range of reservation and ticket categories, alongside unreserved services on many routes.",
+"Did you know festivals such as Diwali and Holi can transform streets, homes and public spaces with lights, colour, gatherings and celebrations."
+],
+"Thailand":[
+"Did you know Thailand's lèse-majesté law makes certain forms of defamation, insult or threat against the monarchy a serious criminal offence.",
+"Did you know Thai etiquette often treats the head as especially important and the feet as the lowest part of the body, so touching someone's head or pointing feet at people or Buddha images is considered disrespectful.",
+"Did you know the wai, made by placing the palms together with a slight bow, is a traditional Thai greeting and sign of respect.",
+"Did you know people commonly remove their shoes before entering Thai homes and many temples, and sometimes shops or other premises.",
+"Did you know street-food stalls and night markets are an important part of food culture in many Thai towns and cities.",
+"Did you know motorcycles are a common form of everyday transport in Thailand, especially in busy urban areas."
+],
+"Germany":[
+"Did you know running out of fuel on the Autobahn can be treated as an avoidable stopping offence because drivers are expected to plan ahead.",
+"Did you know Germany sorts household waste into categories, with the exact collection system varying between municipalities.",
+"Did you know most shops in Germany are closed on Sundays, although exceptions include some bakeries, stations and designated shopping Sundays.",
+"Did you know cash remains useful in Germany, and some smaller businesses may prefer or accept only cash even as card payments become more common.",
+"Did you know punctuality and clear, direct communication are often valued in German professional and everyday settings.",
+"Did you know quiet hours are common in many German buildings and municipalities, with rules that can apply in the evening, at night and on Sundays."
+],
+"France":[
+"Did you know French supermarkets above a certain size are required to make agreements to donate suitable unsold food rather than deliberately destroy it.",
+"Did you know France restricts free unlimited refills of sugary drinks in certain food-service settings as part of public-health measures.",
+"Did you know neighbourhood bakeries are an important part of daily life in France, and many people buy fresh bread regularly.",
+"Did you know lunch remains an important meal in French culture, although shop opening hours and lunch breaks vary by region and business.",
+"Did you know greeting shop staff with a polite 'bonjour' when entering a small shop is a common courtesy in France.",
+"Did you know France uses cultural policies, including broadcasting and media rules, to support French-language and European cultural works."
+],
+"Sweden":[
+"Did you know Sweden is highly cash-light, with cards and mobile payments used for many everyday purchases, though cash has not disappeared entirely.",
+"Did you know fika is a Swedish tradition of taking a coffee or other drink break, often with something sweet and time to socialise.",
+"Did you know Sweden offers extensive parental-leave benefits that can be shared between parents under national rules.",
+"Did you know allemansrätten, often called the right of public access, gives people broad opportunities to enjoy nature while respecting landowners and the environment.",
+"Did you know speaking quietly and being considerate of others is generally appreciated on Swedish public transport and in shared spaces.",
+"Did you know a televised Donald Duck Christmas special has been a long-running Christmas Eve tradition for many Swedish households."
+],
+"Switzerland":[
+"Did you know Switzerland maintains an extensive civil-protection shelter network, designed to provide shelter places for a large share of the population.",
+"Did you know many shops in Switzerland close on Sundays, with exceptions often including shops at major railway stations and airports.",
+"Did you know Switzerland has four national languages: German, French, Italian and Romansh.",
+"Did you know Swiss public transport is known for coordinated timetables, and punctuality is an important part of the country's travel culture.",
+"Did you know recycling and rubbish-disposal rules in Switzerland are set locally and can differ between cantons and municipalities.",
+"Did you know Switzerland uses direct democracy, allowing citizens to vote regularly on national, cantonal and local issues."
+],
+"Canada":[
+"Did you know Canada's Currency Act sets limits on how many coins of certain denominations can be used to settle a single payment, so businesses may refuse large piles of small coins.",
+"Did you know Canada has more lakes than any other country and contains a very large share of the world's lake area.",
+"Did you know Canada and Denmark settled their long-running Hans Island dispute in 2022 by agreeing to divide the island and establish a land boundary.",
+"Did you know tipping is customary in many Canadian restaurants, although amounts and expectations vary by province and type of service.",
+"Did you know winter driving rules differ across Canadian provinces and territories, including rules on winter or studded tyres.",
+"Did you know maple syrup is an important Canadian product, especially in Quebec, which is the world's leading producer."
+],
+"Australia":[
+"Did you know ultraviolet radiation can be very strong in Australia, so sun protection is important even when the weather feels cool or cloudy.",
+"Did you know Australia has many unique native animals, including kangaroos, koalas, wombats and platypuses.",
+"Did you know tipping is not generally compulsory in Australia, although people may tip for particularly good service.",
+"Did you know voting is compulsory for eligible Australian citizens in federal elections and most state and territory elections.",
+"Did you know rules on alcohol and smoking in public places vary between Australian states, territories and local areas.",
+"Did you know Australian Rules football is especially popular in some parts of the country, while rugby league, rugby union and other sports are more prominent elsewhere."
+],
+"United States":[
+"Did you know restaurant tipping is customary in much of the United States, and some workers in tipped occupations can be paid a lower direct cash wage under federal and state rules.",
+"Did you know Kinder Surprise eggs containing a toy inside the chocolate shell are generally prohibited for sale in the United States under food-safety rules, while other Kinder products are sold.",
+"Did you know the United States does not guarantee paid parental leave to all workers under federal law, although some states and employers provide paid leave.",
+"Did you know sales tax is usually added at checkout in many US states, so the shelf price often does not show the final total.",
+"Did you know rules about crossing streets outside marked crossings, often called jaywalking, vary by state and city.",
+"Did you know drive-through services and car-oriented road layouts are common in many parts of the United States, though daily life differs greatly between regions and cities."
+]
+};
+
+// Long-form cultural, everyday-life and demographic fact pack. Dynamic statistics are deliberately described as trends rather than fixed figures.
+const longFormOfflineFactBank = {
+  "Japan": [
+    "Did you know Japan's pet industry has grown alongside a long-running decline in births? As more people live alone or in smaller households, some owners treat dogs and cats as close family members, creating demand for pet-friendly apartments, strollers, clothing, grooming and specialist services. Comparisons between the number of pets and children depend on which animals and age groups are counted, so the figures vary by source.",
+    "Did you know Japan's New Year temple bells are traditionally rung 108 times in a Buddhist ceremony called joya no kane? The number is associated with worldly desires or human weaknesses in Buddhist teaching, and the ringing is intended to symbolically leave those burdens behind as the new year begins.",
+    "Did you know Christmas in Japan is often treated more as a seasonal date-night or family celebration than as a major religious holiday? A famous marketing campaign helped make fried chicken associated with Christmas, while strawberry shortcake—with its red berries, white cream and sponge—became a familiar festive dessert.",
+    "Did you know Japan has a traditional New Year dish called toshikoshi soba, meaning 'year-crossing noodles'? The long buckwheat noodles are associated with longevity, while their easy-to-break texture is sometimes interpreted as a symbol of leaving the hardships of the old year behind.",
+    "Did you know the Japanese personal seal, or hanko, has traditionally been used in place of a handwritten signature on many documents? Different seals can have different levels of formality, although digital procedures and changing workplace practices mean their use is gradually evolving."
+  ],
+  "South Korea": [
+    "Did you know South Korea's very low birth rate has become a major national concern because fewer births today mean a smaller future workforce and a rapidly ageing population? Housing costs, education expenses, long working hours, job insecurity and the difficulty of balancing careers with family life are among the factors often discussed; no single explanation accounts for the trend.",
+    "Did you know South Korea's pet culture has expanded as more households keep companion animals and specialist services have appeared around them? Pet cafés, insurance, grooming, training and memorial services reflect the way many owners now regard animals as family, although the scale of ownership differs depending on whether surveys count registered animals or all pets.",
+    "Did you know birthdays in South Korea are traditionally associated with miyeok-guk, a soup made with seaweed? The custom connects a person's birthday with the seaweed soup eaten by mothers after childbirth, making the meal a way to remember the care and effort involved in bringing someone into the world.",
+    "Did you know South Korea's system of paying for designated rubbish bags is designed to make waste disposal visible to households? When people pay according to the volume of general waste they throw away, separating recyclables and reducing rubbish can lower the amount they need to dispose of."
+  ],
+  "Taiwan": [
+    "Did you know Taiwan has seen a growing public conversation about pets, smaller families and very low birth rates? Some local studies have compared the number of companion animals with the number of children, but the result depends on whether the count includes registered pets, all household animals, and which child age range is used.",
+    "Did you know Taiwan's night markets are more than places to buy dinner? They bring together small food businesses, games, clothing stalls and social meeting places, often around busy streets or temple districts, making them an important part of neighbourhood life and tourism."
+  ],
+  "Australia": [
+    "Did you know pets are part of everyday life in a large share of Australian households? Dogs and cats are especially popular, and the pet economy includes food, veterinary care, insurance, grooming and boarding. Published totals change over time and depend on whether fish, birds and other animals are included.",
+    "Did you know Australia's strong sun is linked to its high levels of ultraviolet radiation, not simply to hot temperatures? UV can still be high on cool or cloudy days, which is why public-health advice focuses on shade, protective clothing, hats, sunglasses and sunscreen rather than relying on how warm it feels.",
+    "Did you know some long-distance Australian roads use signs with trivia questions or interesting facts? They are intended to give drivers something engaging to notice during monotonous journeys, while also encouraging breaks; they are not a substitute for stopping when tired."
+  ],
+  "Brazil": [
+    "Did you know in some hot parts of Brazil offering a guest a shower after a long journey can be a thoughtful form of hospitality? The custom is practical in warm weather and reflects the importance of helping visitors feel comfortable, though it is not a universal expectation in every household."
+  ],
+  "China": [
+    "Did you know China's pet economy has grown as urban lifestyles and family structures change? In some cities, younger adults and smaller households spend more on pet food, veterinary services and accessories, while the country's demographic changes have prompted discussion about companionship and family life. It would be misleading to say pets are simply replacing children: the reasons people choose whether to have children are complex.",
+    "Did you know many Chinese neighbourhood parks become lively social spaces early in the morning and in the evening? Residents may practise tai chi, dance in groups, play chess, exercise or simply meet friends, showing how parks can function as everyday community centres rather than only green spaces.",
+    "Did you know China's Lunar New Year traditions often use the colour red because it is associated with good fortune and celebration? Red decorations, envelopes containing money and festive clothing are common in many communities, although customs differ between regions and families."
+  ],
+  "Hong Kong": [
+    "Did you know Hong Kong's dense housing and busy urban layout shape how people care for pets? Apartment size, building rules, access to parks and the cost of veterinary services can all influence whether a household keeps a dog, a cat or another animal. Pet ownership surveys can differ because some count households while others count individual animals.",
+    "Did you know Hong Kong's public transport system is designed around high-density travel? The MTR railway, buses, minibuses, trams and ferries connect neighbourhoods across the territory, allowing many residents to travel without owning a car."
+  ],
+  "Singapore": [
+    "Did you know Singapore's fertility rate has remained below the level needed for a population to replace itself over the long term without migration? Governments have introduced measures such as financial support, parental leave and childcare assistance, but decisions about having children are also affected by housing, work, costs and personal priorities.",
+    "Did you know Singapore's public-housing system was designed not only to provide homes but also to shape neighbourhoods? HDB estates commonly include shops, schools, parks and transport links, and policies have been used to encourage a mix of ethnic communities within public housing."
+  ],
+  "United States": [
+    "Did you know the United States has no single nationwide rule that guarantees every worker paid parental leave? Some states, cities and employers provide paid programmes, while federal law offers certain eligible workers job-protected leave that may be unpaid. This patchwork means a family's experience can differ greatly depending on where they live and where they work.",
+    "Did you know sales tax in the United States is often added at the checkout rather than included in the shelf price? Rates and rules can vary by state, county and city, and some places do not charge a general statewide sales tax at all. Visitors may therefore find that the final total is higher than the price displayed on the tag."
+  ],
+  "Spain": [
+    "Did you know Spain's twelve grapes tradition takes place at midnight on New Year's Eve? People try to eat one grape with each of the twelve clock chimes, with each grape representing a month of the coming year. The custom became especially associated with the televised clock in Madrid's Puerta del Sol, and the fast pace makes it a playful challenge.",
+    "Did you know the Catalan Christmas tradition of the caga tió centres on a decorated log that children care for before the holiday? In the traditional game, children sing and tap the log with sticks so that it 'produces' sweets or small gifts, a humorous custom that is particularly associated with Catalonia."
+  ],
+  "Italy": [
+    "Did you know lentils are a traditional New Year's food in parts of Italy because their small, coin-like shape makes them a symbol of wealth and prosperity? They are often served around midnight or during the New Year's meal, sometimes alongside other festive dishes. The custom is symbolic rather than a promise of good fortune.",
+    "Did you know red clothing, including red underwear, is associated with good luck in some Italian New Year's traditions? The colour is linked with vitality and good fortune, and some versions of the custom say the item should be new; practices vary between families and regions."
+  ],
+  "Denmark": [
+    "Did you know small design details in public spaces can become local attractions in Denmark? Some traffic signals and street installations have featured playful figures or themes, turning everyday infrastructure into something residents notice and photograph. Such designs are specific to particular locations, not a nationwide standard."
+  ],
+  "Philippines": [
+    "Did you know many Filipino families celebrate New Year's Eve with a meal called Media Noche? The gathering marks the arrival of the new year, and some families serve round fruits because their shape resembles coins and is associated with prosperity. Polka-dot clothing is another playful symbol of abundance in some households.",
+    "Did you know the Philippines is known for an unusually long Christmas season? Decorations and music can appear months before December, while family gatherings, church traditions and community events build toward Christmas Eve and Christmas Day."
+  ],
+  "Colombia": [
+    "Did you know a playful New Year's custom in parts of Colombia involves running around with an empty suitcase at midnight? People do it to express a wish for travel and new adventures in the coming year. It is a symbolic tradition rather than a formal national rule, and not every family takes part."
+  ],
+  "Ecuador": [
+    "Did you know some Ecuadorian communities mark New Year's Eve by burning años viejos, figures made from paper, cardboard or other materials? The figures can represent public personalities, events or the old year itself, and burning them symbolises leaving behind bad experiences before beginning again. Local celebrations and safety rules vary."
+  ],
+  "Greece": [
+    "Did you know Greek families may serve vasilopita, a New Year's cake or bread with a coin hidden inside? The person who finds the coin is traditionally considered lucky for the year. The cake is often cut in a set order that may include pieces for the household, absent relatives or symbolic figures.",
+    "Did you know some Greek households hang an onion outside the door around New Year as a symbol of renewal? Because onions can sprout while stored, they became associated in folk tradition with resilience and new growth. The custom is not universal, but it remains familiar in some areas."
+  ],
+  "Estonia": [
+    "Did you know an old Estonian New Year's belief says eating seven, nine or twelve meals can bring strength and abundance in the year ahead? The numbers are traditionally considered lucky, and the idea belongs to folk custom rather than a modern dietary recommendation. Contemporary celebrations vary widely."
+  ],
+  "Scotland": [
+    "Did you know Scotland's Hogmanay celebrations include a custom called first-footing? The first person to enter a home after midnight is traditionally expected to bring symbolic gifts such as coal, shortbread or another treat, representing warmth and good fortune for the household. Details differ by region and family."
+  ],
+  "Netherlands": [
+    "Did you know oliebollen are a classic Dutch treat around New Year's Eve? These round or oval pieces of fried dough are often dusted with icing sugar and sold at seasonal stalls. Their popularity is tied to winter celebrations, and many families enjoy them as the year changes."
+  ],
+  "Germany": [
+    "Did you know German traffic signs and driving conventions can make a flashing headlight mean different things depending on context? A driver may use lights to warn of a hazard or communicate, but the meaning is not a universal invitation to move over; drivers should follow road rules and avoid assuming that a flash grants priority."
+  ],
+  "Mexico": [
+    "Did you know a quinceañera marks a girl's fifteenth birthday in many Mexican and Latin American families? The celebration can include a religious service, a formal dress, music and a choreographed dance, bringing relatives and friends together to recognise a milestone. The size and religious elements vary according to family, region and personal choice."
+  ],
+  "Jamaica": [
+    "Did you know some Jamaican birthday celebrations include playful flouring of the person being celebrated? It is a local party custom found in some communities and friend groups, rather than a practice followed by everyone across the island."
+  ],
+  "Nigeria": [
+    "Did you know aso-ebi is a coordinated fabric tradition used at many Nigerian celebrations? A host or family may choose a fabric or colour for friends and relatives to wear, creating a visible sense of unity and support. The practice can be especially prominent at weddings and milestone events, and styles differ among communities."
+  ],
+  "Venezuela": [
+    "Did you know a well-known Christmas tradition in Caracas has involved people roller-skating to early morning church services? The custom became associated with the city's festive season, and some streets have been closed to traffic during organised celebrations. It is a distinctive local tradition rather than a nationwide daily practice."
+  ],
+  "Romania": [
+    "Did you know some Romanian New Year's celebrations feature dancers wearing bear costumes? The bear dance is a folk performance associated with renewal, protection and driving away misfortune, with costumes, drums and choreographed movements. It is especially linked to traditions in parts of the northeast."
+  ],
+  "Madagascar": [
+    "Did you know Madagascar has a family ceremony known as famadihana, sometimes translated as the turning of the bones? In communities that practise it, relatives gather to honour ancestors by bringing ancestral remains out for a respectful rewrapping before returning them to the family tomb. The ceremony expresses continuing bonds between generations, and its practice varies by region and family."
+  ],
+  "Sweden": [
+    "Did you know fika is more than simply drinking coffee in Sweden? It is a deliberate pause to share coffee, tea or another drink with a pastry and conversation, often with colleagues, friends or family. The social break is valued because it creates time to slow down and connect during a busy day."
+  ],
+  "Senegal": [
+    "Did you know attaya, a strong sweet mint tea, is often prepared in several rounds in Senegal and neighbouring parts of West Africa? The tea-making process can take time, and sharing the small glasses encourages conversation and hospitality. The ritual is as much about spending time together as it is about the drink."
+  ],
+  "France": [
+    "Did you know saying bonjour when entering a small shop in France is considered an important everyday courtesy? The greeting acknowledges the shopkeeper before a request is made, and skipping it may come across as abrupt. It is a small social habit that reflects the value placed on greeting people in face-to-face interactions."
+  ],
+  "India": [
+    "Did you know touching an elder's feet is a traditional gesture of respect in many Indian communities? It is often performed during festivals, family milestones or when seeking blessings, with the elder responding by offering a blessing. Customs vary by region, religion and family, and many younger people express respect in other ways too.",
+    "Did you know India's traffic horns often function as communication rather than only as warnings? In many busy areas, drivers may use a short honk to signal that they are approaching or overtaking, although local road rules and safer driving campaigns encourage avoiding unnecessary noise."
+  ],
+  "United Kingdom": [
+    "Did you know the meaning of a quick headlight flash can differ between drivers and countries? In Britain, some drivers use it to signal that they are giving way, while elsewhere the same action may be understood as a warning. Because signals are informal and can be ambiguous, road users should rely on signs, signals and safe judgement."
+  ],
+  "Switzerland": [
+    "Did you know some Swiss mountain villages have vending machines that sell local products such as cheese? These machines let small dairies and farms sell directly to residents and visitors outside normal shop hours, while showcasing regional varieties made from local milk."
+  ],
+  "Poland": [
+    "Did you know some cities have experimented with pavement markings or signs aimed at people distracted by their phones? These projects are designed to remind pedestrians to look up before crossing streets and to make busy walking areas safer. They are local initiatives, not a standard feature on every Polish sidewalk."
+  ],
+  "Thailand": [
+    "Did you know Thailand's greeting called the wai also communicates respect and social relationship? The height of the hands and the depth of the bow can vary according to the person being greeted and the situation, so it is not simply a fixed gesture used identically with everyone."
+  ]
+};
+for (const [country, facts] of Object.entries(longFormOfflineFactBank)) {
+  if (!countryFactBank[country]) countryFactBank[country] = [];
+  countryFactBank[country].push(...facts);
+}
+
+Object.assign(countryFactBank,addedOfflineFactBank);
+
+
+// Offline country -> IANA time-zone database. Local time is calculated on-device with Intl.
+const offlineCountryZones = {
+"ZW":[["Harare","Africa/Harare"]],"CH":[["Bern","Europe/Zurich"]],
+"BR":[["Brasília","America/Sao_Paulo"],["Manaus","America/Manaus"],["Rio Branco","America/Rio_Branco"],["Fernando de Noronha","America/Noronha"]],
+"US":[["New York","America/New_York"],["Chicago","America/Chicago"],["Denver","America/Denver"],["Los Angeles","America/Los_Angeles"],["Anchorage","America/Anchorage"],["Honolulu","Pacific/Honolulu"]],
+"CA":[["Toronto","America/Toronto"],["Winnipeg","America/Winnipeg"],["Edmonton","America/Edmonton"],["Vancouver","America/Vancouver"],["Halifax","America/Halifax"],["St. John's","America/St_Johns"]],
+"RU":[["Moscow","Europe/Moscow"],["Yekaterinburg","Asia/Yekaterinburg"],["Novosibirsk","Asia/Novosibirsk"],["Vladivostok","Asia/Vladivostok"],["Kamchatka","Asia/Kamchatka"]],
+"AU":[["Sydney","Australia/Sydney"],["Adelaide","Australia/Adelaide"],["Brisbane","Australia/Brisbane"],["Perth","Australia/Perth"],["Darwin","Australia/Darwin"]],
+"MX":[["Mexico City","America/Mexico_City"],["Tijuana","America/Tijuana"],["Cancún","America/Cancun"],["Hermosillo","America/Hermosillo"]],
+"ID":[["Jakarta","Asia/Jakarta"],["Makassar","Asia/Makassar"],["Jayapura","Asia/Jayapura"]],
+"KZ":[["Astana","Asia/Almaty"],["Aktau","Asia/Aqtau"]],
+"CL":[["Santiago","America/Santiago"],["Easter Island","Pacific/Easter"]],
+"CD":[["Kinshasa","Africa/Kinshasa"],["Lubumbashi","Africa/Lubumbashi"]],
+"PT":[["Lisbon","Europe/Lisbon"],["Azores","Atlantic/Azores"],["Madeira","Atlantic/Madeira"]],
+"ES":[["Madrid","Europe/Madrid"],["Canary Islands","Atlantic/Canary"]],
+"DK":[["Copenhagen","Europe/Copenhagen"]],"FR":[["Paris","Europe/Paris"]],
+"DE":[["Berlin","Europe/Berlin"]],"IT":[["Rome","Europe/Rome"]],
+"GB":[["London","Europe/London"]],"IE":[["Dublin","Europe/Dublin"]],
+"NL":[["Amsterdam","Europe/Amsterdam"]],"BE":[["Brussels","Europe/Brussels"]],
+"AT":[["Vienna","Europe/Vienna"]],"SE":[["Stockholm","Europe/Stockholm"]],
+"NO":[["Oslo","Europe/Oslo"]],"FI":[["Helsinki","Europe/Helsinki"]],
+"IS":[["Reykjavík","Atlantic/Reykjavik"]],"GR":[["Athens","Europe/Athens"]],
+"PL":[["Warsaw","Europe/Warsaw"]],"CZ":[["Prague","Europe/Prague"]],
+"SK":[["Bratislava","Europe/Bratislava"]],"HU":[["Budapest","Europe/Budapest"]],
+"RO":[["Bucharest","Europe/Bucharest"]],"BG":[["Sofia","Europe/Sofia"]],
+"UA":[["Kyiv","Europe/Kyiv"]],"TR":[["Istanbul","Europe/Istanbul"]],
+"CY":[["Nicosia","Asia/Nicosia"]],"EE":[["Tallinn","Europe/Tallinn"]],
+"LV":[["Riga","Europe/Riga"]],"LT":[["Vilnius","Europe/Vilnius"]],
+"BY":[["Minsk","Europe/Minsk"]],"MD":[["Chișinău","Europe/Chisinau"]],
+"RS":[["Belgrade","Europe/Belgrade"]],"HR":[["Zagreb","Europe/Zagreb"]],
+"SI":[["Ljubljana","Europe/Ljubljana"]],"BA":[["Sarajevo","Europe/Sarajevo"]],
+"ME":[["Podgorica","Europe/Podgorica"]],"MK":[["Skopje","Europe/Skopje"]],
+"AL":[["Tirana","Europe/Tirane"]],"XK":[["Pristina","Europe/Belgrade"]],
+"CN":[["Beijing","Asia/Shanghai"]],"JP":[["Tokyo","Asia/Tokyo"]],
+"KR":[["Seoul","Asia/Seoul"]],"KP":[["Pyongyang","Asia/Pyongyang"]],
+"IN":[["New Delhi","Asia/Kolkata"]],"PK":[["Islamabad","Asia/Karachi"]],
+"BD":[["Dhaka","Asia/Dhaka"]],"NP":[["Kathmandu","Asia/Kathmandu"]],
+"BT":[["Thimphu","Asia/Thimphu"]],"LK":[["Colombo","Asia/Colombo"]],
+"MV":[["Malé","Indian/Maldives"]],"AF":[["Kabul","Asia/Kabul"]],
+"IR":[["Tehran","Asia/Tehran"]],"IQ":[["Baghdad","Asia/Baghdad"]],
+"SA":[["Riyadh","Asia/Riyadh"]],"AE":[["Dubai","Asia/Dubai"]],
+"QA":[["Doha","Asia/Qatar"]],"BH":[["Manama","Asia/Bahrain"]],
+"KW":[["Kuwait City","Asia/Kuwait"]],"OM":[["Muscat","Asia/Muscat"]],
+"YE":[["Sana'a","Asia/Aden"]],"JO":[["Amman","Asia/Amman"]],
+"LB":[["Beirut","Asia/Beirut"]],"IL":[["Jerusalem","Asia/Jerusalem"]],
+"PS":[["Ramallah","Asia/Gaza"]],"SY":[["Damascus","Asia/Damascus"]],
+"AM":[["Yerevan","Asia/Yerevan"]],"AZ":[["Baku","Asia/Baku"]],
+"GE":[["Tbilisi","Asia/Tbilisi"]],"UZ":[["Tashkent","Asia/Tashkent"]],
+"TM":[["Ashgabat","Asia/Ashgabat"]],"TJ":[["Dushanbe","Asia/Dushanbe"]],
+"KG":[["Bishkek","Asia/Bishkek"]],"TH":[["Bangkok","Asia/Bangkok"]],
+"VN":[["Hanoi","Asia/Ho_Chi_Minh"]],"KH":[["Phnom Penh","Asia/Phnom_Penh"]],
+"LA":[["Vientiane","Asia/Vientiane"]],"MM":[["Yangon","Asia/Yangon"]],
+"MY":[["Kuala Lumpur","Asia/Kuala_Lumpur"]],"SG":[["Singapore","Asia/Singapore"]],
+"BN":[["Bandar Seri Begawan","Asia/Brunei"]],"PH":[["Manila","Asia/Manila"]],
+"TL":[["Dili","Asia/Dili"]],"TW":[["Taipei","Asia/Taipei"]],
+"HK":[["Hong Kong","Asia/Hong_Kong"]],"MO":[["Macau","Asia/Macau"]],
+"NZ":[["Auckland","Pacific/Auckland"],["Chatham Islands","Pacific/Chatham"]],
+"FJ":[["Suva","Pacific/Fiji"]],"PG":[["Port Moresby","Pacific/Port_Moresby"]],
+"SB":[["Honiara","Pacific/Guadalcanal"]],"VU":[["Port Vila","Pacific/Efate"]],
+"WS":[["Apia","Pacific/Apia"]],"TO":[["Nuku'alofa","Pacific/Tongatapu"]],
+"KI":[["Tarawa","Pacific/Tarawa"],["Kiritimati","Pacific/Kiritimati"]],
+"FM":[["Palikir","Pacific/Pohnpei"],["Chuuk","Pacific/Chuuk"]],"MH":[["Majuro","Pacific/Majuro"]],
+"PW":[["Ngerulmud","Pacific/Palau"]],"NR":[["Yaren","Pacific/Nauru"]],
+"TV":[["Funafuti","Pacific/Funafuti"]],"CK":[["Avarua","Pacific/Rarotonga"]],
+"NU":[["Alofi","Pacific/Niue"]],"PF":[["Tahiti","Pacific/Tahiti"],["Marquesas","Pacific/Marquesas"],["Gambier","Pacific/Gambier"]],
+"EG":[["Cairo","Africa/Cairo"]],"ZA":[["Johannesburg","Africa/Johannesburg"]],
+"NG":[["Lagos","Africa/Lagos"]],"GH":[["Accra","Africa/Accra"]],
+"KE":[["Nairobi","Africa/Nairobi"]],"TZ":[["Dar es Salaam","Africa/Dar_es_Salaam"]],
+"UG":[["Kampala","Africa/Kampala"]],"ET":[["Addis Ababa","Africa/Addis_Ababa"]],
+"SD":[["Khartoum","Africa/Khartoum"]],"SS":[["Juba","Africa/Juba"]],
+"SO":[["Mogadishu","Africa/Mogadishu"]],"DJ":[["Djibouti","Africa/Djibouti"]],
+"ER":[["Asmara","Africa/Asmara"]],"RW":[["Kigali","Africa/Kigali"]],
+"BI":[["Bujumbura","Africa/Bujumbura"]],"CD":[["Kinshasa","Africa/Kinshasa"],["Lubumbashi","Africa/Lubumbashi"]],
+"CG":[["Brazzaville","Africa/Brazzaville"]],"GA":[["Libreville","Africa/Libreville"]],
+"CM":[["Douala","Africa/Douala"]],"CF":[["Bangui","Africa/Bangui"]],
+"TD":[["N'Djamena","Africa/Ndjamena"]],"NE":[["Niamey","Africa/Niamey"]],
+"ML":[["Bamako","Africa/Bamako"]],"BF":[["Ouagadougou","Africa/Ouagadougou"]],
+"SN":[["Dakar","Africa/Dakar"]],"GM":[["Banjul","Africa/Banjul"]],
+"GN":[["Conakry","Africa/Conakry"]],"SL":[["Freetown","Africa/Freetown"]],
+"LR":[["Monrovia","Africa/Monrovia"]],"CI":[["Abidjan","Africa/Abidjan"]],
+"TG":[["Lomé","Africa/Lome"]],"BJ":[["Porto-Novo","Africa/Porto-Novo"]],
+"MR":[["Nouakchott","Africa/Nouakchott"]],"MA":[["Casablanca","Africa/Casablanca"]],
+"DZ":[["Algiers","Africa/Algiers"]],"TN":[["Tunis","Africa/Tunis"]],
+"LY":[["Tripoli","Africa/Tripoli"]],"MZ":[["Maputo","Africa/Maputo"]],
+"ZW":[["Harare","Africa/Harare"]],"ZM":[["Lusaka","Africa/Lusaka"]],
+"MW":[["Lilongwe","Africa/Blantyre"]],"BW":[["Gaborone","Africa/Gaborone"]],
+"NA":[["Windhoek","Africa/Windhoek"]],"AO":[["Luanda","Africa/Luanda"]],
+"LS":[["Maseru","Africa/Maseru"]],"SZ":[["Mbabane","Africa/Mbabane"]],
+"MG":[["Antananarivo","Indian/Antananarivo"]],"MU":[["Port Louis","Indian/Mauritius"]],
+"SC":[["Victoria","Indian/Mahe"]],"KM":[["Moroni","Indian/Comoro"]],
+"CV":[["Praia","Atlantic/Cape_Verde"]],"ST":[["São Tomé","Africa/Sao_Tome"]],
+"US":[["New York","America/New_York"],["Chicago","America/Chicago"],["Denver","America/Denver"],["Los Angeles","America/Los_Angeles"],["Anchorage","America/Anchorage"],["Honolulu","Pacific/Honolulu"]],
+"AR":[["Buenos Aires","America/Argentina/Buenos_Aires"]],"UY":[["Montevideo","America/Montevideo"]],
+"PY":[["Asunción","America/Asuncion"]],"BO":[["La Paz","America/La_Paz"]],
+"PE":[["Lima","America/Lima"]],"EC":[["Quito","America/Guayaquil"],["Galápagos","Pacific/Galapagos"]],
+"CO":[["Bogotá","America/Bogota"]],"VE":[["Caracas","America/Caracas"]],
+"GY":[["Georgetown","America/Guyana"]],"SR":[["Paramaribo","America/Paramaribo"]],
+"GF":[["Cayenne","America/Cayenne"]],"PA":[["Panama City","America/Panama"]],
+"CR":[["San José","America/Costa_Rica"]],"NI":[["Managua","America/Managua"]],
+"HN":[["Tegucigalpa","America/Tegucigalpa"]],"SV":[["San Salvador","America/El_Salvador"]],
+"GT":[["Guatemala City","America/Guatemala"]],"BZ":[["Belize City","America/Belize"]],
+"CU":[["Havana","America/Havana"]],"JM":[["Kingston","America/Jamaica"]],
+"HT":[["Port-au-Prince","America/Port-au-Prince"]],"DO":[["Santo Domingo","America/Santo_Domingo"]],
+"BS":[["Nassau","America/Nassau"]],"BB":[["Bridgetown","America/Barbados"]],
+"TT":[["Port of Spain","America/Port_of_Spain"]],"GD":[["St. George's","America/Grenada"]],
+"LC":[["Castries","America/St_Lucia"]],"VC":[["Kingstown","America/St_Vincent"]],
+"AG":[["St. John's","America/Antigua"]],"DM":[["Roseau","America/Dominica"]],
+"KN":[["Basseterre","America/St_Kitts"]],"BZ":[["Belize City","America/Belize"]],
+"PR":[["San Juan","America/Puerto_Rico"]],"GL":[["Nuuk","America/Nuuk"]],
+"FO":[["Tórshavn","Atlantic/Faroe"]]
+};
+function renderCountryClock(){
+ const box=$("profileClock"); if(!box || !currentProfile) return;
+ const zones=offlineCountryZones[currentProfile.cca2];
+ if(!zones){box.innerHTML='<div class="clock-tile"><span class="clock-city">Local time</span><span class="clock-date">Offline time-zone entry not included yet.</span></div>';return;}
+ const now=new Date();
+ box.innerHTML=zones.map(([city,zone])=>{
+   try{
+     const time=new Intl.DateTimeFormat("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);
+     const date=new Intl.DateTimeFormat("en-GB",{timeZone:zone,weekday:"short",day:"numeric",month:"short",year:"numeric"}).format(now);
+     return `<div class="clock-tile"><span class="clock-city">${esc(city)}</span><span class="clock-time">${time}</span><span class="clock-date">${date}</span></div>`;
+   }catch(e){return `<div class="clock-tile"><span class="clock-city">${esc(city)}</span><span class="clock-date">Time-zone data unavailable on this device.</span></div>`;}
+ }).join("");
+}
+setInterval(()=>{if(currentProfile && $("countryModal").classList.contains("open"))renderCountryClock();},1000);
+
 let currentProfile=null,profileFactIndex=0;
 function getCountryFacts(c){return countryFactBank[c.name]||[
 `Did you know ${c.name} has its capital in ${c.capital}.`,
@@ -273,8 +655,8 @@ function getCountryFacts(c){return countryFactBank[c.name]||[
 `Did you know ${c.name} uses ${c.currency} as its listed currency.`,
 `Did you know ${c.name} shares land borders with ${c.borders==="—"?"no neighbouring countries in this dataset":c.borders}.`
 ]}
-function showCountryFact(){if(!currentProfile)return;let fs=getCountryFacts(currentProfile);profileFactIndex=(profileFactIndex+1)%fs.length;$("profileFactText").textContent=fs[profileFactIndex];$("profileFactSource").textContent=`${currentProfile.name} · Preloaded fact · Instant display.`}
-function openCountry(code){let c=countries.find(x=>x.cca3===code);if(!c)return;currentProfile=c;profileFactIndex=-1;$("profileFlag").textContent=c.flag;$("profileRegion").textContent=`${c.region.toUpperCase()} · COUNTRY PROFILE`;$("countryModalTitle").textContent=c.name;$("profileSubtitle").textContent=`${c.capital} · ${c.region}`;$("profileFactCountry").textContent=c.name;$("profileStats").innerHTML=[["Capital",c.capital],["Region",c.region],["Population (estimate)",fmt(c.population)],["Land area",fmt(c.area)+" km²"],["Currency",c.currency],["Languages",c.languages],["Land borders",c.borders]].map(x=>`<div class="stat"><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join("");$("countryModal").classList.add("open");document.body.style.overflow="hidden";showCountryFact()}
+function showCountryFact(direction=1){if(!currentProfile)return;let fs=getCountryFacts(currentProfile);if(!fs.length)return;profileFactIndex=(profileFactIndex+direction+fs.length)%fs.length;$("profileFactText").textContent=fs[profileFactIndex];$("profileFactSource").textContent=`${currentProfile.name} · Offline fact collection.`}
+function openCountry(code){let c=countries.find(x=>x.cca3===code);if(!c)return;currentProfile=c;profileFactIndex=-1;$("profileFlag").textContent=c.flag;$("profileRegion").textContent=`${c.region.toUpperCase()} · COUNTRY PROFILE`;$("countryModalTitle").textContent=c.name;$("profileSubtitle").textContent=`${c.capital} · ${c.region}`;$("profileFactCountry").textContent=c.name;$("profileStats").innerHTML=[["Capital",c.capital],["Region",c.region],["Population (estimate)",fmt(c.population)],["Land area",fmt(c.area)+" km²"],["Currency",c.currency],["Languages",c.languages],["Land borders",c.borders]].map(x=>`<div class="stat"><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join("");$("countryModal").classList.add("open");document.body.style.overflow="hidden";showCountryFact(1);renderCountryClock()}
 function closeCountry(){$("countryModal").classList.remove("open");document.body.style.overflow=""}
 
 function setupMystery(){const games=[
@@ -351,6 +733,6 @@ renderResults();setupMystery();
 $("closeCountry").onclick=closeCountry;$("backToSearch").onclick=closeCountry;
 $("countryModal").addEventListener("click",e=>{if(e.target===$("countryModal"))closeCountry()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCountry()});
-$("nextCountryFact").onclick=showCountryFact;
+$("nextCountryFact").onclick=()=>showCountryFact(1);$("previousCountryFact").onclick=()=>showCountryFact(-1);
 </script>
 </body></html>
